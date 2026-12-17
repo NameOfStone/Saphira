@@ -766,10 +766,13 @@
                             },
                             {
                                 id: "ind_am_3",
-                                name: "AOM / دوز بالا (هر ۱۲ ساعت)",
+                                name: "دوز بالا برای AOM / سینوزیت منتخب (۹۰؛ هر ۱۲ ساعت)",
                                 mgPerKgPerDay: 90,
                                 dosesPerDay: 2,
-                                duration: 10
+                                maxDoseMg: 2000,
+                                maxDailyMg: 4000,
+                                duration: 10,
+                                note: "دوز بر اساس آموکسی‌سیلین است؛ حداکثر ۲٬۰۰۰ میلی‌گرم در هر نوبت و ۴٬۰۰۰ میلی‌گرم در روز. برای AOM معمولاً در صورت اندیکاسیون درمان آنتی‌بیوتیکی و برای سینوزیت در شرایط خطر مقاومت انتخاب می‌شود."
                             }
                         ]
                     },
@@ -839,10 +842,14 @@
                             },
                             {
                                 id: "ind_amc_3",
-                                name: "عفونت شدید / دوز بالا (هر ۱۲ ساعت)",
+                                name: "دوز بالا برای AOM / سینوزیت منتخب (۹۰؛ هر ۱۲ ساعت)",
                                 mgPerKgPerDay: 90,
                                 dosesPerDay: 2,
-                                duration: 10
+                                maxDoseMg: 2000,
+                                maxDailyMg: 4000,
+                                allowedStrengthIds: ["amc_es600"],
+                                duration: 10,
+                                note: "فقط از سوسپانسیون ES-600 با نسبت ۱۴ به ۱ (۶۰۰/۴۲٫۹ میلی‌گرم در ۵ میلی‌لیتر) استفاده شود. دوز بر اساس جزء آموکسی‌سیلین است؛ کلاوولانات حاصل حدود ۶٫۴ میلی‌گرم به‌ازای هر کیلوگرم در روز خواهد بود. حداکثر آموکسی‌سیلین ۲٬۰۰۰ میلی‌گرم در هر نوبت و ۴٬۰۰۰ میلی‌گرم در روز است. فرآورده‌های ۴:۱ و ۷:۱ برای این رژیم مناسب نیستند، چون کلاوولانات بیش از حد بالا می‌رود."
                             }
                         ]
                     },
@@ -2900,6 +2907,29 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                     return;
                 }
 
+                // Restrict combination-product strengths when the selected regimen requires a specific component ratio.
+                if (Array.isArray(ind.allowedStrengthIds)) {
+                    const allowed = currentDrugWeight.strengths.filter(st => ind.allowedStrengthIds.includes(st.id));
+                    DOM.strengthSelect.innerHTML = "";
+                    allowed.forEach(st => {
+                        const opt = document.createElement('option');
+                        opt.value = st.id;
+                        opt.textContent = formatStrengthLabel(st.label);
+                        DOM.strengthSelect.appendChild(opt);
+                    });
+                    DOM.strengthWrapper.classList.toggle('hidden', allowed.length === 0);
+                    if (!allowed.length) return alert("برای این رژیم، غلظت فرآورده مناسب در دیتابیس تعریف نشده است.");
+                } else if (currentDrugWeight.doseMode !== 'perDose') {
+                    DOM.strengthSelect.innerHTML = "";
+                    currentDrugWeight.strengths.forEach(st => {
+                        const opt = document.createElement('option');
+                        opt.value = st.id;
+                        opt.textContent = formatStrengthLabel(st.label);
+                        DOM.strengthSelect.appendChild(opt);
+                    });
+                    DOM.strengthWrapper.classList.remove('hidden');
+                }
+
                 if (currentDrugWeight.doseMode === 'perDose') {
                     const matching = currentDrugWeight.strengths.filter(s => s.route === ind.route);
                     DOM.strengthSelect.innerHTML = "";
@@ -2993,6 +3023,9 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                     return alert(
                         "اطلاعات دوز انتخاب‌شده معتبر نیست."
                     );
+                }
+                if (Array.isArray(ind.allowedStrengthIds) && !ind.allowedStrengthIds.includes(strength.id)) {
+                    return alert("برای این رژیم فقط فرآورده ES-600 با نسبت ۱۴ به ۱ مجاز است.");
                 }
 
                 if (currentDrugWeight.doseMode === 'perDose') {
