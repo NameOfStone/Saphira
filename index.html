@@ -2519,11 +2519,15 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                     [/Long QT/gi, 'طولانی بودن فاصله QT'],
                     [/mg\s*\/\s*kg\s*\/\s*day/gi, 'میلی‌گرم به‌ازای کیلوگرم در شبانه‌روز'],
                     [/mg\s*\/\s*kg\s*\/\s*dose/gi, 'میلی‌گرم به‌ازای کیلوگرم در هر نوبت'],
+                    [/mg\s*\/\s*kg(?!\s*\/)/gi, 'میلی‌گرم به‌ازای کیلوگرم'],
+                    [/mL\s*\/\s*kg(?!\s*\/)/gi, 'میلی‌لیتر به‌ازای کیلوگرم'],
                     [/mL\s*\/\s*kg\s*\/\s*day/gi, 'میلی‌لیتر به‌ازای کیلوگرم در شبانه‌روز'],
                     [/mg\s*\/\s*day/gi, 'میلی‌گرم در شبانه‌روز'],
                     [/mL\s*\/\s*day/gi, 'میلی‌لیتر در شبانه‌روز'],
                     [/mg\s*\/\s*dose/gi, 'میلی‌گرم در هر نوبت'],
                     [/mg\s*\/\s*mL/gi, 'میلی‌گرم در هر میلی‌لیتر'],
+                    [/mg\s*\/\s*(\d+(?:\.\d+)?)\s*mL/gi, 'میلی‌گرم در $1 میلی‌لیتر'],
+                    [/G6PD/gi, 'گلوکز-۶-فسفات دهیدروژناز'],
                     [/Acetaminophen/gi, 'استامینوفن'], [/Dextromethorphan/gi, 'دکسترومتورفان'],
                     [/Diphenhydramine/gi, 'دیفن‌هیدرامین'], [/Chlorpheniramine/gi, 'کلرفنیرامین'],
                     [/Pseudoephedrine/gi, 'پسودوافدرین'], [/Phenylephrine/gi, 'فنیل‌افرین'],
@@ -2559,6 +2563,8 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                 for (const [pattern, replacement] of replacements) text = text.replace(pattern, replacement);
                 text = text.replace(/(\d),(\d{3})(?!\d)/g, '$1٬$2');
                 text = text.replace(/(\d)\.(\d)/g, '$1٫$2');
+                text = text.replace(/(\d)\s*mL\b/gi, '$1 میلی‌لیتر');
+                text = text.replace(/(\d)\s*mg\b/gi, '$1 میلی‌گرم');
                 text = text.replace(/(\d)\s*-\s*(\d)/g, '$1 تا $2');
                 text = text.replace(/\s*\/\s*/g, ' و ');
                 text = text.replace(/[0-9]/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
