@@ -2834,14 +2834,10 @@
                     return;
                 }
 
-                let unitLabel =
-                    currentDrugWeight.id === 'nystatin'
-                        ? 'Unit/kg/day'
-                        : 'mg/kg/day';
-
-                DOM.doseInfo.innerHTML =
-                    `پایه رفرنس: <span class="ltr-text">${toFaDigits(ind.mgPerKgPerDay)} ${unitLabel}</span> در ${toFaDigits(ind.dosesPerDay)} دوز منقسم.`;
-
+                const doseUnit = ind.doseUnit || 'mg';
+                const dosePerKg = Number(ind.mgPerKgPerDay) / Number(ind.dosesPerDay);
+                const frequencyHours = 24 / Number(ind.dosesPerDay);
+                DOM.doseInfo.innerHTML = `دوز پایه: <span class="ltr-text">${toFaDigits(Number(dosePerKg.toFixed(3)))} ${doseUnit}/kg/dose</span>؛ ${Number.isInteger(frequencyHours) ? 'هر '+toFaDigits(frequencyHours)+' ساعت' : toFaDigits(ind.dosesPerDay)+' نوبت در روز'}.`;
                 DOM.doseInfoWrapper.classList.remove('hidden');
             });
 
@@ -3148,100 +3144,37 @@
                     return;
                 }
 
-                /* =================================================
-                   محاسبه عمومی mg/kg/day
-                   ================================================= */
-
-                let totalMgDay =
-                    weight *
-                    ind.mgPerKgPerDay;
-
-                /*
-                 * سقف بر اساس mg/kg/day
-                 */
-                if (
-                    ind.maxDailyMgPerKg &&
-                    totalMgDay >
-                    weight *
-                    ind.maxDailyMgPerKg
-                ) {
-
-                    totalMgDay =
-                        weight *
-                        ind.maxDailyMgPerKg;
+                /* موتور یکپارچه محاسبه دوز هر نوبت */
+                if (currentDrugWeight.requiresAgeInput) {
+                    const enteredAge = parseFloat(DOM.doseAgeInput.value);
+                    if (!Number.isFinite(enteredAge) || enteredAge < 0) return alert('سن کودک را بر حسب سال وارد کنید.');
+                    const minAge = ind.minAgeYears ?? 0;
+                    const maxAge = ind.maxAgeYears ?? Infinity;
+                    if (enteredAge < minAge || (ind.ageUpperExclusive ? enteredAge >= maxAge : enteredAge > maxAge)) return alert('سن واردشده خارج از محدوده مجاز این رژیم است.');
                 }
-
-                /*
-                 * سقف مطلق روزانه
-                 */
-                let warningHtml = "";
-
-                if (
-                    ind.maxDailyMg &&
-                    totalMgDay >
-                    ind.maxDailyMg
-                ) {
-
-                    totalMgDay =
-                        ind.maxDailyMg;
-
-                    warningHtml =
-                        `<br>
-                        <span style="color:var(--warning-text);">
-                            <i class="fas fa-shield-halved"></i>
-                            <strong>سقف مجاز:</strong>
-                            دوز روزانه
-                            (${toFaDigits(ind.maxDailyMg)} mg)
-                            روی محاسبات اعمال گردید.
-                        </span>`;
-                }
-
-                let mgPerDose =
-                    totalMgDay /
-                    ind.dosesPerDay;
-
-                let mlPerDose =
-                    mgPerDose /
-                    strength.mgPerMl;
-
-                /*
-                 * جلوگیری از نمایش ۰٫۰ در حجم‌های کم
-                 */
-                let formattedVol;
-
-                if (mlPerDose < 1) {
-
-                    formattedVol =
-                        toFaDigits(
-                            parseFloat(
-                                mlPerDose.toFixed(2)
-                            )
-                        );
-
-                } else {
-
-                    formattedVol =
-                        toFaDigits(
-                            parseFloat(
-                                mlPerDose.toFixed(1)
-                            )
-                        );
-                }
-
-                const interval =
-                    24 /
-                    ind.dosesPerDay;
-
-                const dailyCapText=warningHtml?'سقف مجاز روزانه در محاسبه اعمال شده است.':'';
+                const dosesPerDay = Number(ind.dosesPerDay);
+                if (!Number.isFinite(dosesPerDay) || dosesPerDay <= 0) return alert('تعداد نوبت‌های مصرف برای این رژیم تعریف نشده است.');
+                const baseDailyMg = weight * Number(ind.mgPerKgPerDay);
+                const weightDailyCap = ind.maxDailyMgPerKg ? weight * ind.maxDailyMgPerKg : Infinity;
+                const absoluteDailyCap = ind.maxDailyMg ?? Infinity;
+                let totalMgDay = Math.min(baseDailyMg, weightDailyCap, absoluteDailyCap);
+                let doseMg = totalMgDay / dosesPerDay;
+                if (Number.isFinite(ind.maxDoseMg)) { doseMg = Math.min(doseMg, ind.maxDoseMg); totalMgDay = doseMg * dosesPerDay; }
+                const mlPerDose = doseMg / strength.mgPerMl;
+                const interval = 24 / dosesPerDay;
+                const capApplied = totalMgDay < baseDailyMg || doseMg < baseDailyMg / dosesPerDay;
+                const doseUnit = ind.doseUnit || 'mg';
+                const perDoseBasis = Number((totalMgDay / weight / dosesPerDay).toFixed(3));
+                const frequencyText = Number.isInteger(interval) ? 'هر ' + toFaDigits(interval) + ' ساعت' : toFaDigits(dosesPerDay) + ' نوبت در شبانه‌روز';
                 renderDoseResult(DOM.resultWeight,'نتیجه محاسبه دوز',[
-                    {label:'وزن کودک',value:`${toFaDigits(weight)} kg`},
-                    {label:'مقدار ماده مؤثره در هر نوبت',value:`${toFaDigits(parseFloat(mgPerDose.toFixed(1)))} ${currentDrugWeight.id==='nystatin'?'Unit':'mg'}`},
-                    {label:'حجم هر نوبت',value:`${formattedVol} mL`,primary:true},
-                    {label:'مبنای محاسبه هر نوبت',value:`${toFaDigits(Number((ind.mgPerKgPerDay/ind.dosesPerDay).toFixed(2)))} ${currentDrugWeight.id==='nystatin'?'Unit':'mg'}/kg/dose`},
-                    {label:'مقدار کل روزانه',value:`${toFaDigits(parseFloat(totalMgDay.toFixed(1)))} ${currentDrugWeight.id==='nystatin'?'Unit/day':'mg/day'}`},
-                    {label:'فاصله مصرف',value:`هر ${toFaDigits(interval)} ساعت`},
-                    {label:'مدت درمان',value:`${toFaDigits(ind.duration)} روز`}
-                ],dailyCapText);
+                    {label:'وزن کودک',value:toFaDigits(weight) + ' kg'},
+                    {label:'مقدار ماده مؤثره در هر نوبت',value:toFaDigits(Number(doseMg.toFixed(2))) + ' ' + doseUnit},
+                    {label:'حجم هر نوبت',value:formatDoseNumber(mlPerDose) + ' mL',primary:true},
+                    {label:'مبنای محاسبه هر نوبت',value:toFaDigits(perDoseBasis) + ' ' + doseUnit + '/kg/dose'},
+                    {label:'مقدار کل در شبانه‌روز',value:toFaDigits(Number(totalMgDay.toFixed(1))) + ' ' + doseUnit + '/day'},
+                    {label:'فاصله مصرف',value:frequencyText},
+                    {label:'مدت درمان',value:toFaDigits(ind.duration) + ' روز'}
+                ],capApplied ? 'سقف مجاز روزانه یا هر نوبت در محاسبه اعمال شده است.' : '');
             });
 
             /* =====================================================
