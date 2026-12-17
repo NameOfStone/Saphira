@@ -1150,7 +1150,7 @@
                             { id: "cipro_cholera_divided", name: "وبا — 30 mg/kg/day منقسم هر ۱۲ ساعت × ۳ روز", route: "PO", doseMin: 15, doseMax: 15, frequencyHours: 12, duration: 3, dailyDose: true },
                             { id: "cipro_cholera_gtfcc", name: "وبا — گزینه جایگزین GTFCC در سویه حساس، تک‌دوز (زیر ۱۲ سال)", route: "PO", doseMin: 20, doseMax: 20, maxDoseMg: 1000, frequencyHours: 0, duration: "تک‌دوز", maxAgeYears: 12, ageUpperExclusive: true },
                             { id: "cipro_plague_po_q8", name: "طاعون — درمان خوراکی، هر ۸ ساعت", route: "PO", doseMin: 15, doseMax: 15, maxDoseMg: 500, frequencyHours: 8, duration: "10–14", minAgeYears: 1/12, maxAgeYears: 17 },
-                            { id: "cipro_plague_po_q12", name: "طاعون — درمان خوراکی، هر ۱۲ ساعت", route: "PO", doseMin: 15, doseMax: 15, maxDoseMg: 500, frequencyHours: 12, duration: "10–14", minAgeYears: 1/12, maxAgeYears: 17, note: "CDC برای رژیم هر ۱۲ ساعت سقف 750 mg/dose را ذکر می‌کند؛ برچسب DailyMed سقف 500 mg/dose دارد. سقف محافظه‌کارانه 500 mg در محاسبه اعمال شده است." },
+                            { id: "cipro_plague_po_q12", name: "طاعون — درمان خوراکی، هر ۱۲ ساعت", route: "PO", doseMin: 15, doseMax: 15, maxDoseMg: 750, frequencyHours: 12, duration: "10–14", minAgeYears: 1/12, maxAgeYears: 17, note: "CDC برای رژیم هر ۱۲ ساعت سقف 750 mg/dose را ذکر می‌کند؛ این سقف در محاسبه اعمال شده است." },
                             { id: "cipro_plague_iv_q8", name: "طاعون — درمان IV، هر ۸ ساعت", route: "IV", doseMin: 10, doseMax: 10, maxDoseMg: 400, frequencyHours: 8, duration: "10–14", minAgeYears: 1/12, maxAgeYears: 17 },
                             { id: "cipro_plague_iv_q12", name: "طاعون — درمان IV، هر ۱۲ ساعت", route: "IV", doseMin: 10, doseMax: 10, maxDoseMg: 400, frequencyHours: 12, duration: "10–14", minAgeYears: 1/12, maxAgeYears: 17 },
                             { id: "cipro_plague_prophylaxis", name: "طاعون — پیشگیری پس از مواجهه، خوراکی هر ۱۲ ساعت × ۷ روز", route: "PO", doseMin: 15, doseMax: 15, maxDoseMg: 750, frequencyHours: 12, duration: 7, minAgeYears: 1/12, maxAgeYears: 17, prophylaxis: true }
@@ -2769,14 +2769,6 @@
                     DOM.doseInfo.innerHTML =
                         `پایه رفرنس: <span class="ltr-text">${toFaDigits(ind.volumeMlPerKgPerDay)} mL/kg/day</span> در ${toFaDigits(ind.dosesPerDay)} دوز منقسم.`;
 
-                    DOM.doseInfoWrapper.classList.remove('hidden');
-                    return;
-                }
-
-                if (currentDrugWeight.doseMode === 'perDose') {
-                    const minAge = ind.minAgeYears ?? 0;
-                    const maxAge = ind.maxAgeYears ?? "بدون محدودیت مشخص";
-                    DOM.doseInfo.innerHTML = `دوز این اندیکاسیون بر اساس mg/kg در هر نوبت است. محدوده سنی: ${minAge} تا ${maxAge} سال. سن کودک را وارد کنید.`;
                     DOM.doseInfoWrapper.classList.remove('hidden');
                     return;
                 }
