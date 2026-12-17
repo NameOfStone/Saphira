@@ -2568,6 +2568,8 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                 text = text.replace(/(\d)\s*-\s*(\d)/g, '$1 تا $2');
                 text = text.replace(/\s*\/\s*/g, ' و ');
                 text = text.replace(/[0-9]/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
+                text = text.replace(/(\d)(میلی‌لیتر|میلی‌گرم)/g, '$1 $2');
+                text = text.replace(/عفونت ادراریها/g, 'عفونت‌های ادراری');
                 text = text.replace(/[ \t]{2,}/g, ' ').replace(/،\s*،/g, '،').trim();
                 return text;
             }
@@ -3044,7 +3046,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                             {label:'سن کودک',value:toFaDigits(age)+' سال'},
                             {label:'وضعیت',value:'دوزی در این گروه سنی تعریف/توصیه نشده است.'},
                             {label:'حجم',value:'۰ mL؛ تا بررسی بروشور/رفرنس مصرف نشود.',primary:true}
-                        ],['این بازه سنی در رژیم مرجع انتخاب‌شده قرار ندارد؛ منع مصرف، سن مجاز فرآورده و بروشور همان برند را بررسی کنید.',currentDrugWeight.notes].filter(Boolean).join(' '));
+                        ],'این بازه سنی در رژیم مرجع انتخاب‌شده قرار ندارد؛ منع مصرف و سن مجاز فرآورده را از بروشور بررسی کنید.');
                         return;
                     }
                     if(band.contraindicated){
