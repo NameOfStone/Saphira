@@ -465,7 +465,7 @@
 
                 <button class="cat-btn" data-cat="antifungal">
                     <i class="fas fa-disease" aria-hidden="true"></i>
-                    ضدقارچ/انگل
+                    ضدانگل و ضدقارچ
                 </button>
             </div>
 
@@ -1882,7 +1882,8 @@
                                 volumeMlPerKgPerDay: 1.5,
                                 dosesPerDay: 1,
                                 duration: 7,
-                                unit: "mL/kg/day"
+                                unit: "mL/kg/day",
+                                maxDailyMl: 20
                             },
                             {
                                 id: "ind_lac_2",
@@ -1890,7 +1891,8 @@
                                 volumeMlPerKgPerDay: 1.5,
                                 dosesPerDay: 2,
                                 duration: 7,
-                                unit: "mL/kg/day"
+                                unit: "mL/kg/day",
+                                maxDailyMl: 20
                             }
                         ]
                     },
@@ -3060,10 +3062,8 @@
                     'mL/kg/day'
                 ) {
 
-                    const totalMlDay =
-                        weight *
-                        ind.volumeMlPerKgPerDay;
-
+                    const calculatedMlDay = weight * ind.volumeMlPerKgPerDay;
+                    const totalMlDay = ind.maxDailyMl ? Math.min(calculatedMlDay, ind.maxDailyMl) : calculatedMlDay;
                     const mlPerDose =
                         totalMlDay /
                         ind.dosesPerDay;
@@ -3078,7 +3078,7 @@
                         {label:'حجم هر نوبت',value:`${formatDoseNumber(mlPerDose)} mL`,primary:true},
                         {label:'فاصله مصرف',value:`هر ${toFaDigits(interval)} ساعت`},
                         {label:'مدت اولیه',value:`${toFaDigits(ind.duration)} روز`}
-                    ],'مقدار مصرف با توجه به قوام مدفوع و پاسخ بیمار قابل تنظیم است.');
+                    ],(ind.maxDailyMl && calculatedMlDay > ind.maxDailyMl ? 'سقف ' + toFaDigits(ind.maxDailyMl) + ' mL در شبانه‌روز اعمال شده است. ' : '') + 'مقدار مصرف با توجه به قوام مدفوع و پاسخ بیمار قابل تنظیم است.');
 
                     DOM.resultWeight.classList.remove(
                         'hidden'
