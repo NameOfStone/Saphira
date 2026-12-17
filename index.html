@@ -1792,6 +1792,7 @@ warning:"این جدول مقدار اجزای فرآورده را برای تط
                     {
                         id: "ondansetron",
                         name: "Ondansetron (اندانسترون)",
+                        requiresAgeInput: true,
 
                         notes: `✅ گروه دارویی: آنتاگونیست گیرنده 5-HT3.
 
@@ -1827,7 +1828,7 @@ warning:"این جدول مقدار اجزای فرآورده را برای تط
                                 dosesPerDay: 1,
                                 duration: 1,
                                 maxDailyMg: 8,
-                                minWeight: 8
+                                warning: "۰٫۱۵ mg/kg فقط یک دوز واحد است و سقف ۸ mg دارد؛ سن کمتر از ۶ ماه یا وزن کمتر از ۸ kg به معنی مصرف خودکار نیست و این محاسبه فقط مرجع عددی برای تصمیم متخصص است. QT طولانی، اختلالات K/Mg، دهیدراتاسیون و داروهای طولانی‌کننده QT بررسی شوند؛ ORS جایگزین نمی‌شود."
                             }
                         ]
                     },
@@ -2737,22 +2738,6 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                 DOM.drugNotesWrapper.classList.remove('hidden');
 
                 /*
-                 * داروهایی که دوز آنها صرفاً سن‌محور یا محصول‌محور است
-                 */
-                if (
-                    currentDrugWeight.doseMode ===
-                    'notWeightBased'
-                ) {
-
-                    DOM.strengthWrapper.classList.add('hidden');
-                    DOM.diseaseWrapper.classList.add('hidden');
-                    DOM.doseInfoWrapper.classList.add('hidden');
-                    DOM.doseAgeWrapper.classList.add('hidden');
-
-                    return;
-                }
-
-                /*
                  * داروهایی که در بخش وزن انتخاب می‌شوند
                  * ولی برای دوز صحیح نیاز به سن دارند
                  */
@@ -2910,19 +2895,6 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                     );
                 }
 
-                /*
-                 * داروهایی که دوز وزن‌محور معتبر در دیتابیس ندارند
-                 */
-                if (
-                    currentDrugWeight.doseMode ===
-                    'notWeightBased'
-                ) {
-
-                    return alert(
-                        "برای این دارو دوز استاندارد وزن‌محور در این ماشین‌حساب تعریف نشده است. دوز باید بر اساس سن، فرآورده و رفرنس همان دارو تعیین شود."
-                    );
-                }
-
                 if (!strengthId || !indId) {
                     return alert(
                         "تکمیل فیلدهای دارو، غلظت و اندیکاسیون الزامی است."
@@ -2940,22 +2912,6 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                 if (!strength || !ind) {
                     return alert(
                         "اطلاعات دوز انتخاب‌شده معتبر نیست."
-                    );
-                }
-
-                /* =================================================
-                   محدودیت وزن برای اندانسترون
-                   ================================================= */
-
-                if (
-                    currentDrugWeight.id ===
-                    'ondansetron' &&
-                    ind.minWeight &&
-                    weight < ind.minWeight
-                ) {
-
-                    return alert(
-                        "برای این کاربرد، اندانسترون در وزن کمتر از ۸ کیلوگرم در این ماشین‌حساب قابل محاسبه نیست."
                     );
                 }
 
