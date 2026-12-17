@@ -2956,7 +2956,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                         {label:'مسیر مصرف',value:ind.route==='IV'?'انفوزیون وریدی':'خوراکی'},
                         {label:'فاصله مصرف',value:intervalText},
                         {label:'مدت درمان',value:durationText}
-                    ],[capText,detailText].filter(Boolean).join(' '));
+                    ],[capText,detailText,currentDrugWeight.notes].filter(Boolean).join(' '));
                     return;
                 }
 
@@ -2970,7 +2970,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                             {label:'سن کودک',value:toFaDigits(age)+' سال'},
                             {label:'وضعیت',value:'دوزی در این گروه سنی تعریف/توصیه نشده است.'},
                             {label:'حجم',value:'۰ mL؛ تا بررسی بروشور/رفرنس مصرف نشود.',primary:true}
-                        ],'این بازه سنی در رژیم مرجع انتخاب‌شده قرار ندارد؛ منع مصرف، سن مجاز فرآورده و بروشور همان برند را بررسی کنید.');
+                        ],['این بازه سنی در رژیم مرجع انتخاب‌شده قرار ندارد؛ منع مصرف، سن مجاز فرآورده و بروشور همان برند را بررسی کنید.',currentDrugWeight.notes].filter(Boolean).join(' '));
                         return;
                     }
                     if(band.contraindicated){
@@ -2978,7 +2978,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                             {label:'سن کودک',value:toFaDigits(age)+' سال'},
                             {label:'وضعیت',value:'مصرف در این سن ممنوع است.'},
                             {label:'حجم قابل تجویز',value:'۰ mL',primary:true}
-                        ],band.note||ind.warning||'دارو در این گروه سنی نباید مصرف شود.');
+                        ],[band.note,ind.warning,currentDrugWeight.notes].filter(Boolean).join(' '));
                         return;
                     }
                     const ds=Array.isArray(band.mgPerDose)?band.mgPerDose:(band.mgPerDose!==undefined?[band.mgPerDose]:[]);
@@ -2997,7 +2997,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                     ];
                     if(componentText) items.splice(3,0,{label:'مقدار اجزای فرآورده در هر نوبت',value:componentText});
                     if(band.dosesPerDay) items.push({label:'حداکثر حجم روزانه',value:formatDoseNumber(vr[1]*band.dosesPerDay)+' mL'});
-                    renderDoseResult(DOM.resultWeight,'نتیجه محاسبه دوز',items,[band.warning,ind.warning].filter(Boolean).join(' '));
+                    renderDoseResult(DOM.resultWeight,'نتیجه محاسبه دوز',items,[band.warning,ind.warning,currentDrugWeight.notes].filter(Boolean).join(' '));
                     return;
                 }
 
@@ -3026,7 +3026,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                         {label:'حجم هر نوبت',value:`${formatDoseNumber(mlPerDose)} mL`,primary:true},
                         {label:'فاصله مصرف',value:`هر ${toFaDigits(interval)} ساعت`},
                         {label:'مدت اولیه',value:`${toFaDigits(ind.duration)} روز`}
-                    ],(ind.maxDailyMl && calculatedMlDay > ind.maxDailyMl ? 'سقف ' + toFaDigits(ind.maxDailyMl) + ' mL در شبانه‌روز اعمال شده است. ' : '') + 'مقدار مصرف با توجه به قوام مدفوع و پاسخ بیمار قابل تنظیم است.');
+                    ],(ind.maxDailyMl && calculatedMlDay > ind.maxDailyMl ? 'سقف ' + toFaDigits(ind.maxDailyMl) + ' mL در شبانه‌روز اعمال شده است. ' : '') + 'مقدار مصرف با توجه به قوام مدفوع و پاسخ بیمار قابل تنظیم است. ' + (ind.warning || currentDrugWeight.notes || ''));
 
                     DOM.resultWeight.classList.remove(
                         'hidden'
@@ -3076,7 +3076,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                         {label:'روز دوم تا پنجم',value:`${formatDoseNumber(volNext)} mL • ${toFaDigits(Number(doseMgNext.toFixed(1)))} mg`,primary:true},
                         {label:'فاصله مصرف',value:'هر ۲۴ ساعت'},
                         {label:'الگوی درمان',value:'دوز بارگیری روز اول و سپس دوز نگهدارنده'}
-                    ]);
+                    ],currentDrugWeight.notes || 'پیش از استفاده، اندیکاسیون، سن/وزن، فرآورده و غلظت، عملکرد کلیه/کبد و داروهای همزمان بررسی شوند.');
 
                     DOM.resultWeight.classList.remove(
                         'hidden'
@@ -3326,17 +3326,11 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                             );
 
                     if (!band) {
-
-                        DOM.resultAge.innerHTML =
-                            `<span style="color:var(--warning-text);">
-                                <i class="fas fa-ban"></i>
-                                دوز استانداردی برای این بازه سنی در رفرنس تعریف نشده است.
-                            </span>`;
-
-                        DOM.resultAge.classList.remove(
-                            'hidden'
-                        );
-
+                        renderDoseResult(DOM.resultAge,'خارج از محدوده سنی تعریف‌شده',[
+                            {label:'سن واردشده',value:toFaDigits(age)+' سال'},
+                            {label:'دوز مرجع',value:'۰ mg'},
+                            {label:'حجم قابل استفاده',value:'۰ mL؛ در این سن از این رژیم استفاده نشود.',primary:true}
+                        ],'این عدد صفر به معنی عدم توصیه همین رژیم در سن واردشده است؛ سن مجاز بروشور و دوز جایگزین را از رفرنس اختصاصی بررسی کنید. '+(currentDrugAge.notes||''));
                         return;
                     }
 
@@ -3344,20 +3338,12 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                      * جلوگیری از استفاده از یک band
                      * که فقط برای نمایش هشدار دارد
                      */
-                    if (
-                        band.totalDailyMg === undefined
-                    ) {
-
-                        DOM.resultAge.innerHTML =
-                            `<span style="color:var(--warning-text);">
-                                <i class="fas fa-triangle-exclamation"></i>
-                                برای این گروه سنی دوز استاندارد قابل محاسبه در این نسخه تعریف نشده است.
-                            </span>`;
-
-                        DOM.resultAge.classList.remove(
-                            'hidden'
-                        );
-
+                    if (band.totalDailyMg === undefined) {
+                        renderDoseResult(DOM.resultAge,'رژیم فاقد مقدار دوز ثبت‌شده',[
+                            {label:'سن واردشده',value:toFaDigits(age)+' سال'},
+                            {label:'دوز مرجع',value:'۰ mg'},
+                            {label:'حجم قابل استفاده',value:'۰ mL؛ تا تعیین رژیم معتبر استفاده نشود.',primary:true}
+                        ],'برای این ردیف هنوز دوز عددی معتبر ثبت نشده است؛ از ساختن یا حدس‌زدن دوز خودداری کنید و مقدار را از رفرنس/بروشور معتبر تکمیل کنید. '+(currentDrugAge.notes||''));
                         return;
                     }
 
@@ -3389,7 +3375,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                         {label:'حجم هر نوبت',value:`${formatDoseNumber(mlPerDose)} mL`,primary:true},
                         {label:'فاصله مصرف',value:ageInterval},
                         {label:'دستور بالینی',value:band.note||'طبق گروه سنی انتخاب‌شده'}
-                    ]);
+                    ],currentDrugAge.notes || 'پیش از استفاده، گروه سنی، غلظت فرآورده، عملکرد کلیه/کبد و داروهای همزمان بررسی شوند.');
                 }
             );
 
