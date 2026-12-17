@@ -1469,7 +1469,8 @@
                                 minAgeYears: 0.5,
                                 mgPerKgPerDay: 0.1,
                                 dosesPerDay: 2,
-                                duration: 7
+                                duration: 7,
+                                maxDoseMg: 1
                             }
                         ]
                     },
@@ -1900,6 +1901,7 @@
                     {
                         id: "famotidine",
                         name: "Famotidine (فاموتیدین)",
+                        requiresAgeInput: true,
 
                         notes: `✅ گروه دارویی: مهارکننده گیرنده H2.
 
@@ -1931,10 +1933,14 @@
                             {
                                 id: "ind_fam_1",
                                 name: "ریفلاکس معده (هر ۱۲ ساعت)",
+                                minAgeYears: 1,
+                                maxAgeYears: 17,
+                                ageUpperExclusive: true,
                                 mgPerKgPerDay: 1,
                                 dosesPerDay: 2,
                                 duration: 14,
-                                maxDailyMg: 40
+                                durationLabel: "۶ تا ۱۲ هفته (با ارزیابی مجدد)",
+                                maxDailyMg: 80
                             }
                         ]
                     }
@@ -2129,6 +2135,7 @@
                                 mgPerKgPerDay: 5,
                                 dosesPerDay: 4,
                                 duration: 3,
+                                maxDoseMg: 50,
                                 maxDailyMg: 300
                             }
                         ]
@@ -2163,11 +2170,13 @@
                             {
                                 id: "ind_cpm_1",
                                 name: "علائم آلرژیک (هر ۶ ساعت)",
-                                minAgeYears: 2,
+                                minAgeYears: 1,
                                 mgPerKgPerDay: 0.35,
                                 dosesPerDay: 4,
                                 duration: 5,
-                                maxDailyMg: 12
+                                maxDailyMg: 12,
+                                maxDailyMgUnder2: 2,
+                                maxDailyMgUnder6: 6
                             }
                         ]
                     },
@@ -2205,7 +2214,8 @@
                                 mgPerKgPerDay: 2,
                                 dosesPerDay: 4,
                                 duration: 5,
-                                maxDailyMg: 100
+                                maxDailyMg: 100,
+                                maxDailyMgUnder6: 50
                             }
                         ]
                     },
@@ -3139,7 +3149,7 @@
 
                 /* موتور یکپارچه محاسبه دوز هر نوبت */
                 if (currentDrugWeight.requiresAgeInput) {
-                    const enteredAge = parseFloat(DOM.doseAgeInput.value);
+                    var enteredAge = parseFloat(DOM.doseAgeInput.value);
                     if (!Number.isFinite(enteredAge) || enteredAge < 0) return alert('سن کودک را بر حسب سال وارد کنید.');
                     const minAge = ind.minAgeYears ?? 0;
                     const maxAge = ind.maxAgeYears ?? Infinity;
@@ -3149,10 +3159,13 @@
                 if (!Number.isFinite(dosesPerDay) || dosesPerDay <= 0) return alert('تعداد نوبت‌های مصرف برای این رژیم تعریف نشده است.');
                 const baseDailyMg = weight * Number(ind.mgPerKgPerDay);
                 const weightDailyCap = ind.maxDailyMgPerKg ? weight * ind.maxDailyMgPerKg : Infinity;
-                const absoluteDailyCap = ind.maxDailyMg ?? Infinity;
+                const ageDailyCap = enteredAge !== null && enteredAge < 2 && ind.maxDailyMgUnder2 ? ind.maxDailyMgUnder2 : (enteredAge !== null && enteredAge < 6 && ind.maxDailyMgUnder6 ? ind.maxDailyMgUnder6 : Infinity);
+                const absoluteDailyCap = Math.min(ind.maxDailyMg ?? Infinity, ageDailyCap);
                 let totalMgDay = Math.min(baseDailyMg, weightDailyCap, absoluteDailyCap);
                 let doseMg = totalMgDay / dosesPerDay;
-                if (Number.isFinite(ind.maxDoseMg)) { doseMg = Math.min(doseMg, ind.maxDoseMg); totalMgDay = doseMg * dosesPerDay; }
+                const ageDoseCap = enteredAge !== null && enteredAge < 6 && ind.maxDoseMgUnder6 ? ind.maxDoseMgUnder6 : Infinity;
+                const perDoseCap = Math.min(ind.maxDoseMg ?? Infinity, ageDoseCap);
+                if (Number.isFinite(perDoseCap)) { doseMg = Math.min(doseMg, perDoseCap); totalMgDay = doseMg * dosesPerDay; }
                 const mlPerDose = doseMg / strength.mgPerMl;
                 const interval = 24 / dosesPerDay;
                 const capApplied = totalMgDay < baseDailyMg || doseMg < baseDailyMg / dosesPerDay;
@@ -3166,7 +3179,7 @@
                     {label:'مبنای محاسبه هر نوبت',value:toFaDigits(perDoseBasis) + ' ' + doseUnit + '/kg/dose'},
                     {label:'مقدار کل در شبانه‌روز',value:toFaDigits(Number(totalMgDay.toFixed(1))) + ' ' + doseUnit + '/day'},
                     {label:'فاصله مصرف',value:frequencyText},
-                    {label:'مدت درمان',value:toFaDigits(ind.duration) + ' روز'}
+                    {label:'مدت درمان',value:ind.durationLabel || (toFaDigits(ind.duration) + ' روز')}
                 ],capApplied ? 'سقف مجاز روزانه یا هر نوبت در محاسبه اعمال شده است.' : '');
             });
 
