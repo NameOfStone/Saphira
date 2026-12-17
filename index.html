@@ -398,7 +398,7 @@
             </span>
         </div>
 
-        <label class="theme-toggle" title="تغییر حالت روز / شب">
+        <label class="theme-toggle" title="تغییر حالت روز و شب">
             <input type="checkbox" id="themeSwitch" />
             <span id="themeIcon" class="theme-icon" aria-hidden="true">☀️</span>
         </label>
@@ -416,7 +416,7 @@
                 <strong>ایمنی دارویی:</strong>
                 این ابزار یک دستیار محاسباتی بالینی است.
                 جهت پیشگیری از خطای ده‌برابری، تمامی مقادیر صرفاً به
-                <span class="ltr-text">mL</span>
+                <span>میلی‌لیتر</span>
                 ارائه می‌شوند.
                 استفاده از قاشق‌های خانگی اکیداً ممنوع است.
             </span>
@@ -491,7 +491,7 @@
                     id="weightInput"
                     min="0"
                     step="0.1"
-                    placeholder="مثلاً ۱۲٫۵ تایپ کنید یا از لیست انتخاب کنید..."
+                    placeholder="برای نمونه ۱۲٫۵ کیلوگرم وارد کنید یا از فهرست انتخاب کنید."
                     inputmode="decimal"
                     list="weightOptions"
                     autocomplete="off"
@@ -534,7 +534,7 @@
                     id="doseAgeInput"
                     min="0"
                     step="0.01"
-                    placeholder="سن به سال؛ مثلاً ۱٫۵ سال یا ۰٫۵ برای ۶ ماه"
+                    placeholder="سن را به سال وارد کنید؛ برای نمونه ۱٫۵ سال یا ۰٫۵ برای ۶ ماه."
                     inputmode="decimal"
                     autocomplete="off"
                 />
@@ -616,7 +616,7 @@
                     id="ageInput"
                     min="0"
                     step="0.1"
-                    placeholder="مثلاً ۳٫۵ (سه‌سال و نیم)"
+                    placeholder="برای نمونه ۳٫۵ سال (سه سال و نیم)"
                     inputmode="decimal"
                 />
             </div>
@@ -657,7 +657,7 @@
         <footer class="footer">
             <div class="footer-links">
                 <div>
-                    مبتنی بر منابع بالینی معتبر از جمله UpToDate، Nelson و Harriet Lane
+                    بر پایه منابع بالینی معتبر از جمله آپ‌تودیت، نلسون و هریت لین
                 </div>
 
                 <a
@@ -667,7 +667,7 @@
                     class="contact-link"
                 >
                     <i class="fab fa-telegram" style="font-size: 1.2rem;" aria-hidden="true"></i>
-                    ارتباط با توسعه‌دهنده (تلگرامِ سافیرا)
+                    ارتباط با توسعه‌دهنده در تلگرام سافیرا
                 </a>
             </div>
         </footer>
@@ -2899,7 +2899,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                     });
                     DOM.strengthWrapper.classList.toggle('hidden', matching.length === 0);
                     const doseLabel = ind.doseMin === ind.doseMax ? `${ind.doseMin} mg/kg/dose` : `${ind.doseMin}–${ind.doseMax} mg/kg/dose`;
-                    DOM.doseInfo.innerHTML = `پایه رفرنس: <span class="ltr-text">${doseLabel}</span>؛ مسیر: ${ind.route}؛ ${ind.frequencyHours ? "هر "+ind.frequencyHours+" ساعت" : "تک‌دوز"}؛ مدت: ${ind.duration}.${ind.maxDoseMg ? " سقف هر نوبت: "+ind.maxDoseMg+" mg." : ""}`;
+                    DOM.doseInfo.textContent = formatUiText(`پایه رفرنس: ${doseLabel}؛ مسیر: ${ind.route}؛ ${ind.frequencyHours ? "هر "+ind.frequencyHours+" ساعت" : "تک‌دوز"}؛ مدت: ${ind.duration}.${ind.maxDoseMg ? " سقف هر نوبت: "+ind.maxDoseMg+" mg." : ""}`);
                     DOM.doseInfoWrapper.classList.remove('hidden');
                     return;
                 }
@@ -2907,8 +2907,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                 /* لاکتولوز: دوز حجمی */
                 if (ind.unit === 'mL/kg/day') {
 
-                    DOM.doseInfo.innerHTML =
-                        `پایه رفرنس: <span class="ltr-text">${toFaDigits(ind.volumeMlPerKgPerDay)} mL/kg/day</span> در ${toFaDigits(ind.dosesPerDay)} دوز منقسم.`;
+                    DOM.doseInfo.textContent = formatUiText(`پایه رفرنس: ${toFaDigits(ind.volumeMlPerKgPerDay)} mL/kg/day در ${toFaDigits(ind.dosesPerDay)} دوز منقسم.`);
 
                     DOM.doseInfoWrapper.classList.remove('hidden');
                     return;
@@ -2930,7 +2929,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                 const doseUnit = ind.doseUnit || 'mg';
                 const dosePerKg = Number(ind.mgPerKgPerDay) / Number(ind.dosesPerDay);
                 const frequencyHours = 24 / Number(ind.dosesPerDay);
-                DOM.doseInfo.innerHTML = `دوز پایه: <span class="ltr-text">${toFaDigits(Number(dosePerKg.toFixed(3)))} ${doseUnit}/kg/dose</span>؛ ${Number.isInteger(frequencyHours) ? 'هر '+toFaDigits(frequencyHours)+' ساعت' : toFaDigits(ind.dosesPerDay)+' نوبت در روز'}.`;
+                DOM.doseInfo.textContent = formatUiText(`دوز پایه: ${toFaDigits(Number(dosePerKg.toFixed(3)))} ${doseUnit}/kg/dose؛ ${Number.isInteger(frequencyHours) ? 'هر '+toFaDigits(frequencyHours)+' ساعت' : toFaDigits(ind.dosesPerDay)+' نوبت در روز'}.`);
                 DOM.doseInfoWrapper.classList.remove('hidden');
             });
 
@@ -2997,7 +2996,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                         renderDoseResult(DOM.resultWeight, 'خارج از محدوده سنی رژیم', [
                             {label:'سن واردشده',value:toFaDigits(age) + ' سال'},
                             {label:'محدوده این رژیم',value:toFaDigits(minAge) + ' تا ' + (ind.ageUpperExclusive ? 'کمتر از ' : '') + (Number.isFinite(maxAge) ? toFaDigits(maxAge) : 'بدون سقف اعلام‌شده') + ' سال'},
-                            {label:'دوز / حجم قابل استفاده',value:'۰؛ برای این سن دوز توصیه‌شده‌ای در این رژیم تعریف نشده است.',primary:true}
+                            {label:'دوز و حجم قابل استفاده',value:'۰؛ برای این سن دوز توصیه‌شده‌ای در این رژیم تعریف نشده است.',primary:true}
                         ], 'عدد صفر به معنی عدم توصیه این رژیم در سن واردشده است؛ از دوز این بخش برای بیمار استفاده نکنید و رژیم متناسب با سن را از رفرنس اختصاصی بررسی کنید.');
                         return;
                     }
@@ -3025,7 +3024,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                         {label:'مسیر مصرف',value:ind.route==='IV'?'انفوزیون وریدی':'خوراکی'},
                         {label:'فاصله مصرف',value:intervalText},
                         {label:'مدت درمان',value:durationText}
-                    ],[capText,detailText,currentDrugWeight.notes].filter(Boolean).join(' '));
+                    ],[capText].filter(Boolean).join(' '));
                     return;
                 }
 
@@ -3047,7 +3046,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                             {label:'سن کودک',value:toFaDigits(age)+' سال'},
                             {label:'وضعیت',value:'مصرف در این سن ممنوع است.'},
                             {label:'حجم قابل تجویز',value:'۰ mL',primary:true}
-                        ],[band.note,ind.warning,currentDrugWeight.notes].filter(Boolean).join(' '));
+                        ]);
                         return;
                     }
                     const ds=Array.isArray(band.mgPerDose)?band.mgPerDose:(band.mgPerDose!==undefined?[band.mgPerDose]:[]);
@@ -3061,12 +3060,12 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                         {label:'سن کودک',value:toFaDigits(age)+' سال'},
                         {label:'مقدار ماده مؤثره در هر نوبت',value:ds.length?formatDoseRange(ds,band.doseUnit||'mg'):'بر اساس حجم فرآورده'},
                         {label:'حجم هر نوبت',value:formatDoseRange(vr,'mL'),primary:true},
-                        {label:'فاصله / حداکثر دفعات',value:band.intervalLabel||(band.dosesPerDay?'حداکثر '+toFaDigits(band.dosesPerDay)+' نوبت در روز':'طبق دستور رفرنس')},
+                        {label:'فاصله مصرف و حداکثر دفعات',value:band.intervalLabel||(band.dosesPerDay?'حداکثر '+toFaDigits(band.dosesPerDay)+' نوبت در روز':'طبق دستور رفرنس')},
                         {label:'دستور گروه سنی',value:band.note||'طبق گروه سنی انتخاب‌شده'}
                     ];
                     if(componentText) items.splice(3,0,{label:'مقدار اجزای فرآورده در هر نوبت',value:componentText});
                     if(band.dosesPerDay) items.push({label:'حداکثر حجم روزانه',value:formatDoseNumber(vr[1]*band.dosesPerDay)+' mL'});
-                    renderDoseResult(DOM.resultWeight,'نتیجه محاسبه دوز',items,[band.warning,ind.warning,currentDrugWeight.notes].filter(Boolean).join(' '));
+                    renderDoseResult(DOM.resultWeight,'نتیجه محاسبه دوز',items);
                     return;
                 }
 
@@ -3095,7 +3094,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                         {label:'حجم هر نوبت',value:`${formatDoseNumber(mlPerDose)} mL`,primary:true},
                         {label:'فاصله مصرف',value:`هر ${toFaDigits(interval)} ساعت`},
                         {label:'مدت اولیه',value:`${toFaDigits(ind.duration)} روز`}
-                    ],(ind.maxDailyMl && calculatedMlDay > ind.maxDailyMl ? 'سقف ' + toFaDigits(ind.maxDailyMl) + ' mL در شبانه‌روز اعمال شده است. ' : '') + 'مقدار مصرف با توجه به قوام مدفوع و پاسخ بیمار قابل تنظیم است. ' + (ind.warning || currentDrugWeight.notes || ''));
+                    ],(ind.maxDailyMl && calculatedMlDay > ind.maxDailyMl ? 'سقف ' + toFaDigits(ind.maxDailyMl) + ' mL در شبانه‌روز اعمال شده است.' : ''));
 
                     DOM.resultWeight.classList.remove(
                         'hidden'
@@ -3145,7 +3144,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                         {label:'روز دوم تا پنجم',value:`${formatDoseNumber(volNext)} mL • ${toFaDigits(Number(doseMgNext.toFixed(1)))} mg`,primary:true},
                         {label:'فاصله مصرف',value:'هر ۲۴ ساعت'},
                         {label:'الگوی درمان',value:'دوز بارگیری روز اول و سپس دوز نگهدارنده'}
-                    ],currentDrugWeight.notes || 'پیش از استفاده، اندیکاسیون، سن/وزن، فرآورده و غلظت، عملکرد کلیه/کبد و داروهای همزمان بررسی شوند.');
+                    ]);
 
                     DOM.resultWeight.classList.remove(
                         'hidden'
@@ -3164,7 +3163,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                         renderDoseResult(DOM.resultWeight, 'خارج از محدوده سنی رژیم', [
                             {label:'سن واردشده',value:toFaDigits(enteredAge) + ' سال'},
                             {label:'محدوده این رژیم',value:toFaDigits(minAge) + ' تا ' + (ind.ageUpperExclusive ? 'کمتر از ' : '') + (Number.isFinite(maxAge) ? toFaDigits(maxAge) : 'بدون سقف اعلام‌شده') + ' سال'},
-                            {label:'دوز / حجم قابل استفاده',value:'۰؛ برای این سن دوز توصیه‌شده‌ای در این رژیم تعریف نشده است.',primary:true}
+                            {label:'دوز و حجم قابل استفاده',value:'۰؛ برای این سن دوز توصیه‌شده‌ای در این رژیم تعریف نشده است.',primary:true}
                         ], 'عدد صفر به معنی عدم توصیه این رژیم در سن واردشده است؛ از این رژیم خارج از محدوده سنی استفاده نکنید.');
                         return;
                     }
@@ -3196,7 +3195,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                     ...(componentsText ? [{label:'مقدار اجزای فرآورده در هر نوبت',value:componentsText}] : []),
                     {label:'فاصله مصرف',value:frequencyText},
                     {label:'مدت درمان',value:ind.durationLabel || (toFaDigits(ind.duration) + ' روز')}
-                ],[capApplied ? 'سقف مجاز روزانه یا هر نوبت در محاسبه اعمال شده است.' : '', ind.warning || ''].filter(Boolean).join(' '));
+                ],[capApplied ? 'سقف مجاز روزانه یا هر نوبت در محاسبه اعمال شده است.' : ''].filter(Boolean).join(' '));
             });
 
             /* =====================================================
@@ -3399,7 +3398,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                             {label:'سن واردشده',value:toFaDigits(age)+' سال'},
                             {label:'دوز مرجع',value:'۰ mg'},
                             {label:'حجم قابل استفاده',value:'۰ mL؛ در این سن از این رژیم استفاده نشود.',primary:true}
-                        ],'این عدد صفر به معنی عدم توصیه همین رژیم در سن واردشده است؛ سن مجاز بروشور و دوز جایگزین را از رفرنس اختصاصی بررسی کنید. '+(currentDrugAge.notes||''));
+                        ],'این عدد صفر به معنی عدم توصیه همین رژیم در سن واردشده است؛ سن مجاز بروشور و دوز جایگزین را از رفرنس اختصاصی بررسی کنید.');
                         return;
                     }
 
@@ -3412,7 +3411,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                             {label:'سن واردشده',value:toFaDigits(age)+' سال'},
                             {label:'دوز مرجع',value:'۰ mg'},
                             {label:'حجم قابل استفاده',value:'۰ mL؛ تا تعیین رژیم معتبر استفاده نشود.',primary:true}
-                        ],'برای این ردیف هنوز دوز عددی معتبر ثبت نشده است؛ از ساختن یا حدس‌زدن دوز خودداری کنید و مقدار را از رفرنس/بروشور معتبر تکمیل کنید. '+(currentDrugAge.notes||''));
+                        ],'برای این ردیف هنوز دوز عددی معتبر ثبت نشده است؛ از ساختن یا حدس‌زدن دوز خودداری کنید و مقدار را از رفرنس معتبر تکمیل کنید.');
                         return;
                     }
 
@@ -3444,7 +3443,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                         {label:'حجم هر نوبت',value:`${formatDoseNumber(mlPerDose)} mL`,primary:true},
                         {label:'فاصله مصرف',value:ageInterval},
                         {label:'دستور بالینی',value:band.note||'طبق گروه سنی انتخاب‌شده'}
-                    ],currentDrugAge.notes || 'پیش از استفاده، گروه سنی، غلظت فرآورده، عملکرد کلیه/کبد و داروهای همزمان بررسی شوند.');
+                    ]);
                 }
             );
 
