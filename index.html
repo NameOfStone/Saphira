@@ -3016,38 +3016,14 @@
                         mgPerDose /
                         strength.mgPerMl;
 
-                    DOM.resultWeight.innerHTML =
-                        `<strong>سن:
-                            <span class="ltr-text">
-                                ${toFaDigits(age)} سال
-                            </span>
-                        </strong>
-                        <br><br>
-                        • حجم هر نوبت:
-                        <span class="highlight-dose ltr-text">
-                            ${toFaDigits(
-                                parseFloat(
-                                    mlPerDose.toFixed(1)
-                                )
-                            )} mL
-                        </span>
-                        <br>
-                        • مقدار ماده مؤثره:
-                        <span class="ltr-text">
-                            ${toFaDigits(mgPerDose)} mg
-                        </span>
-                        در هر نوبت
-                        <br>
-                        • فواصل مصرف:
-                        <strong>هر ۱۲ ساعت</strong>
-                        <br>
-                        • دوره درمان:
-                        <strong>
-                            ${toFaDigits(ind.duration)} روز
-                        </strong>
-                        <br>
-                        • دستور رفرنس:
-                        <strong>${band.note}</strong>`;
+                    renderDoseResult(DOM.resultWeight,'نتیجه محاسبه دوز',[
+                        {label:'سن کودک',value:`${toFaDigits(age)} سال`},
+                        {label:'مقدار ماده مؤثره در هر نوبت',value:`${toFaDigits(mgPerDose)} mg`},
+                        {label:'حجم هر نوبت',value:`${formatDoseNumber(mlPerDose)} mL`,primary:true},
+                        {label:'فاصله مصرف',value:'هر ۱۲ ساعت'},
+                        {label:'مدت درمان',value:`${toFaDigits(ind.duration)} روز`},
+                        {label:'دستور رفرنس',value:band.note||'طبق گروه سنی انتخاب‌شده'}
+                    ]);
 
                     DOM.resultWeight.classList.remove(
                         'hidden'
@@ -3071,30 +3047,13 @@
                     const dailyVol =
                         nysVol * 4;
 
-                    DOM.resultWeight.innerHTML =
-                        `<strong>وزن:
-                            <span class="ltr-text">
-                                ${toFaDigits(weight)} kg
-                            </span>
-                        </strong>
-                        <br><br>
-                        • حجم هر نوبت:
-                        <span class="highlight-dose ltr-text">
-                            ${toFaDigits(nysVol)} mL
-                        </span>
-                        <br>
-                        • فواصل مصرف:
-                        <strong>هر ۶ ساعت</strong>
-                        <br>
-                        • مجموع حجم روزانه:
-                        <span class="ltr-text">
-                            ${toFaDigits(dailyVol)} mL/day
-                        </span>
-                        <br>
-                        • طول درمان:
-                        <strong>
-                            حداقل تا ۴۸ ساعت پس از رفع علائم
-                        </strong>`;
+                    renderDoseResult(DOM.resultWeight,'نتیجه محاسبه دوز',[
+                        {label:'وزن کودک',value:`${toFaDigits(weight)} kg`},
+                        {label:'حجم هر نوبت',value:`${toFaDigits(nysVol)} mL`,primary:true},
+                        {label:'فاصله مصرف',value:'هر ۶ ساعت'},
+                        {label:'مجموع حجم روزانه',value:`${toFaDigits(dailyVol)} mL/day`},
+                        {label:'مدت درمان',value:'حداقل تا ۴۸ ساعت پس از رفع علائم'}
+                    ]);
 
                     DOM.resultWeight.classList.remove(
                         'hidden'
@@ -3124,46 +3083,13 @@
                         24 /
                         ind.dosesPerDay;
 
-                    DOM.resultWeight.innerHTML =
-                        `<strong>وزن:
-                            <span class="ltr-text">
-                                ${toFaDigits(weight)} kg
-                            </span>
-                        </strong>
-                        <br><br>
-                        • حجم کل روزانه:
-                        <span class="ltr-text">
-                            ${toFaDigits(
-                                totalMlDay.toFixed(1)
-                            )} mL/day
-                        </span>
-                        <br>
-                        • حجم هر نوبت:
-                        <span class="highlight-dose ltr-text">
-                            ${toFaDigits(
-                                parseFloat(
-                                    mlPerDose.toFixed(1)
-                                )
-                            )} mL
-                        </span>
-                        <br>
-                        • فواصل مصرف:
-                        <strong>
-                            هر
-                            <span class="ltr-text">
-                                ${toFaDigits(interval)}
-                            </span>
-                            ساعت
-                        </strong>
-                        <br>
-                        • دوره اولیه:
-                        <strong>
-                            ${toFaDigits(ind.duration)} روز
-                        </strong>
-                        <br>
-                        • نکته:
-                        دوز بر اساس قوام مدفوع و پاسخ بیمار
-                        قابل تنظیم است.`;
+                    renderDoseResult(DOM.resultWeight,'نتیجه محاسبه دوز',[
+                        {label:'وزن کودک',value:`${toFaDigits(weight)} kg`},
+                        {label:'حجم کل روزانه',value:`${toFaDigits(Number(totalMlDay.toFixed(1)))} mL/day`},
+                        {label:'حجم هر نوبت',value:`${formatDoseNumber(mlPerDose)} mL`,primary:true},
+                        {label:'فاصله مصرف',value:`هر ${toFaDigits(interval)} ساعت`},
+                        {label:'مدت اولیه',value:`${toFaDigits(ind.duration)} روز`}
+                    ],'مقدار مصرف با توجه به قوام مدفوع و پاسخ بیمار قابل تنظیم است.');
 
                     DOM.resultWeight.classList.remove(
                         'hidden'
@@ -3207,50 +3133,13 @@
                         doseMgNext /
                         strength.mgPerMl;
 
-                    DOM.resultWeight.innerHTML =
-                        `<strong>وزن:
-                            <span class="ltr-text">
-                                ${toFaDigits(weight)} kg
-                            </span>
-                        </strong>
-                        <br><br>
-
-                        <i
-                            class="fas fa-check-circle"
-                            style="color:var(--success-text);"
-                        ></i>
-                        <strong>روز اول:</strong>
-                        <span class="highlight-dose ltr-text">
-                            ${toFaDigits(
-                                volDay1.toFixed(1)
-                            )} mL
-                        </span>
-                        (معادل
-                        ${toFaDigits(
-                            doseMgDay1.toFixed(1)
-                        )} mg)
-
-                        <br>
-
-                        <i
-                            class="fas fa-check-circle"
-                            style="color:var(--success-text);"
-                        ></i>
-
-                        <strong>روز دوم تا پنجم:</strong>
-                        <span class="highlight-dose ltr-text">
-                            ${toFaDigits(
-                                volNext.toFixed(1)
-                            )} mL
-                        </span>
-                        (معادل
-                        ${toFaDigits(
-                            doseMgNext.toFixed(1)
-                        )} mg)
-                        <br>
-
-                        • فواصل مصرف:
-                        <strong>هر ۲۴ ساعت</strong>`;
+                    renderDoseResult(DOM.resultWeight,'نتیجه محاسبه دوز',[
+                        {label:'وزن کودک',value:`${toFaDigits(weight)} kg`},
+                        {label:'روز اول',value:`${formatDoseNumber(volDay1)} mL • ${toFaDigits(Number(doseMgDay1.toFixed(1)))} mg`,primary:true},
+                        {label:'روز دوم تا پنجم',value:`${formatDoseNumber(volNext)} mL • ${toFaDigits(Number(doseMgNext.toFixed(1)))} mg`,primary:true},
+                        {label:'فاصله مصرف',value:'هر ۲۴ ساعت'},
+                        {label:'الگوی درمان',value:'دوز بارگیری روز اول و سپس دوز نگهدارنده'}
+                    ]);
 
                     DOM.resultWeight.classList.remove(
                         'hidden'
@@ -3348,6 +3237,7 @@
                     {label:'وزن کودک',value:`${toFaDigits(weight)} kg`},
                     {label:'مقدار ماده مؤثره در هر نوبت',value:`${toFaDigits(parseFloat(mgPerDose.toFixed(1)))} ${currentDrugWeight.id==='nystatin'?'Unit':'mg'}`},
                     {label:'حجم هر نوبت',value:`${formattedVol} mL`,primary:true},
+                    {label:'مبنای محاسبه هر نوبت',value:`${toFaDigits(Number((ind.mgPerKgPerDay/ind.dosesPerDay).toFixed(2)))} ${currentDrugWeight.id==='nystatin'?'Unit':'mg'}/kg/dose`},
                     {label:'مقدار کل روزانه',value:`${toFaDigits(parseFloat(totalMgDay.toFixed(1)))} ${currentDrugWeight.id==='nystatin'?'Unit/day':'mg/day'}`},
                     {label:'فاصله مصرف',value:`هر ${toFaDigits(interval)} ساعت`},
                     {label:'مدت درمان',value:`${toFaDigits(ind.duration)} روز`}
@@ -3419,7 +3309,7 @@
                         document.createElement('option');
 
                     opt.value = d.id;
-                    opt.textContent = d.name;
+                    opt.textContent = displayDrugName(d.name);
 
                     DOM.ageDrugSelect.appendChild(opt);
                 });
