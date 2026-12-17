@@ -900,6 +900,7 @@
                     {
                         id: "cefixime",
                         name: "Cefixime (سفیکسیم)",
+                        requiresAgeInput: true,
 
                         notes: `✅ گروه دارویی: سفالوسپورین نسل سوم خوراکی.
 
@@ -927,6 +928,7 @@
                             {
                                 id: "ind_cef_1",
                                 name: "یک‌بار در روز (OD)",
+                                minAgeYears: 0.5,
                                 mgPerKgPerDay: 8,
                                 dosesPerDay: 1,
                                 duration: 7,
@@ -935,6 +937,7 @@
                             {
                                 id: "ind_cef_2",
                                 name: "دو بار در روز (هر ۱۲ ساعت)",
+                                minAgeYears: 0.5,
                                 mgPerKgPerDay: 8,
                                 dosesPerDay: 2,
                                 duration: 7,
@@ -1367,6 +1370,7 @@
                     {
                         id: "theophylline_g",
                         name: "Theophylline G (تئوفیلین جی)",
+                        doseMode: "notWeightBased",
 
                         notes: `✅ ترکیب تئوفیلین + گایافنزین.
 
@@ -1390,15 +1394,7 @@
                             }
                         ],
 
-                        indications: [
-                            {
-                                id: "ind_theo_1",
-                                name: "برونکواسپاسم (هر ۶ ساعت)",
-                                mgPerKgPerDay: 20,
-                                dosesPerDay: 4,
-                                duration: 5
-                            }
-                        ]
+                        indications: []
                     },
 
                     {
@@ -1655,6 +1651,7 @@
                     {
                         id: "corizan",
                         name: "Corizan Cold & Flu (کوریزان)",
+                        doseMode: "notWeightBased",
 
                         notes: `✅ فرآورده ترکیبی سرماخوردگی/تب است و ترکیب دقیق هر محصول باید از روی برچسب همان فرآورده بررسی شود.
 
@@ -1676,17 +1673,7 @@
                             }
                         ],
 
-                        indications: [
-                            {
-                                id: "ind_cori_1",
-                                name: "سرماخوردگی و تب (هر ۶ ساعت)",
-                                mgPerKgPerDay: 60,
-                                dosesPerDay: 4,
-                                duration: 3,
-                                maxDailyMg: 3750,
-                                maxDailyMgPerKg: 75
-                            }
-                        ]
+                        indications: []
                     }
                 ],
 
@@ -2062,6 +2049,7 @@
                     {
                         id: "nystatin",
                         name: "Nystatin (نیستاتین)",
+                        doseMode: "notWeightBased",
 
                         notes: `✅ گروه دارویی: ضدقارچ پلی‌ین موضعی.
 
@@ -2087,15 +2075,7 @@
                             }
                         ],
 
-                        indications: [
-                            {
-                                id: "ind_nys_1",
-                                name: "برفک دهان",
-                                mgPerKgPerDay: 160000,
-                                dosesPerDay: 4,
-                                duration: 7
-                            }
-                        ]
+                        indications: []
                     }
                 ],
 
@@ -2386,16 +2366,16 @@
                         {
                             minAge: 2,
                             maxAge: 5.9,
-                            totalDailyMg: 30,
-                            doses: 1,
-                            note: "برای این فرآورده و این بازه سنی، دوز استاندارد این شکل دارویی در رفرنس انتخابی تعریف نشده است."
+                            totalDailyMg: 60,
+                            doses: 2,
+                            note: "۳۰ میلی‌گرم (۵ سی‌سی) هر ۱۲ ساعت؛ مجموع ۶۰ میلی‌گرم در روز."
                         },
                         {
                             minAge: 6,
                             maxAge: 11.9,
                             totalDailyMg: 60,
                             doses: 2,
-                            note: "۳۰ میلی‌گرم (۵ سی‌سی) دو بار در روز"
+                            note: "۳۰ میلی‌گرم (۵ سی‌سی) هر ۱۲ ساعت"
                         },
                         {
                             minAge: 12,
@@ -2718,9 +2698,9 @@
                  * ولی برای دوز صحیح نیاز به سن دارند
                  */
                 if (
-                    currentDrugWeight.doseMode ===
-                    'ageInWeight' ||
-                    currentDrugWeight.doseMode === 'perDose'
+                    currentDrugWeight.doseMode === 'ageInWeight' ||
+                    currentDrugWeight.doseMode === 'perDose' ||
+                    currentDrugWeight.requiresAgeInput
                 ) {
 
                     DOM.doseAgeWrapper.classList.remove('hidden');
