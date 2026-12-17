@@ -2925,7 +2925,12 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                     const ageInvalid = age < minAge ||
                         (ind.ageUpperExclusive ? age >= maxAge : age > maxAge);
                     if (ageInvalid) {
-                        return alert(`این رژیم برای سن واردشده در محدوده سنی تعریف‌شده نیست. محدوده: ${minAge} تا ${ind.ageUpperExclusive ? "کمتر از " : ""}${maxAge} سال.`);
+                        renderDoseResult(DOM.resultWeight, 'خارج از محدوده سنی رژیم', [
+                            {label:'سن واردشده',value:toFaDigits(age) + ' سال'},
+                            {label:'محدوده این رژیم',value:toFaDigits(minAge) + ' تا ' + (ind.ageUpperExclusive ? 'کمتر از ' : '') + (Number.isFinite(maxAge) ? toFaDigits(maxAge) : 'بدون سقف اعلام‌شده') + ' سال'},
+                            {label:'دوز / حجم قابل استفاده',value:'۰؛ برای این سن دوز توصیه‌شده‌ای در این رژیم تعریف نشده است.',primary:true}
+                        ], 'عدد صفر به معنی عدم توصیه این رژیم در سن واردشده است؛ از دوز این بخش برای بیمار استفاده نکنید و رژیم متناسب با سن را از رفرنس اختصاصی بررسی کنید.');
+                        return;
                     }
                     const rawMin = weight * ind.doseMin;
                     const rawMax = weight * ind.doseMax;
@@ -3086,7 +3091,14 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                     if (!Number.isFinite(enteredAge) || enteredAge < 0) return alert('سن کودک را بر حسب سال وارد کنید.');
                     const minAge = ind.minAgeYears ?? 0;
                     const maxAge = ind.maxAgeYears ?? Infinity;
-                    if (enteredAge < minAge || (ind.ageUpperExclusive ? enteredAge >= maxAge : enteredAge > maxAge)) return alert('سن واردشده خارج از محدوده مجاز این رژیم است.');
+                    if (enteredAge < minAge || (ind.ageUpperExclusive ? enteredAge >= maxAge : enteredAge > maxAge)) {
+                        renderDoseResult(DOM.resultWeight, 'خارج از محدوده سنی رژیم', [
+                            {label:'سن واردشده',value:toFaDigits(enteredAge) + ' سال'},
+                            {label:'محدوده این رژیم',value:toFaDigits(minAge) + ' تا ' + (ind.ageUpperExclusive ? 'کمتر از ' : '') + (Number.isFinite(maxAge) ? toFaDigits(maxAge) : 'بدون سقف اعلام‌شده') + ' سال'},
+                            {label:'دوز / حجم قابل استفاده',value:'۰؛ برای این سن دوز توصیه‌شده‌ای در این رژیم تعریف نشده است.',primary:true}
+                        ], 'عدد صفر به معنی عدم توصیه این رژیم در سن واردشده است؛ از این رژیم خارج از محدوده سنی استفاده نکنید.');
+                        return;
+                    }
                 }
                 const dosesPerDay = Number(ind.dosesPerDay);
                 if (!Number.isFinite(dosesPerDay) || dosesPerDay <= 0) return alert('تعداد نوبت‌های مصرف برای این رژیم تعریف نشده است.');
