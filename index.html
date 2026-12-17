@@ -353,6 +353,39 @@
                 flex: 1 1 45%;
             }
         }
+ 
+        /* سامانه طراحی یکپارچه سافیرا */
+        :root { --bg-main:#f3f6fb; --bg-card:#fff; --text-primary:#172033; --text-secondary:#596579; --border-light:#e4e9f1; --primary-color:#2563a6; --primary-hover:#1d4f87; --secondary-bg:#f5f8fc; --warning-bg:#fff7e8; --warning-border:#f2d39b; --warning-text:#9a5b08; --info-bg:#eef6ff; --info-border:#c9def6; --success-text:#147d55; --radius-soft:20px; }
+        body[data-theme="dark"] { --bg-main:#101722; --bg-card:#192536; --text-primary:#edf3fb; --text-secondary:#aab8ca; --border-light:#304158; --primary-color:#6aa9ed; --primary-hover:#8bbcf0; --secondary-bg:#142033; --warning-bg:#382b19; --warning-border:#76552a; --warning-text:#ffd18a; --info-bg:#172e45; --info-border:#315879; --success-text:#65d6a4; }
+        html { direction:rtl; } body { line-height:1.85; } button,input,select { font:inherit; }
+        .top-title { border-radius:14px; padding:10px 16px; } .container { border:1px solid var(--border-light); }
+        .sub-title { font-size:1.05rem; line-height:1.9; }
+        .warning-box,.note-box,.dose-box,.result-box { border-radius:16px; padding:16px 18px; line-height:1.95; }
+        .warning-box { background:var(--warning-bg); border-color:var(--warning-border); color:var(--warning-text); }
+        .note-box { background:var(--secondary-bg); border:1px solid var(--border-light); border-inline-start:4px solid var(--primary-color); }
+        .dose-box { background:var(--info-bg); border:1px solid var(--info-border); }
+        .tabs-container { border-radius:14px; padding:5px; } .tab-btn { border-radius:11px; min-height:46px; }
+        .tab-btn.active { background:var(--primary-color); color:#fff; box-shadow:none; }
+        .category-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+        .cat-btn { min-height:46px; border-radius:12px; flex:initial; padding:9px 7px; }
+        .cat-btn.active { box-shadow:0 3px 10px rgba(37,99,166,.16); }
+        .input-group,.info-wrapper { margin-block-end:18px; } label { font-size:.94rem; margin-block-end:7px; }
+        input[type="number"],select { min-height:50px; border-radius:12px; border:1px solid var(--border-light); background:var(--secondary-bg); padding:11px 14px; text-align:right; }
+        select,option { direction:rtl; } .btn { min-height:50px; border-radius:12px; flex:1 1 150px; }
+        .btn-primary { background:var(--primary-color); } .btn-primary:hover { background:var(--primary-hover); } .btn-secondary { background:var(--secondary-bg); }
+        .result-box { background:var(--bg-card); border:1px solid var(--border-light); border-top:4px solid var(--success-text); margin-block-start:20px; box-shadow:var(--shadow-base); font-size:.96rem; }
+        .result-box .result-heading { display:block; font-size:1.04rem; font-weight:800; margin-block-end:12px; }
+        .result-box .result-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-block:12px; }
+        .result-box .result-item { background:var(--secondary-bg); border:1px solid var(--border-light); border-radius:12px; padding:10px 12px; min-width:0; }
+        .result-box .result-label { display:block; color:var(--text-secondary); font-size:.82rem; margin-block-end:4px; }
+        .result-box .result-value { display:block; font-weight:800; color:var(--text-primary); }
+        .result-box .result-primary { background:var(--info-bg); border-color:var(--info-border); }
+        .result-box .result-primary .result-value { color:var(--primary-color); font-size:1.12rem; }
+        .result-box .result-notice { display:block; margin-block-start:12px; padding:10px 12px; border-radius:10px; background:var(--warning-bg); color:var(--warning-text); font-size:.88rem; }
+        .highlight-dose { border-radius:9px; padding:3px 9px; } .ltr-text { unicode-bidi:isolate; }
+        .footer { margin-block-start:26px; }
+        @media(max-width:480px) { .category-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); } .result-box .result-grid { grid-template-columns:1fr 1fr; } .container { padding:16px 13px; } .top-title { font-size:.92rem; } }
+
     </style>
 </head>
 <body>
@@ -443,7 +476,7 @@
                 </label>
 
                 <select id="drugSelect">
-                    <option value="">-- ابتدا دسته درمانی را انتخاب کنید --</option>
+                    <option value="">-- ابتدا دسته دارویی را انتخاب کنید --</option>
                 </select>
             </div>
 
@@ -564,7 +597,7 @@
             <div class="input-group">
                 <label for="ageDrugSelect">
                     <i class="fas fa-pills" aria-hidden="true"></i>
-                    انتخاب داروی سن‌محور
+                    انتخاب دارو
                 </label>
 
                 <select id="ageDrugSelect">
@@ -624,7 +657,7 @@
         <footer class="footer">
             <div class="footer-links">
                 <div>
-                    توسعه‌یافته بر اساس مستندات بالینی UpToDate, Nelson و Harriet Lane
+                    مبتنی بر منابع بالینی معتبر از جمله UpToDate، Nelson و Harriet Lane
                 </div>
 
                 <a
@@ -2461,6 +2494,21 @@
                     .replace(/[0-9]/g, d => persianMap[d]);
             }
 
+            function formatDoseNumber(value) {
+                const n=Number(value); if(!Number.isFinite(n)) return '—';
+                return toFaDigits(Number(n.toFixed(Math.abs(n)<1?2:1)));
+            }
+            function renderDoseResult(target,title,items,notice='') {
+                const cells=items.map(item=>'<div class="result-item '+(item.primary?'result-primary':'')+'"><span class="result-label">'+item.label+'</span><span class="result-value">'+item.value+'</span></div>').join('');
+                target.innerHTML='<span class="result-heading">'+title+'</span><div class="result-grid">'+cells+'</div>'+(notice?'<span class="result-notice">'+notice+'</span>':'');
+                target.classList.remove('hidden');
+            }
+            function displayDrugName(name) {
+                const text=String(name||''); const open=text.indexOf('('), close=text.lastIndexOf(')');
+                if(open>=0&&close>open){const fa=text.slice(open+1,close);if(/[\u0600-\u06FF]/.test(fa))return fa;}
+                return name;
+            }
+
             const DOM = {
                 themeSwitch: document.getElementById('themeSwitch'),
                 themeIcon: document.getElementById('themeIcon'),
@@ -2594,7 +2642,7 @@
                         document.createElement('option');
 
                     opt.value = d.id;
-                    opt.textContent = d.name;
+                    opt.textContent = displayDrugName(d.name);
 
                     DOM.drugSelect.appendChild(opt);
                 });
@@ -2900,17 +2948,19 @@
                     const rangeDose = ind.doseMin !== ind.doseMax;
                     const capNote = ind.maxDoseMg && rawMax > ind.maxDoseMg ? `<br><span style="color:var(--warning-text)">سقف ${toFaDigits(ind.maxDoseMg)} mg در هر نوبت اعمال شده است.</span>` : "";
                     const noteHtml = ind.note ? `<br><span>${ind.note}</span>` : "";
-                    DOM.resultWeight.innerHTML = `
-                        <strong>وزن: <span class="ltr-text">${toFaDigits(weight)} kg</span></strong><br><br>
-                        • دوز هر نوبت: <span class="highlight-dose ltr-text">${rangeDose ? fmt(mgMin)+"–"+fmt(mgMax) : fmt(mgMax)} mg</span>
-                        (${rangeDose ? fmt(ind.doseMin)+"–"+fmt(ind.doseMax) : fmt(ind.doseMax)} mg/kg/dose)<br>
-                        • حجم هر نوبت: <span class="highlight-dose ltr-text">${rangeDose ? fmt(mlMin)+"–"+fmt(mlMax) : fmt(mlMax)} mL</span><br>
-                        • مسیر مصرف: <strong>${ind.route === "IV" ? "انفوزیون وریدی؛ بولوس نشود" : "خوراکی"}</strong><br>
-                        • فواصل مصرف: <strong>${intervalText}</strong><br>
-                        • مدت: <strong>${durationText}</strong>
-                        ${capNote}${noteHtml}
-                        <br><small>محاسبه صرفاً بر اساس رژیم انتخاب‌شده است؛ تصمیم درمانی باید با وضعیت بالینی، عملکرد کلیه و حساسیت میکروبی تطبیق داده شود.</small>`;
-                    DOM.resultWeight.classList.remove('hidden');
+                    const doseText=rangeDose?`${fmt(mgMin)}–${fmt(mgMax)} mg`:`${fmt(mgMax)} mg`;
+                    const volumeText=rangeDose?`${fmt(mlMin)}–${fmt(mlMax)} mL`:`${fmt(mlMax)} mL`;
+                    const capText=ind.maxDoseMg&&rawMax>ind.maxDoseMg?`سقف ${toFaDigits(ind.maxDoseMg)} mg در هر نوبت اعمال شده است.`:'';
+                    const detailText=ind.note||'محاسبه باید با وضعیت بالینی، عملکرد کلیه و حساسیت میکروبی تطبیق داده شود.';
+                    renderDoseResult(DOM.resultWeight,'نتیجه محاسبه دوز',[
+                        {label:'وزن کودک',value:`${toFaDigits(weight)} kg`},
+                        {label:'مقدار ماده مؤثره در هر نوبت',value:doseText},
+                        {label:'حجم هر نوبت',value:volumeText,primary:true},
+                        {label:'مبنای محاسبه',value:`${toFaDigits(ind.doseMin)}–${toFaDigits(ind.doseMax)} mg/kg/dose`},
+                        {label:'مسیر مصرف',value:ind.route==='IV'?'انفوزیون وریدی':'خوراکی'},
+                        {label:'فاصله مصرف',value:intervalText},
+                        {label:'مدت درمان',value:durationText}
+                    ],[capText,detailText].filter(Boolean).join(' '));
                     return;
                 }
 
@@ -3293,55 +3343,15 @@
                     24 /
                     ind.dosesPerDay;
 
-                DOM.resultWeight.innerHTML =
-                    `<strong>وزن:
-                        <span class="ltr-text">
-                            ${toFaDigits(weight)} kg
-                        </span>
-                    </strong>
-                    <br><br>
-
-                    • حجم هر نوبت:
-                    <span class="highlight-dose ltr-text">
-                        ${formattedVol} mL
-                    </span>
-
-                    <br>
-
-                    • فواصل مصرف:
-                    <strong>
-                        هر
-                        <span class="ltr-text">
-                            ${toFaDigits(interval)}
-                        </span>
-                        ساعت
-                    </strong>
-
-                    <br>
-
-                    • دوره درمان:
-                    <strong>
-                        <span class="ltr-text">
-                            ${toFaDigits(ind.duration)}
-                        </span>
-                        روز
-                    </strong>
-
-                    <br>
-
-                    • معادل ماده مؤثره:
-                    <span class="ltr-text">
-                        ${toFaDigits(
-                            mgPerDose.toFixed(1)
-                        )} mg
-                    </span>
-                    در هر دوز
-
-                    ${warningHtml}`;
-
-                DOM.resultWeight.classList.remove(
-                    'hidden'
-                );
+                const dailyCapText=warningHtml?'سقف مجاز روزانه در محاسبه اعمال شده است.':'';
+                renderDoseResult(DOM.resultWeight,'نتیجه محاسبه دوز',[
+                    {label:'وزن کودک',value:`${toFaDigits(weight)} kg`},
+                    {label:'مقدار ماده مؤثره در هر نوبت',value:`${toFaDigits(parseFloat(mgPerDose.toFixed(1)))} ${currentDrugWeight.id==='nystatin'?'Unit':'mg'}`},
+                    {label:'حجم هر نوبت',value:`${formattedVol} mL`,primary:true},
+                    {label:'مقدار کل روزانه',value:`${toFaDigits(parseFloat(totalMgDay.toFixed(1)))} ${currentDrugWeight.id==='nystatin'?'Unit/day':'mg/day'}`},
+                    {label:'فاصله مصرف',value:`هر ${toFaDigits(interval)} ساعت`},
+                    {label:'مدت درمان',value:`${toFaDigits(ind.duration)} روز`}
+                ],dailyCapText);
             });
 
             /* =====================================================
@@ -3596,56 +3606,14 @@
                                 )
                             );
 
-                    DOM.resultAge.innerHTML =
-                        `<strong>سن:
-                            <span class="ltr-text">
-                                ${toFaDigits(age)} سال
-                            </span>
-                        </strong>
-                        <br><br>
-
-                        • حجم هر نوبت:
-                        <span class="highlight-dose ltr-text">
-                            ${formattedVol} mL
-                        </span>
-
-                        <br>
-
-                        • فواصل مصرف:
-                        <strong>
-                            ${
-                                band.doses === 1
-                                    ? "روزانه یک‌بار"
-                                    : `هر
-                                        <span class="ltr-text">
-                                            ${toFaDigits(
-                                                24 / band.doses
-                                            )}
-                                        </span>
-                                        ساعت`
-                            }
-                        </strong>
-
-                        <br>
-
-                        • مقدار ماده مؤثره:
-                        <span class="ltr-text">
-                            ${toFaDigits(
-                                mgPerDose.toFixed(2)
-                            )} mg
-                        </span>
-                        در هر دوز
-
-                        <br>
-
-                        • دستور بالینی:
-                        <strong>
-                            ${band.note}
-                        </strong>`;
-
-                    DOM.resultAge.classList.remove(
-                        'hidden'
-                    );
+                    const ageInterval=band.doses===1?'روزانه یک‌بار':`هر ${toFaDigits(24/band.doses)} ساعت`;
+                    renderDoseResult(DOM.resultAge,'نتیجه محاسبه دوز',[
+                        {label:'سن کودک',value:`${toFaDigits(age)} سال`},
+                        {label:'مقدار ماده مؤثره در هر نوبت',value:`${toFaDigits(Number(mgPerDose.toFixed(2)))} mg`},
+                        {label:'حجم هر نوبت',value:`${formatDoseNumber(mlPerDose)} mL`,primary:true},
+                        {label:'فاصله مصرف',value:ageInterval},
+                        {label:'دستور بالینی',value:band.note||'طبق گروه سنی انتخاب‌شده'}
+                    ]);
                 }
             );
 
