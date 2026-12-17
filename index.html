@@ -2553,6 +2553,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                     [/CDC/gi, 'مرکز کنترل و پیشگیری بیماری‌ها'],
                     [/Codeine/gi, 'کدئین'], [/TMP/gi, 'تری‌متوپریم'],
                     [/\band\b/gi, 'و'], [/\bor\b/gi, 'یا'], [/\bwith\b/gi, 'با'], [/\bfor\b/gi, 'برای'],
+                    [/\byears?\b/gi, 'سال'], [/\bmonths?\b/gi, 'ماه'], [/\bweeks?\b/gi, 'هفته'], [/\bhours?\b/gi, 'ساعت'],
                     [/ES-(\d+)/gi, 'ای‌اس-$1'],
                     [/Unit/gi, 'واحد'], [/\bAOM\b/gi, 'اوتیت میانی حاد'],
                     [/\bUTI\b/gi, 'عفونت ادراری'], [/\bOD\b/gi, 'روزی یک‌بار'],
@@ -2569,6 +2570,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                 text = text.replace(/(\d)\s*mg\b/gi, '$1 میلی‌گرم');
                 text = text.replace(/(\d)\s*-\s*(\d)/g, '$1 تا $2');
                 text = text.replace(/\s*\/\s*/g, ' و ');
+                text = text.replace(/\s*;\s*/g, '؛ ');
                 text = text.replace(/[0-9]/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
                 text = text.replace(/([۰-۹0-9])(میلی‌لیتر|میلی‌گرم)/g, '$1 $2');
                 text = text.replace(/عفونت ادراریها/g, 'عفونت‌های ادراری');
