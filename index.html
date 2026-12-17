@@ -2507,6 +2507,75 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                 '9':'۹'
             };
 
+            function formatUiText(value) {
+                let text = String(value ?? '');
+                const replacements = [
+                    [/infantile hypertrophic pyloric stenosis/gi, 'تنگی هیپرتروفیک پیلور در شیرخواران'],
+                    [/Clostridioides difficile/gi, 'کلستریدیوئیدس دیفیسیل'],
+                    [/cefuroxime axetil/gi, 'سفوروکسیم آکستیل'],
+                    [/acute abdomen/gi, 'شکم حاد'],
+                    [/CNS depressant/gi, 'داروی تضعیف‌کننده سیستم عصبی مرکزی'],
+                    [/QT-prolonging/gi, 'طولانی‌کننده فاصله QT'],
+                    [/Long QT/gi, 'طولانی بودن فاصله QT'],
+                    [/mg\s*\/\s*kg\s*\/\s*day/gi, 'میلی‌گرم به‌ازای کیلوگرم در شبانه‌روز'],
+                    [/mg\s*\/\s*kg\s*\/\s*dose/gi, 'میلی‌گرم به‌ازای کیلوگرم در هر نوبت'],
+                    [/mL\s*\/\s*kg\s*\/\s*day/gi, 'میلی‌لیتر به‌ازای کیلوگرم در شبانه‌روز'],
+                    [/mg\s*\/\s*day/gi, 'میلی‌گرم در شبانه‌روز'],
+                    [/mL\s*\/\s*day/gi, 'میلی‌لیتر در شبانه‌روز'],
+                    [/mg\s*\/\s*dose/gi, 'میلی‌گرم در هر نوبت'],
+                    [/mg\s*\/\s*mL/gi, 'میلی‌گرم در هر میلی‌لیتر'],
+                    [/Acetaminophen/gi, 'استامینوفن'], [/Dextromethorphan/gi, 'دکسترومتورفان'],
+                    [/Diphenhydramine/gi, 'دیفن‌هیدرامین'], [/Chlorpheniramine/gi, 'کلرفنیرامین'],
+                    [/Pseudoephedrine/gi, 'پسودوافدرین'], [/Phenylephrine/gi, 'فنیل‌افرین'],
+                    [/Guaifenesin/gi, 'گایافنزین'], [/Theophylline/gi, 'تئوفیلین'],
+                    [/dicycloverine/gi, 'دایسیکلوورین'], [/dicyclomine/gi, 'دیسیکلومین'],
+                    [/Cryptosporidium/gi, 'کریپتوسپوریدیوم'], [/Giardia lamblia/gi, 'ژیاردیا لامبلیا'],
+                    [/warfarin/gi, 'وارفارین'], [/extrapyramidal/gi, 'خارج‌هرمی'],
+                    [/hypertrophic/gi, 'هیپرتروفیک'], [/pyloric stenosis/gi, 'تنگی پیلور'],
+                    [/paradoxical/gi, 'متناقض'], [/overdose/gi, 'مصرف بیش‌ازحد'],
+                    [/sedation/gi, 'آرام‌بخشی'], [/cutoff/gi, 'مرز سنی'],
+                    [/depressant/gi, 'تضعیف‌کننده'], [/phosphate/gi, 'فسفات'],
+                    [/NSAID/gi, 'داروی ضدالتهاب غیراستروئیدی'],
+                    [/MAOI/gi, 'مهارکننده مونوآمین اکسیداز'],
+                    [/SSRI/gi, 'مهارکننده انتخابی بازجذب سروتونین'],
+                    [/SNRI/gi, 'مهارکننده بازجذب سروتونین و نوراپی‌نفرین'],
+                    [/MRSA/gi, 'استافیلوکوک اورئوس مقاوم به متی‌سیلین'],
+                    [/GERD/gi, 'ریفلاکس معده به مری'], [/CNS/gi, 'سیستم عصبی مرکزی'],
+                    [/ORS/gi, 'محلول خوراکی جبران آب و املاح'],
+                    [/TDM/gi, 'پایش غلظت سرمی دارو'],
+                    [/GTFCC/gi, 'کارگروه جهانی کنترل وبا'],
+                    [/SmPC/gi, 'خلاصه مشخصات فرآورده'],
+                    [/FDA/gi, 'سازمان غذا و داروی آمریکا'],
+                    [/CDC/gi, 'مرکز کنترل و پیشگیری بیماری‌ها'],
+                    [/Codeine/gi, 'کدئین'], [/TMP/gi, 'تری‌متوپریم'],
+                    [/Unit/gi, 'واحد'], [/\bAOM\b/gi, 'اوتیت میانی حاد'],
+                    [/\bUTI\b/gi, 'عفونت ادراری'], [/\bOD\b/gi, 'روزی یک‌بار'],
+                    [/\bIV\b/gi, 'وریدی'], [/\bPO\b/gi, 'خوراکی'],
+                    [/\bK\s*\/\s*Mg\b/gi, 'پتاسیم و منیزیم'],
+                    [/\bmg\b/gi, 'میلی‌گرم'], [/\bmL\b/gi, 'میلی‌لیتر'],
+                    [/\bkg\b/gi, 'کیلوگرم'], [/\bg\b/gi, 'گرم'],
+                    [/\bday\b/gi, 'روز'], [/\bdose\b/gi, 'نوبت مصرف']
+                ];
+                for (const [pattern, replacement] of replacements) text = text.replace(pattern, replacement);
+                text = text.replace(/(\d),(\d{3})(?!\d)/g, '$1٬$2');
+                text = text.replace(/(\d)\.(\d)/g, '$1٫$2');
+                text = text.replace(/(\d)\s*-\s*(\d)/g, '$1 تا $2');
+                text = text.replace(/\s*\/\s*/g, ' و ');
+                text = text.replace(/[0-9]/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
+                text = text.replace(/[ \t]{2,}/g, ' ').replace(/،\s*،/g, '،').trim();
+                return text;
+            }
+
+            function formatStrengthLabel(value) {
+                let text = String(value ?? '');
+                text = text.replace(/(\d[\d,]*(?:\.\d+)?)\s*mg\s*\/\s*(\d+(?:\.\d+)?)\s*mL/gi, '$1 میلی‌گرم در $2 میلی‌لیتر');
+                text = text.replace(/(\d[\d,]*(?:\.\d+)?)\s*Unit\s*\/\s*(\d+(?:\.\d+)?)\s*mL/gi, '$1 واحد در $2 میلی‌لیتر');
+                text = text.replace(/(\d+(?:\.\d+)?)\s*g\s*\/\s*(\d+(?:\.\d+)?)\s*mL/gi, '$1 گرم در $2 میلی‌لیتر');
+                text = text.replace(/(\d+(?:\.\d+)?)\s*mg\s*\/\s*mL/gi, '$1 میلی‌گرم در هر میلی‌لیتر');
+                text = text.replace(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/g, '$1 + $2');
+                return formatUiText(text);
+            }
+
             function toFaDigits(num) {
                 if (
                     num === undefined ||
@@ -2526,8 +2595,8 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                 return toFaDigits(Number(n.toFixed(Math.abs(n)<1?2:1)));
             }
             function renderDoseResult(target,title,items,notice='') {
-                const cells=items.map(item=>'<div class="result-item '+(item.primary?'result-primary':'')+'"><span class="result-label">'+item.label+'</span><span class="result-value" dir="auto">'+item.value+'</span></div>').join('');
-                target.innerHTML='<span class="result-heading">'+title+'</span><div class="result-grid">'+cells+'</div>'+(notice?'<span class="result-notice">'+notice+'</span>':'');
+                const cells=items.map(item=>'<div class="result-item '+(item.primary?'result-primary':'')+'"><span class="result-label">'+formatUiText(item.label)+'</span><span class="result-value" dir="auto">'+formatUiText(item.value)+'</span></div>').join('');
+                target.innerHTML='<span class="result-heading">'+formatUiText(title)+'</span><div class="result-grid">'+cells+'</div>'+(notice?'<span class="result-notice">'+formatUiText(notice)+'</span>':'');
                 target.classList.remove('hidden');
             }
             function displayDrugName(name) {
@@ -2732,8 +2801,8 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                     return;
                 }
 
-                DOM.drugNotes.innerHTML =
-                    currentDrugWeight.notes || '';
+                DOM.drugNotes.textContent =
+                    formatUiText(currentDrugWeight.notes || '');
 
                 DOM.drugNotesWrapper.classList.remove('hidden');
 
@@ -2761,7 +2830,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                         document.createElement('option');
 
                     opt.value = s.id;
-                    opt.textContent = s.label;
+                    opt.textContent = formatStrengthLabel(s.label);
 
                     DOM.strengthSelect.appendChild(opt);
                 });
@@ -2777,7 +2846,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                         document.createElement('option');
 
                     opt.value = i.id;
-                    opt.textContent = i.name;
+                    opt.textContent = formatUiText(i.name);
 
                     DOM.diseaseSelect.appendChild(opt);
                 });
@@ -2825,7 +2894,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                     matching.forEach(s => {
                         const opt = document.createElement('option');
                         opt.value = s.id;
-                        opt.textContent = s.label;
+                        opt.textContent = formatStrengthLabel(s.label);
                         DOM.strengthSelect.appendChild(opt);
                     });
                     DOM.strengthWrapper.classList.toggle('hidden', matching.length === 0);
@@ -3243,8 +3312,8 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                         return;
                     }
 
-                    DOM.ageDrugNotes.innerHTML =
-                        currentDrugAge.notes;
+                    DOM.ageDrugNotes.textContent =
+                        formatUiText(currentDrugAge.notes || '');
 
                     DOM.ageDrugNotesWrapper.classList.remove(
                         'hidden'
@@ -3260,7 +3329,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
 
                             opt.value = s.id;
                             opt.textContent =
-                                s.label;
+                                formatStrengthLabel(s.label);
 
                             DOM.ageStrengthSelect
                                 .appendChild(opt);
