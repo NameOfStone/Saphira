@@ -500,8 +500,8 @@
                     type="number"
                     id="doseAgeInput"
                     min="0"
-                    step="0.1"
-                    placeholder="مثلاً ۴ سال"
+                    step="0.01"
+                    placeholder="سن به سال؛ مثلاً ۱٫۵ سال یا ۰٫۵ برای ۶ ماه"
                     inputmode="decimal"
                     autocomplete="off"
                 />
@@ -1125,6 +1125,37 @@
                         ]
                     },
 
+                    {
+                        id: "ciprofloxacin",
+                        name: "Ciprofloxacin (سیپروفلوکساسین)",
+                        doseMode: "perDose",
+                        notes: `⚠️ فلوروکینولون؛ در کودکان فقط برای اندیکاسیون‌های مشخص و زمانی که گزینه مناسب‌تری وجود ندارد یا مزیت درمانی آن توجیه‌کننده خطرات باشد استفاده شود.
+
+⚠️ هشدارهای مهم: تاندینوپاتی/پارگی تاندون، نوروپاتی محیطی، عوارض CNS، تشدید میاستنی گراویس، اختلال QT و اختلالات قند خون. در نارسایی کلیه نیازمند تنظیم دوز است.
+
+⛔ مصرف همزمان با تیزانیدین ممنوع است. تئوفیلین ممکن است افزایش یابد؛ INR با وارفارین پایش شود. آنتی‌اسیدها و مکمل‌های آهن، روی، کلسیم و منیزیم جذب را کاهش می‌دهند؛ فاصله‌گذاری لازم است.
+
+💊 سوسپانسیون را با شیر، ماست یا نوشیدنی غنی‌شده با کلسیم مخلوط نکنید. فرآورده IV فقط به‌صورت انفوزیون و نه تزریق بولوس استفاده شود.
+
+📌 دوزهای این بخش بر اساس mg/kg در هر نوبت هستند، مگر آنکه صراحتاً «mg/kg/day» ذکر شده باشد. انتخاب اندیکاسیون و مسیر تجویز باید با کشت/حساسیت و رفرنس معتبر تطبیق داده شود.`,
+                        strengths: [
+                            { id: "cipro_250", label: "خوراکی: 250 mg / 5 mL", mgPerMl: 50, route: "PO" },
+                            { id: "cipro_500", label: "خوراکی: 500 mg / 5 mL", mgPerMl: 100, route: "PO" },
+                            { id: "cipro_iv", label: "انفوزیون وریدی: 2 mg/mL", mgPerMl: 2, route: "IV" }
+                        ],
+                        indications: [
+                            { id: "cipro_uti_iv", name: "UTI پیچیده / پیلونفریت — IV، هر ۸ ساعت", route: "IV", doseMin: 6, doseMax: 10, maxDoseMg: 400, frequencyHours: 8, duration: "10–21", minAgeYears: 1, maxAgeYears: 17 },
+                            { id: "cipro_uti_po", name: "UTI پیچیده / پیلونفریت — خوراکی، هر ۱۲ ساعت", route: "PO", doseMin: 10, doseMax: 20, maxDoseMg: 750, frequencyHours: 12, duration: "10–21", minAgeYears: 1, maxAgeYears: 17 },
+                            { id: "cipro_cholera_single", name: "وبا — تک‌دوز خوراکی (رژیم راهنمای منطقه‌ای)", route: "PO", doseMin: 30, doseMax: 30, frequencyHours: 0, duration: "تک‌دوز" },
+                            { id: "cipro_cholera_divided", name: "وبا — 30 mg/kg/day منقسم هر ۱۲ ساعت × ۳ روز", route: "PO", doseMin: 15, doseMax: 15, frequencyHours: 12, duration: 3, dailyDose: true },
+                            { id: "cipro_cholera_gtfcc", name: "وبا — گزینه جایگزین GTFCC در سویه حساس، تک‌دوز (زیر ۱۲ سال)", route: "PO", doseMin: 20, doseMax: 20, maxDoseMg: 1000, frequencyHours: 0, duration: "تک‌دوز", maxAgeYears: 12, ageUpperExclusive: true },
+                            { id: "cipro_plague_po_q8", name: "طاعون — درمان خوراکی، هر ۸ ساعت", route: "PO", doseMin: 15, doseMax: 15, maxDoseMg: 500, frequencyHours: 8, duration: "10–14", minAgeYears: 1/12, maxAgeYears: 17 },
+                            { id: "cipro_plague_po_q12", name: "طاعون — درمان خوراکی، هر ۱۲ ساعت", route: "PO", doseMin: 15, doseMax: 15, maxDoseMg: 500, frequencyHours: 12, duration: "10–14", minAgeYears: 1/12, maxAgeYears: 17, note: "CDC برای رژیم هر ۱۲ ساعت سقف 750 mg/dose را ذکر می‌کند؛ برچسب DailyMed سقف 500 mg/dose دارد. سقف محافظه‌کارانه 500 mg در محاسبه اعمال شده است." },
+                            { id: "cipro_plague_iv_q8", name: "طاعون — درمان IV، هر ۸ ساعت", route: "IV", doseMin: 10, doseMax: 10, maxDoseMg: 400, frequencyHours: 8, duration: "10–14", minAgeYears: 1/12, maxAgeYears: 17 },
+                            { id: "cipro_plague_iv_q12", name: "طاعون — درمان IV، هر ۱۲ ساعت", route: "IV", doseMin: 10, doseMax: 10, maxDoseMg: 400, frequencyHours: 12, duration: "10–14", minAgeYears: 1/12, maxAgeYears: 17 },
+                            { id: "cipro_plague_prophylaxis", name: "طاعون — پیشگیری پس از مواجهه، خوراکی هر ۱۲ ساعت × ۷ روز", route: "PO", doseMin: 15, doseMax: 15, maxDoseMg: 750, frequencyHours: 12, duration: 7, minAgeYears: 1/12, maxAgeYears: 17, prophylaxis: true }
+                        ]
+                    },
                     {
                         id: "tmpsmx",
                         name: "Co-trimoxazole (کوتریموکسازول)",
@@ -2640,7 +2671,8 @@
                  */
                 if (
                     currentDrugWeight.doseMode ===
-                    'ageInWeight'
+                    'ageInWeight' ||
+                    currentDrugWeight.doseMode === 'perDose'
                 ) {
 
                     DOM.doseAgeWrapper.classList.remove('hidden');
@@ -2715,12 +2747,36 @@
                     return;
                 }
 
+                if (currentDrugWeight.doseMode === 'perDose') {
+                    const matching = currentDrugWeight.strengths.filter(s => s.route === ind.route);
+                    DOM.strengthSelect.innerHTML = "";
+                    matching.forEach(s => {
+                        const opt = document.createElement('option');
+                        opt.value = s.id;
+                        opt.textContent = s.label;
+                        DOM.strengthSelect.appendChild(opt);
+                    });
+                    DOM.strengthWrapper.classList.toggle('hidden', matching.length === 0);
+                    const doseLabel = ind.doseMin === ind.doseMax ? `${ind.doseMin} mg/kg/dose` : `${ind.doseMin}–${ind.doseMax} mg/kg/dose`;
+                    DOM.doseInfo.innerHTML = `پایه رفرنس: <span class="ltr-text">${doseLabel}</span>؛ مسیر: ${ind.route}؛ ${ind.frequencyHours ? "هر "+ind.frequencyHours+" ساعت" : "تک‌دوز"}؛ مدت: ${ind.duration}.${ind.maxDoseMg ? " سقف هر نوبت: "+ind.maxDoseMg+" mg." : ""}`;
+                    DOM.doseInfoWrapper.classList.remove('hidden');
+                    return;
+                }
+
                 /* لاکتولوز: دوز حجمی */
                 if (ind.unit === 'mL/kg/day') {
 
                     DOM.doseInfo.innerHTML =
                         `پایه رفرنس: <span class="ltr-text">${toFaDigits(ind.volumeMlPerKgPerDay)} mL/kg/day</span> در ${toFaDigits(ind.dosesPerDay)} دوز منقسم.`;
 
+                    DOM.doseInfoWrapper.classList.remove('hidden');
+                    return;
+                }
+
+                if (currentDrugWeight.doseMode === 'perDose') {
+                    const minAge = ind.minAgeYears ?? 0;
+                    const maxAge = ind.maxAgeYears ?? "بدون محدودیت مشخص";
+                    DOM.doseInfo.innerHTML = `دوز این اندیکاسیون بر اساس mg/kg در هر نوبت است. محدوده سنی: ${minAge} تا ${maxAge} سال. سن کودک را وارد کنید.`;
                     DOM.doseInfoWrapper.classList.remove('hidden');
                     return;
                 }
@@ -2826,6 +2882,44 @@
                     return alert(
                         "برای این کاربرد، اندانسترون در وزن کمتر از ۸ کیلوگرم در این ماشین‌حساب قابل محاسبه نیست."
                     );
+                }
+
+                if (currentDrugWeight.doseMode === 'perDose') {
+                    const age = parseFloat(DOM.doseAgeInput.value);
+                    if (!Number.isFinite(age) || age < 0) {
+                        return alert("سن کودک را بر حسب سال وارد کنید؛ برای مثال 0.5 یعنی ۶ ماه.");
+                    }
+                    const minAge = ind.minAgeYears ?? 0;
+                    const maxAge = ind.maxAgeYears ?? Infinity;
+                    const ageInvalid = age < minAge ||
+                        (ind.ageUpperExclusive ? age >= maxAge : age > maxAge);
+                    if (ageInvalid) {
+                        return alert(`این رژیم برای سن واردشده در محدوده سنی تعریف‌شده نیست. محدوده: ${minAge} تا ${ind.ageUpperExclusive ? "کمتر از " : ""}${maxAge} سال.`);
+                    }
+                    const rawMin = weight * ind.doseMin;
+                    const rawMax = weight * ind.doseMax;
+                    const mgMin = ind.maxDoseMg ? Math.min(rawMin, ind.maxDoseMg) : rawMin;
+                    const mgMax = ind.maxDoseMg ? Math.min(rawMax, ind.maxDoseMg) : rawMax;
+                    const mlMin = mgMin / strength.mgPerMl;
+                    const mlMax = mgMax / strength.mgPerMl;
+                    const fmt = n => toFaDigits(parseFloat(n.toFixed(n < 1 ? 2 : 1)));
+                    const intervalText = ind.frequencyHours ? `هر ${toFaDigits(ind.frequencyHours)} ساعت` : "فقط یک نوبت";
+                    const durationText = typeof ind.duration === "number" ? `${toFaDigits(ind.duration)} روز` : ind.duration;
+                    const rangeDose = ind.doseMin !== ind.doseMax;
+                    const capNote = ind.maxDoseMg && rawMax > ind.maxDoseMg ? `<br><span style="color:var(--warning-text)">سقف ${toFaDigits(ind.maxDoseMg)} mg در هر نوبت اعمال شده است.</span>` : "";
+                    const noteHtml = ind.note ? `<br><span>${ind.note}</span>` : "";
+                    DOM.resultWeight.innerHTML = `
+                        <strong>وزن: <span class="ltr-text">${toFaDigits(weight)} kg</span></strong><br><br>
+                        • دوز هر نوبت: <span class="highlight-dose ltr-text">${rangeDose ? fmt(mgMin)+"–"+fmt(mgMax) : fmt(mgMax)} mg</span>
+                        (${rangeDose ? fmt(ind.doseMin)+"–"+fmt(ind.doseMax) : fmt(ind.doseMax)} mg/kg/dose)<br>
+                        • حجم هر نوبت: <span class="highlight-dose ltr-text">${rangeDose ? fmt(mlMin)+"–"+fmt(mlMax) : fmt(mlMax)} mL</span><br>
+                        • مسیر مصرف: <strong>${ind.route === "IV" ? "انفوزیون وریدی؛ بولوس نشود" : "خوراکی"}</strong><br>
+                        • فواصل مصرف: <strong>${intervalText}</strong><br>
+                        • مدت: <strong>${durationText}</strong>
+                        ${capNote}${noteHtml}
+                        <br><small>محاسبه صرفاً بر اساس رژیم انتخاب‌شده است؛ تصمیم درمانی باید با وضعیت بالینی، عملکرد کلیه و حساسیت میکروبی تطبیق داده شود.</small>`;
+                    DOM.resultWeight.classList.remove('hidden');
+                    return;
                 }
 
                 /* =================================================
