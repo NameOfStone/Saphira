@@ -2503,7 +2503,7 @@
                 return toFaDigits(Number(n.toFixed(Math.abs(n)<1?2:1)));
             }
             function renderDoseResult(target,title,items,notice='') {
-                const cells=items.map(item=>'<div class="result-item '+(item.primary?'result-primary':'')+'"><span class="result-label">'+item.label+'</span><span class="result-value">'+item.value+'</span></div>').join('');
+                const cells=items.map(item=>'<div class="result-item '+(item.primary?'result-primary':'')+'"><span class="result-label">'+item.label+'</span><span class="result-value" dir="auto">'+item.value+'</span></div>').join('');
                 target.innerHTML='<span class="result-heading">'+title+'</span><div class="result-grid">'+cells+'</div>'+(notice?'<span class="result-notice">'+notice+'</span>':'');
                 target.classList.remove('hidden');
             }
