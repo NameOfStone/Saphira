@@ -407,7 +407,7 @@
     <main class="container">
         <div class="sub-title">
             <i class="fas fa-calculator" aria-hidden="true"></i>
-            محاسبه دقیق حجم مصرفی داروهای مایع
+            محاسبه دوز و حجم داروهای خوراکی و تزریقی
         </div>
 
         <div class="warning-box">
@@ -431,6 +431,11 @@
             <button id="tabAge" class="tab-btn">
                 <i class="fas fa-child" aria-hidden="true"></i>
                 بر اساس سن
+            </button>
+
+            <button id="tabInjectable" class="tab-btn">
+                <i class="fas fa-syringe" aria-hidden="true"></i>
+                داروهای تزریقی
             </button>
         </div>
 
@@ -1176,7 +1181,7 @@
 
                     {
                         id: "ciprofloxacin",
-                        name: "Ciprofloxacin (سیپروفلوکساسین)",
+                        name: "Ciprofloxacin خوراکی (سیپروفلوکساسین)",
                         doseMode: "perDose",
                         notes: `⚠️ فلوروکینولون؛ در کودکان فقط برای اندیکاسیون‌های مشخص و زمانی که گزینه مناسب‌تری وجود ندارد یا مزیت درمانی آن توجیه‌کننده خطرات باشد استفاده شود.
 
@@ -1184,24 +1189,20 @@
 
 ⛔ مصرف همزمان با تیزانیدین ممنوع است. تئوفیلین ممکن است افزایش یابد؛ INR با وارفارین پایش شود. آنتی‌اسیدها و مکمل‌های آهن، روی، کلسیم و منیزیم جذب را کاهش می‌دهند؛ فاصله‌گذاری لازم است.
 
-💊 سوسپانسیون را با شیر، ماست یا نوشیدنی غنی‌شده با کلسیم مخلوط نکنید. فرآورده IV فقط به‌صورت انفوزیون و نه تزریق بولوس استفاده شود.
+💊 سوسپانسیون را با شیر، ماست یا نوشیدنی غنی‌شده با کلسیم مخلوط نکنید. این مدخل فقط برای فرآورده خوراکی است؛ فرم انفوزیون وریدی در بخش داروهای تزریقی قرار دارد.
 
-📌 دوزهای این بخش بر اساس mg/kg در هر نوبت هستند، مگر آنکه صراحتاً «mg/kg/day» ذکر شده باشد. انتخاب اندیکاسیون و مسیر تجویز باید با کشت/حساسیت و رفرنس معتبر تطبیق داده شود.`,
+📌 دوزها بر اساس mg/kg در هر نوبت هستند، مگر آنکه صراحتاً «در شبانه‌روز» ذکر شده باشد. انتخاب اندیکاسیون باید با کشت/حساسیت و رفرنس معتبر تطبیق داده شود.`,
                         strengths: [
                             { id: "cipro_250", label: "خوراکی: 250 mg / 5 mL", mgPerMl: 50, route: "PO" },
-                            { id: "cipro_500", label: "خوراکی: 500 mg / 5 mL", mgPerMl: 100, route: "PO" },
-                            { id: "cipro_iv", label: "انفوزیون وریدی: 2 mg/mL", mgPerMl: 2, route: "IV" }
+                            { id: "cipro_500", label: "خوراکی: 500 mg / 5 mL", mgPerMl: 100, route: "PO" }
                         ],
                         indications: [
-                            { id: "cipro_uti_iv", name: "UTI پیچیده / پیلونفریت — IV، هر ۸ ساعت", route: "IV", doseMin: 6, doseMax: 10, maxDoseMg: 400, frequencyHours: 8, duration: "10–21", minAgeYears: 1, maxAgeYears: 17 },
-                            { id: "cipro_uti_po", name: "UTI پیچیده / پیلونفریت — خوراکی، هر ۱۲ ساعت", route: "PO", doseMin: 10, doseMax: 20, maxDoseMg: 750, frequencyHours: 12, duration: "10–21", minAgeYears: 1, maxAgeYears: 17 },
+                            { id: "cipro_uti_po", name: "UTI پیچیده / پیلونفریت — خوراکی، هر ۱۲ ساعت", route: "PO", doseMin: 10, doseMax: 20, maxDoseMg: 750, frequencyHours: 12, duration: "10 تا 21", minAgeYears: 1, maxAgeYears: 17 },
                             { id: "cipro_cholera_single", name: "وبا — تک‌دوز خوراکی (رژیم راهنمای منطقه‌ای)", route: "PO", doseMin: 30, doseMax: 30, frequencyHours: 0, duration: "تک‌دوز" },
-                            { id: "cipro_cholera_divided", name: "وبا — 30 mg/kg/day منقسم هر ۱۲ ساعت × ۳ روز", route: "PO", doseMin: 15, doseMax: 15, frequencyHours: 12, duration: 3, dailyDose: true },
+                            { id: "cipro_cholera_divided", name: "وبا — ۳۰ میلی‌گرم به‌ازای کیلوگرم در شبانه‌روز، منقسم هر ۱۲ ساعت × ۳ روز", route: "PO", doseMin: 15, doseMax: 15, frequencyHours: 12, duration: 3, dailyDose: true },
                             { id: "cipro_cholera_gtfcc", name: "وبا — گزینه جایگزین GTFCC در سویه حساس، تک‌دوز (زیر ۱۲ سال)", route: "PO", doseMin: 20, doseMax: 20, maxDoseMg: 1000, frequencyHours: 0, duration: "تک‌دوز", maxAgeYears: 12, ageUpperExclusive: true },
-                            { id: "cipro_plague_po_q8", name: "طاعون — درمان خوراکی، هر ۸ ساعت", route: "PO", doseMin: 15, doseMax: 15, maxDoseMg: 500, frequencyHours: 8, duration: "10–14", minAgeYears: 1/12, maxAgeYears: 17 },
-                            { id: "cipro_plague_po_q12", name: "طاعون — درمان خوراکی، هر ۱۲ ساعت", route: "PO", doseMin: 15, doseMax: 15, maxDoseMg: 750, frequencyHours: 12, duration: "10–14", minAgeYears: 1/12, maxAgeYears: 17, note: "CDC برای رژیم هر ۱۲ ساعت سقف 750 mg/dose را ذکر می‌کند؛ این سقف در محاسبه اعمال شده است." },
-                            { id: "cipro_plague_iv_q8", name: "طاعون — درمان IV، هر ۸ ساعت", route: "IV", doseMin: 10, doseMax: 10, maxDoseMg: 400, frequencyHours: 8, duration: "10–14", minAgeYears: 1/12, maxAgeYears: 17 },
-                            { id: "cipro_plague_iv_q12", name: "طاعون — درمان IV، هر ۱۲ ساعت", route: "IV", doseMin: 10, doseMax: 10, maxDoseMg: 400, frequencyHours: 12, duration: "10–14", minAgeYears: 1/12, maxAgeYears: 17 },
+                            { id: "cipro_plague_po_q8", name: "طاعون — درمان خوراکی، هر ۸ ساعت", route: "PO", doseMin: 15, doseMax: 15, maxDoseMg: 500, frequencyHours: 8, duration: "۱۰ تا ۱۴", minAgeYears: 1/12, maxAgeYears: 17 },
+                            { id: "cipro_plague_po_q12", name: "طاعون — درمان خوراکی، هر ۱۲ ساعت", route: "PO", doseMin: 15, doseMax: 15, maxDoseMg: 750, frequencyHours: 12, duration: "۱۰ تا ۱۴", minAgeYears: 1/12, maxAgeYears: 17, note: "سقف هر نوبت ۷۵۰ میلی‌گرم در محاسبه اعمال می‌شود." },
                             { id: "cipro_plague_prophylaxis", name: "طاعون — پیشگیری پس از مواجهه، خوراکی هر ۱۲ ساعت × ۷ روز", route: "PO", doseMin: 15, doseMax: 15, maxDoseMg: 750, frequencyHours: 12, duration: 7, minAgeYears: 1/12, maxAgeYears: 17, prophylaxis: true }
                         ]
                     },
@@ -2293,6 +2294,176 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                 ]
             },
 
+                injectable: [
+                    {
+                        id: "ciprofloxacin_iv",
+                        name: "Ciprofloxacin تزریقی (سیپروفلوکساسین)",
+                        doseMode: "perDose",
+                        notes: `⚠️ فلوروکینولون؛ در کودکان فقط برای اندیکاسیون‌های مشخص و با نظر متخصص عفونی/پزشک مسئول استفاده شود.
+
+⚠️ هشدارها: تاندینوپاتی، نوروپاتی محیطی، عوارض CNS، تشدید میاستنی گراویس، طولانی‌شدن QT و اختلال قند خون. در نارسایی کلیه تنظیم دوز لازم است.
+
+💉 فقط انفوزیون وریدی؛ تزریق بولوس ممنوع است. غلظت ۲ میلی‌گرم در میلی‌لیتر مربوط به محلول انفوزیون آماده است.
+
+⛔ مصرف همزمان با تیزانیدین ممنوع است. تداخل با تئوفیلین و وارفارین و فاصله با کاتیون‌های چندظرفیتی بررسی شود.`,
+                        strengths: [
+                            { id: "cipro_iv", label: "انفوزیون وریدی: 2 mg / mL", mgPerMl: 2, route: "IV" }
+                        ],
+                        indications: [
+                            { id: "cipro_uti_iv", name: "UTI پیچیده / پیلونفریت — انفوزیون وریدی، هر ۸ ساعت", route: "IV", doseMin: 6, doseMax: 10, maxDoseMg: 400, frequencyHours: 8, duration: "۱۰ تا ۲۱ روز", minAgeYears: 1, maxAgeYears: 17 },
+                            { id: "cipro_plague_iv_q8", name: "طاعون — درمان وریدی، هر ۸ ساعت", route: "IV", doseMin: 10, doseMax: 10, maxDoseMg: 400, frequencyHours: 8, duration: "۱۰ تا ۱۴ روز", minAgeYears: 1/12, maxAgeYears: 17 },
+                            { id: "cipro_plague_iv_q12", name: "طاعون — درمان وریدی، هر ۱۲ ساعت", route: "IV", doseMin: 10, doseMax: 10, maxDoseMg: 400, frequencyHours: 12, duration: "۱۰ تا ۱۴ روز", minAgeYears: 1/12, maxAgeYears: 17 },
+                            { id: "cipro_sepsis_iv", name: "سپسیس با اندیکاسیون مشخص — دوز اولیه وریدی", route: "IV", doseMin: 10, doseMax: 10, maxDoseMg: 400, frequencyHours: 0, duration: "تک‌دوز اولیه", minAgeYears: 1, maxAgeYears: 17, note: "دوز اولیه پروتکل اورژانس است و جایگزین رژیم ادامه درمان یا تصمیم متخصص نیست." }
+                        ]
+                    },
+                    {
+                        id: "ceftriaxone_inj",
+                        name: "Ceftriaxone تزریقی (سفتریاکسون)",
+                        doseMode: "perDose",
+                        notes: `💉 آنتی‌بیوتیک سفالوسپورینی نسل سوم برای عفونت‌های باکتریایی شدید و اندیکاسیون‌های مشخص.
+
+⚠️ در نوزادان به‌ویژه نوزاد مبتلا به زردی یا دریافت‌کننده کلسیم وریدی محدودیت مهم دارد؛ این الگوریتم از یک‌ماهگی به بالا است. حساسیت شدید به بتالاکتام‌ها بررسی شود.
+
+💉 غلظت انتخابی ۱۰۰ میلی‌گرم در میلی‌لیتر، غلظت نهایی نمونه برای مصرف وریدی پس از بازسازی است؛ حجم حلال و روش آماده‌سازی باید دقیقاً از بروشور همان ویال پیروی کند. محلول بازسازی‌شده با لیدوکائین هرگز وریدی تزریق نشود.`,
+                        strengths: [
+                            { id: "ceftriaxone_iv_100", label: "محلول بازسازی‌شده وریدی: 100 mg / mL", mgPerMl: 100, route: "IV" }
+                        ],
+                        indications: [
+                            { id: "ceftriaxone_severe", name: "عفونت باکتریایی شدید — وریدی، هر ۲۴ ساعت", route: "IV", doseMin: 50, doseMax: 100, maxDoseMg: 4000, frequencyHours: 24, duration: "بر اساس کانون عفونت", minAgeYears: 1/12, maxAgeYears: 17, note: "دوز دقیق به کانون عفونت و شدت بیماری وابسته است؛ در مننژیت رژیم اختصاصی انتخاب شود." },
+                            { id: "ceftriaxone_meningitis", name: "مننژیت باکتریایی — وریدی، هر ۲۴ ساعت", route: "IV", doseMin: 100, doseMax: 100, maxDoseMg: 4000, frequencyHours: 24, duration: "طبق پروتکل مننژیت", minAgeYears: 1/12, maxAgeYears: 17 }
+                        ]
+                    },
+                    {
+                        id: "cefotaxime_inj",
+                        name: "Cefotaxime تزریقی (سفوتاکسیم)",
+                        doseMode: "perDose",
+                        notes: `💉 سفالوسپورین نسل سوم برای عفونت‌های شدید؛ رژیم به محل عفونت و شدت آن وابسته است.
+
+⚠️ این محاسبه برای کودکان یک‌ماه به بالا است؛ دوز نوزادان به سن پس از تولد و سن بارداری وابسته است و باید جداگانه تعیین شود.
+
+💉 غلظت ۱۰۰ میلی‌گرم در میلی‌لیتر فقط نمونه غلظت نهایی پس از بازسازی است؛ حجم نهایی و پایداری محلول را از بروشور ویال بررسی کنید.`,
+                        strengths: [
+                            { id: "cefotaxime_iv_100", label: "محلول بازسازی‌شده وریدی: 100 mg / mL", mgPerMl: 100, route: "IV" }
+                        ],
+                        indications: [
+                            { id: "cefotaxime_severe", name: "عفونت شدید — وریدی، هر ۶ ساعت", route: "IV", doseMin: 50, doseMax: 50, maxDoseMg: 2000, frequencyHours: 6, duration: "بر اساس کانون عفونت", minAgeYears: 1/12, maxAgeYears: 17, note: "دوز ۵۰ میلی‌گرم به‌ازای کیلوگرم در هر نوبت؛ در اختلال کلیه تنظیم لازم است." }
+                        ]
+                    },
+                    {
+                        id: "ampicillin_inj",
+                        name: "Ampicillin تزریقی (آمپی‌سیلین)",
+                        doseMode: "perDose",
+                        notes: `💉 پنی‌سیلین وسیع‌الطیف برای اندیکاسیون‌های باکتریایی مشخص و درمان بیمارستانی.
+
+⚠️ حساسیت شدید به پنی‌سیلین‌ها بررسی شود. دوز نوزادان به سن پس از تولد و سن بارداری وابسته است؛ این مدخل برای یک‌ماه به بالا تنظیم شده است.
+
+💉 غلظت ۱۰۰ میلی‌گرم در میلی‌لیتر یک غلظت نمونه پس از بازسازی است؛ غلظت نهایی واقعی، حلال و پایداری را از بروشور همان فرآورده تأیید کنید.`,
+                        strengths: [
+                            { id: "ampicillin_iv_100", label: "محلول بازسازی‌شده وریدی: 100 mg / mL", mgPerMl: 100, route: "IV" }
+                        ],
+                        indications: [
+                            { id: "ampicillin_severe", name: "عفونت باکتریایی شدید — وریدی، هر ۶ ساعت", route: "IV", doseMin: 50, doseMax: 50, maxDoseMg: 2000, frequencyHours: 6, duration: "بر اساس کانون عفونت", minAgeYears: 1/12, maxAgeYears: 17 }
+                        ]
+                    },
+                    {
+                        id: "gentamicin_inj",
+                        name: "Gentamicin تزریقی (جنتامایسین)",
+                        doseMode: "perDose",
+                        notes: `💉 آمینوگلیکوزید؛ در پروتکل‌های منتخب عفونت شدید و سپسیس استفاده می‌شود.
+
+⚠️ خطر نفروتوکسیسیته و اتوتوکسیسیته؛ عملکرد کلیه، برون‌ده ادراری و سطح سرمی دارو باید پایش شود. در نوزادان و بیماران با اختلال کلیه از این رژیم استفاده نشود و دوز/فاصله بر اساس پروتکل اختصاصی تعیین شود.
+
+💉 غلظت‌های ۴۰ و ۱۰ میلی‌گرم در میلی‌لیتر در فرآورده‌های تزریقی دیده می‌شوند؛ پیش از محاسبه غلظت آمپول را کنترل کنید.`,
+                        strengths: [
+                            { id: "gent_40", label: "محلول تزریقی: 40 mg / mL", mgPerMl: 40, route: "IV" },
+                            { id: "gent_10", label: "محلول تزریقی: 10 mg / mL", mgPerMl: 10, route: "IV" }
+                        ],
+                        indications: [
+                            { id: "gent_sepsis", name: "سپسیس منتخب — وریدی، هر ۲۴ ساعت", route: "IV", doseMin: 7, doseMax: 7, maxDoseMg: 560, frequencyHours: 24, duration: "طبق پروتکل و پایش سطح", minAgeYears: 1/12, maxAgeYears: 15, note: "دوز تک‌روزانه پروتکل منتخب؛ پایش سطح دارو و عملکرد کلیه الزامی است." }
+                        ]
+                    },
+                    {
+                        id: "amikacin_inj",
+                        name: "Amikacin تزریقی (آمیکاسین)",
+                        doseMode: "perDose",
+                        notes: `💉 آمینوگلیکوزید برای عفونت‌های شدید ناشی از ارگانیسم‌های حساس و با نظر متخصص.
+
+⚠️ نفروتوکسیسیته و اتوتوکسیسیته؛ پایش عملکرد کلیه و سطح سرمی ضروری است. فاصله دوز در اختلال کلیه تغییر می‌کند و رژیم نوزادان متفاوت است.
+
+💉 غلظت فرآورده‌ها متفاوت است؛ غلظت ۱۲۵ میلی‌گرم در میلی‌لیتر در این مدخل بر اساس آمپول ۲۵۰ میلی‌گرم در ۲ میلی‌لیتر تعریف شده است.`,
+                        strengths: [
+                            { id: "amikacin_125", label: "آمپول: 250 mg / 2 mL", mgPerMl: 125, route: "IV" }
+                        ],
+                        indications: [
+                            { id: "amikacin_severe", name: "عفونت شدید منتخب — وریدی، هر ۲۴ ساعت", route: "IV", doseMin: 15, doseMax: 15, frequencyHours: 24, duration: "طبق کشت، پاسخ و پایش سطح", minAgeYears: 1/12, maxAgeYears: 17, note: "رژیم ۱۵ میلی‌گرم به‌ازای کیلوگرم روزانه؛ دوز نهایی و فاصله با توجه به عملکرد کلیه و سطح دارو تعیین شود." }
+                        ]
+                    },
+                    {
+                        id: "metronidazole_iv",
+                        name: "Metronidazole تزریقی (مترونیدازول)",
+                        doseMode: "perDose",
+                        notes: `💉 نیتروایمیدازول برای عفونت‌های بی‌هوازی و عفونت‌های داخل شکمی منتخب.
+
+⚠️ دوز به کانون عفونت، سن و عملکرد کبد وابسته است؛ نوروپاتی در مصرف طولانی یا دوز تجمعی بالا مطرح است.
+
+💉 محلول آماده انفوزیون رایج: ۵۰۰ میلی‌گرم در ۱۰۰ میلی‌لیتر، معادل ۵ میلی‌گرم در میلی‌لیتر.`,
+                        strengths: [
+                            { id: "metro_iv_5", label: "محلول انفوزیون: 500 mg / 100 mL", mgPerMl: 5, route: "IV" }
+                        ],
+                        indications: [
+                            { id: "metro_iv_anaerobic", name: "عفونت بی‌هوازی / داخل شکمی — وریدی، هر ۸ ساعت", route: "IV", doseMin: 10, doseMax: 10, maxDoseMg: 500, frequencyHours: 8, duration: "بر اساس کانون عفونت", minAgeYears: 1/12, maxAgeYears: 17 }
+                        ]
+                    },
+                    {
+                        id: "ondansetron_iv",
+                        name: "Ondansetron تزریقی (اوندانسترون)",
+                        doseMode: "perDose",
+                        notes: `💉 آنتاگونیست گیرنده 5-HT3 برای تهوع و استفراغ در شرایط و اندیکاسیون‌های مشخص.
+
+⚠️ طولانی‌شدن QT، اختلالات الکترولیتی و مصرف همزمان داروهای طولانی‌کننده QT بررسی شود. دوزهای تکراری روتین برای گاستروانتریت بدون اندیکاسیون مشخص توصیه نمی‌شوند.
+
+💉 غلظت رایج محلول تزریقی: ۲ میلی‌گرم در میلی‌لیتر.`,
+                        strengths: [
+                            { id: "ond_iv_2", label: "محلول تزریقی: 2 mg / mL", mgPerMl: 2, route: "IV" }
+                        ],
+                        indications: [
+                            { id: "ond_iv_single", name: "تهوع و استفراغ با اندیکاسیون — وریدی، تک‌دوز", route: "IV", doseMin: 0.15, doseMax: 0.15, maxDoseMg: 8, frequencyHours: 0, duration: "تک‌دوز", minAgeYears: 0.5, maxAgeYears: 17, note: "دوز ۰٫۱۵ میلی‌گرم به‌ازای کیلوگرم؛ حداکثر ۸ میلی‌گرم. برای تکرار، رژیم اختصاصی لازم است." }
+                        ]
+                    },
+                    {
+                        id: "epinephrine_im",
+                        name: "Epinephrine تزریقی (اپی‌نفرین)",
+                        doseMode: "perDose",
+                        notes: `🚨 داروی خط اول آنافیلاکسی؛ تأخیر در تزریق عضلانی می‌تواند خطرناک باشد.
+
+💉 فقط برای آنافیلاکسی: محلول ۱ میلی‌گرم در میلی‌لیتر، تزریق عضلانی در بخش خارجی ران. دوز ۰٫۰۱ میلی‌گرم به‌ازای کیلوگرم، حداکثر ۰٫۵ میلی‌گرم در هر نوبت؛ در صورت تداوم علائم طبق پروتکل هر ۵ دقیقه تکرار و بیمار فوراً ارزیابی اورژانسی شود.
+
+⛔ این محاسبه برای تزریق وریدی اپی‌نفرین نیست. غلظت ۰٫۱ میلی‌گرم در میلی‌لیتر و پروتکل‌های احیا کاملاً جدا هستند.`,
+                        strengths: [
+                            { id: "epi_1", label: "محلول عضلانی آنافیلاکسی: 1 mg / mL", mgPerMl: 1, route: "IM" }
+                        ],
+                        indications: [
+                            { id: "epi_anaphylaxis", name: "آنافیلاکسی — تزریق عضلانی، در صورت نیاز هر ۵ دقیقه تکرار", route: "IM", doseMin: 0.01, doseMax: 0.01, maxDoseMg: 0.5, frequencyHours: 0, duration: "تکرار بر اساس پاسخ و پروتکل اورژانس", note: "تزریق در قسمت خارجی ران؛ دوز حداکثر ۰٫۵ میلی‌گرم در هر نوبت." }
+                        ]
+                    },
+                    {
+                        id: "dexamethasone_inj",
+                        name: "Dexamethasone تزریقی (دگزامتازون)",
+                        doseMode: "perDose",
+                        notes: `💉 کورتیکواستروئید سیستمیک؛ در برخی موارد کروپ یا تشدید آسم با اندیکاسیون مشخص استفاده می‌شود.
+
+⚠️ کورتیکواستروئید درمان خط اول آنافیلاکسی نیست و نباید تزریق اپی‌نفرین را به تأخیر بیندازد.
+
+💉 غلظت ۴ میلی‌گرم در میلی‌لیتر در برخی فرآورده‌های تزریقی موجود است؛ غلظت آمپول پیش از محاسبه بررسی شود.`,
+                        strengths: [
+                            { id: "dex_4", label: "محلول تزریقی: 4 mg / mL", mgPerMl: 4, route: "IV/IM" }
+                        ],
+                        indications: [
+                            { id: "dex_croup", name: "کروپ متوسط تا شدید / اندیکاسیون منتخب — تزریق وریدی یا عضلانی، تک‌دوز", route: "IV/IM", doseMin: 0.6, doseMax: 0.6, maxDoseMg: 16, frequencyHours: 0, duration: "تک‌دوز", note: "دوز ۰٫۶ میلی‌گرم به‌ازای کیلوگرم؛ حداکثر ۱۶ میلی‌گرم. در کروپ، مسیر خوراکی در صورت امکان ترجیح دارد." }
+                        ]
+                    }
+                ],
+
             /* =========================================================
                داروهای سن‌محور
                ========================================================= */
@@ -2455,7 +2626,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
 
 ✅ کاربرد: رینیت آلرژیک و کهیر.
 
-💊 دوز در این برنامه بر اساس سن تعیین شده است.
+💊 دوز خوراکی بر اساس سن: ۶ تا کمتر از ۱۲ ماه، ۱ میلی‌گرم روزانه؛ ۱ تا کمتر از ۶ سال، ۱٫۲۵ میلی‌گرم روزانه؛ ۶ تا کمتر از ۱۲ سال، ۲٫۵ میلی‌گرم روزانه؛ از ۱۲ سالگی، ۵ میلی‌گرم روزانه.
 
 ⚠️ معمولاً خواب‌آلودگی کمی دارد، اما در بعضی بیماران ممکن است رخ دهد.
 
@@ -2474,21 +2645,24 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                     ageBands: [
                         {
                             minAge: 0.5,
-                            maxAge: 0.9,
+                            maxAge: 1,
+                            ageUpperExclusive: true,
                             totalDailyMg: 1,
                             doses: 1,
                             note: "۱ میلی‌گرم روزانه (۲ سی‌سی)"
                         },
                         {
                             minAge: 1,
-                            maxAge: 5.9,
+                            maxAge: 6,
+                            ageUpperExclusive: true,
                             totalDailyMg: 1.25,
                             doses: 1,
                             note: "۱٫۲۵ میلی‌گرم روزانه (۲٫۵ سی‌سی)"
                         },
                         {
                             minAge: 6,
-                            maxAge: 11.9,
+                            maxAge: 12,
+                            ageUpperExclusive: true,
                             totalDailyMg: 2.5,
                             doses: 1,
                             note: "۲٫۵ میلی‌گرم روزانه (۵ سی‌سی)"
@@ -2649,6 +2823,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
 
                 tabWeight: document.getElementById('tabWeight'),
                 tabAge: document.getElementById('tabAge'),
+                tabInjectable: document.getElementById('tabInjectable'),
 
                 weightMode: document.getElementById('weightMode'),
                 ageMode: document.getElementById('ageMode'),
@@ -2692,6 +2867,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
             };
 
             let currentCategory = 'antibiotic';
+            let lastOralCategory = 'antibiotic';
             let currentDrugWeight = null;
             let currentDrugAge = null;
 
@@ -2740,22 +2916,29 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                Tab switching
                ===================================================== */
 
+            function setTopTab(activeTab) {
+                [DOM.tabWeight, DOM.tabAge, DOM.tabInjectable].forEach(tab => tab.classList.toggle('active', tab === activeTab));
+                DOM.ageMode.classList.toggle('hidden', activeTab !== DOM.tabAge);
+                DOM.weightMode.classList.toggle('hidden', activeTab === DOM.tabAge);
+            }
+
             DOM.tabWeight.addEventListener('click', () => {
-
-                DOM.tabWeight.classList.add('active');
-                DOM.tabAge.classList.remove('active');
-
-                DOM.weightMode.classList.remove('hidden');
-                DOM.ageMode.classList.add('hidden');
+                setTopTab(DOM.tabWeight);
+                document.getElementById('categoryTabs').classList.remove('hidden');
+                currentCategory = lastOralCategory;
+                loadWeightDrugs(currentCategory);
             });
 
             DOM.tabAge.addEventListener('click', () => {
+                setTopTab(DOM.tabAge);
+                document.getElementById('categoryTabs').classList.add('hidden');
+            });
 
-                DOM.tabAge.classList.add('active');
-                DOM.tabWeight.classList.remove('active');
-
-                DOM.ageMode.classList.remove('hidden');
-                DOM.weightMode.classList.add('hidden');
+            DOM.tabInjectable.addEventListener('click', () => {
+                setTopTab(DOM.tabInjectable);
+                document.getElementById('categoryTabs').classList.add('hidden');
+                currentCategory = 'injectable';
+                loadWeightDrugs('injectable');
             });
 
             /* =====================================================
@@ -2796,6 +2979,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
 
                     currentCategory =
                         e.currentTarget.dataset.cat;
+                    lastOralCategory = currentCategory;
 
                     loadWeightDrugs(currentCategory);
                 });
@@ -2947,7 +3131,8 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                     });
                     DOM.strengthWrapper.classList.toggle('hidden', matching.length === 0);
                     const doseLabel = ind.doseMin === ind.doseMax ? `${ind.doseMin} mg/kg/dose` : `${ind.doseMin}–${ind.doseMax} mg/kg/dose`;
-                    DOM.doseInfo.textContent = formatUiText(`پایه رفرنس: ${doseLabel}؛ مسیر: ${ind.route}؛ ${ind.frequencyHours ? "هر "+ind.frequencyHours+" ساعت" : "تک‌دوز"}؛ مدت: ${ind.duration}.${ind.maxDoseMg ? " سقف هر نوبت: "+ind.maxDoseMg+" mg." : ""}`);
+                    const routeLabel = ind.route === 'IV' ? 'انفوزیون وریدی' : ind.route === 'IM' ? 'تزریق عضلانی' : ind.route === 'IV/IM' ? 'تزریق وریدی یا عضلانی' : 'خوراکی';
+                    DOM.doseInfo.textContent = formatUiText(`پایه رفرنس: ${doseLabel}؛ مسیر: ${routeLabel}؛ ${ind.frequencyHours ? "هر "+ind.frequencyHours+" ساعت" : "تک‌دوز"}؛ مدت: ${ind.duration}.${ind.maxDoseMg ? " سقف هر نوبت: "+ind.maxDoseMg+" mg." : ""}`);
                     DOM.doseInfoWrapper.classList.remove('hidden');
                     return;
                 }
@@ -3072,7 +3257,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                         {label:'مقدار ماده مؤثره در هر نوبت',value:doseText},
                         {label:'حجم هر نوبت',value:volumeText,primary:true},
                         {label:'مبنای محاسبه',value:`${toFaDigits(ind.doseMin)}–${toFaDigits(ind.doseMax)} mg/kg/dose`},
-                        {label:'مسیر مصرف',value:ind.route==='IV'?'انفوزیون وریدی':'خوراکی'},
+                        {label:'مسیر مصرف',value:ind.route==='IV'?'انفوزیون وریدی':ind.route==='IM'?'تزریق عضلانی':ind.route==='IV/IM'?'تزریق وریدی یا عضلانی':'خوراکی'},
                         {label:'فاصله مصرف',value:intervalText},
                         {label:'مدت درمان',value:durationText}
                     ],[capText].filter(Boolean).join(' '));
@@ -3441,7 +3626,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                             .find(
                                 b =>
                                     age >= b.minAge &&
-                                    age <= b.maxAge
+                                    (b.ageUpperExclusive ? age < b.maxAge : age <= b.maxAge)
                             );
 
                     if (!band) {
