@@ -474,6 +474,11 @@
                 </button>
             </div>
 
+            <div id="injectableWarning" class="warning-box hidden">
+                <i class="fas fa-syringe" aria-hidden="true"></i>
+                <span><strong>ایمنی داروهای تزریقی:</strong> این بخش فقط حجم را از روی غلظت انتخاب‌شده محاسبه می‌کند. بازسازی ویال، رقیق‌سازی، سرعت انفوزیون، سازگاری و مسیر مجاز باید طبق بروشور همان فرآورده و پروتکل مرکز بررسی شود. تجویز و تزریق فقط توسط کادر درمان انجام شود؛ برای نوزادان، نارسایی کلیه یا بیماران بدحال از رژیم اختصاصی استفاده کنید.</span>
+            </div>
+
             <div class="input-group">
                 <label for="drugSelect">
                     <i class="fas fa-capsules" aria-hidden="true"></i>
@@ -2291,7 +2296,35 @@ ageBands:[
 warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی‌شود. سقف تعداد نوبت و عوامل خطر قلبی/فشارخون بررسی شود."
 }]
                     }
-                ],
+,
+                    {
+                        id: "desloratadine",
+                        name: "Desloratadine (دسلوراتادین)",
+                        doseMode: "ageInWeight",
+                        notes: `✅ آنتی‌هیستامین نسل دوم؛ برای رینیت آلرژیک و کهیر.
+
+💊 دوز خوراکی بر اساس سن: ۶ تا کمتر از ۱۲ ماه، ۱ میلی‌گرم روزانه؛ ۱ تا کمتر از ۶ سال، ۱٫۲۵ میلی‌گرم روزانه؛ ۶ تا کمتر از ۱۲ سال، ۲٫۵ میلی‌گرم روزانه؛ از ۱۲ سالگی، ۵ میلی‌گرم روزانه.
+
+⚠️ خواب‌آلودگی، سردرد، خشکی دهان و ناراحتی گوارشی ممکن است رخ دهد. در اختلال عملکرد کبد یا کلیه احتیاط شود.
+
+📌 دوز زیر ۶ ماه در این ابزار تعریف نشده است. غلظت فرآورده پیش از محاسبه کنترل شود.`,
+                        strengths: [
+                            { id: "des_2_5", label: "2.5 mg / 5 mL", mgPerMl: 0.5 }
+                        ],
+                        indications: [
+                            {
+                                id: "ind_desloratadine_age",
+                                name: "رینیت آلرژیک / کهیر (دوز بر اساس سن)",
+                                ageBands: [
+                                    { minAge: 0.5, maxAge: 1, ageUpperExclusive: true, mgPerDose: 1, dosesPerDay: 1, intervalLabel: "روزانه یک‌بار", note: "۱ میلی‌گرم (۲ میلی‌لیتر) روزانه." },
+                                    { minAge: 1, maxAge: 6, ageUpperExclusive: true, mgPerDose: 1.25, dosesPerDay: 1, intervalLabel: "روزانه یک‌بار", note: "۱٫۲۵ میلی‌گرم (۲٫۵ میلی‌لیتر) روزانه." },
+                                    { minAge: 6, maxAge: 12, ageUpperExclusive: true, mgPerDose: 2.5, dosesPerDay: 1, intervalLabel: "روزانه یک‌بار", note: "۲٫۵ میلی‌گرم (۵ میلی‌لیتر) روزانه." },
+                                    { minAge: 12, maxAge: 18, mgPerDose: 5, dosesPerDay: 1, intervalLabel: "روزانه یک‌بار", note: "۵ میلی‌گرم (۱۰ میلی‌لیتر) روزانه." }
+                                ],
+                                warning: "زیر ۶ ماه دوز توصیه‌شده‌ای در این مدخل تعریف نشده است."
+                            }
+                        ]
+                    }                ],
 
                 injectable: [
                     {
@@ -2618,64 +2651,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                     ]
                 },
 
-                {
-                    id: "desloratadine_age",
-                    name: "Desloratadine (دسلوراتادین)",
 
-                    notes: `✅ گروه دارویی: آنتی‌هیستامین نسل دوم؛ متابولیت فعال لوراتادین.
-
-✅ کاربرد: رینیت آلرژیک و کهیر.
-
-💊 دوز خوراکی بر اساس سن: ۶ تا کمتر از ۱۲ ماه، ۱ میلی‌گرم روزانه؛ ۱ تا کمتر از ۶ سال، ۱٫۲۵ میلی‌گرم روزانه؛ ۶ تا کمتر از ۱۲ سال، ۲٫۵ میلی‌گرم روزانه؛ از ۱۲ سالگی، ۵ میلی‌گرم روزانه.
-
-⚠️ معمولاً خواب‌آلودگی کمی دارد، اما در بعضی بیماران ممکن است رخ دهد.
-
-⚠️ سردرد، خشکی دهان و ناراحتی گوارشی ممکن است ایجاد شود.
-
-🩺 در اختلال عملکرد کبد یا کلیه، احتیاط و تنظیم رژیم ممکن است لازم باشد.`,
-
-                    strengths: [
-                        {
-                            id: "des_2_5",
-                            label: "2.5 mg / 5 mL",
-                            mgPerMl: 2.5 / 5
-                        }
-                    ],
-
-                    ageBands: [
-                        {
-                            minAge: 0.5,
-                            maxAge: 1,
-                            ageUpperExclusive: true,
-                            totalDailyMg: 1,
-                            doses: 1,
-                            note: "۱ میلی‌گرم روزانه (۲ سی‌سی)"
-                        },
-                        {
-                            minAge: 1,
-                            maxAge: 6,
-                            ageUpperExclusive: true,
-                            totalDailyMg: 1.25,
-                            doses: 1,
-                            note: "۱٫۲۵ میلی‌گرم روزانه (۲٫۵ سی‌سی)"
-                        },
-                        {
-                            minAge: 6,
-                            maxAge: 12,
-                            ageUpperExclusive: true,
-                            totalDailyMg: 2.5,
-                            doses: 1,
-                            note: "۲٫۵ میلی‌گرم روزانه (۵ سی‌سی)"
-                        },
-                        {
-                            minAge: 12,
-                            maxAge: 18,
-                            totalDailyMg: 5,
-                            doses: 1,
-                            note: "۵ میلی‌گرم روزانه (۱۰ سی‌سی)"
-                        }
-                    ]
-                }
             ]
         };
 
@@ -2920,6 +2896,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                 [DOM.tabWeight, DOM.tabAge, DOM.tabInjectable].forEach(tab => tab.classList.toggle('active', tab === activeTab));
                 DOM.ageMode.classList.toggle('hidden', activeTab !== DOM.tabAge);
                 DOM.weightMode.classList.toggle('hidden', activeTab === DOM.tabAge);
+                document.getElementById('injectableWarning').classList.toggle('hidden', activeTab !== DOM.tabInjectable);
             }
 
             DOM.tabWeight.addEventListener('click', () => {
@@ -3268,7 +3245,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                 if (currentDrugWeight.doseMode === 'ageInWeight') {
                     const age=parseFloat(DOM.doseAgeInput.value);
                     if(!Number.isFinite(age)||age<0) return alert("سن کودک را بر حسب سال وارد کنید؛ برای مثال 0.5 یعنی ۶ ماه.");
-                    const band=ind.ageBands&&ind.ageBands.find(b=>age>=b.minAge&&age<=b.maxAge);
+                    const band=ind.ageBands&&ind.ageBands.find(b=>age>=b.minAge&&(b.ageUpperExclusive?age<b.maxAge:age<=b.maxAge));
                     if(!band){
                         renderDoseResult(DOM.resultWeight,'نتیجه ارزیابی سنی',[
                             {label:'سن کودک',value:toFaDigits(age)+' سال'},
