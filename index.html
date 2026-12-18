@@ -2475,7 +2475,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                             { id: "epi_1", label: "محلول عضلانی آنافیلاکسی: 1 mg / mL", mgPerMl: 1, route: "IM" }
                         ],
                         indications: [
-                            { id: "epi_anaphylaxis", name: "آنافیلاکسی — تزریق عضلانی، در صورت نیاز هر ۵ دقیقه تکرار", route: "IM", doseMin: 0.01, doseMax: 0.01, maxDoseMg: 0.5, frequencyHours: 0, duration: "تکرار بر اساس پاسخ و پروتکل اورژانس", note: "تزریق در قسمت خارجی ران؛ دوز حداکثر ۰٫۵ میلی‌گرم در هر نوبت." }
+                            { id: "epi_anaphylaxis", name: "آنافیلاکسی — تزریق عضلانی، در صورت نیاز هر ۵ دقیقه تکرار", route: "IM", doseMin: 0.01, doseMax: 0.01, maxDoseMg: 0.5, frequencyHours: 0, frequencyLabel: "در صورت نیاز، هر ۵ دقیقه با ارزیابی مجدد", duration: "تکرار بر اساس پاسخ و پروتکل اورژانس", note: "تزریق در قسمت خارجی ران؛ دوز حداکثر ۰٫۵ میلی‌گرم در هر نوبت." }
                         ]
                     },
                     {
@@ -3142,7 +3142,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                     DOM.strengthWrapper.classList.toggle('hidden', matching.length === 0);
                     const doseLabel = ind.doseMin === ind.doseMax ? `${ind.doseMin} mg/kg/dose` : `${ind.doseMin}–${ind.doseMax} mg/kg/dose`;
                     const routeLabel = ind.route === 'IV' ? 'انفوزیون وریدی' : ind.route === 'IM' ? 'تزریق عضلانی' : ind.route === 'IV/IM' ? 'تزریق وریدی یا عضلانی' : 'خوراکی';
-                    DOM.doseInfo.textContent = formatUiText(`پایه رفرنس: ${doseLabel}؛ مسیر: ${routeLabel}؛ ${ind.frequencyHours ? "هر "+ind.frequencyHours+" ساعت" : "تک‌دوز"}؛ مدت: ${ind.duration}.${ind.maxDoseMg ? " سقف هر نوبت: "+ind.maxDoseMg+" mg." : ""}`);
+                    DOM.doseInfo.textContent = formatUiText(`پایه رفرنس: ${doseLabel}؛ مسیر: ${routeLabel}؛ ${ind.frequencyLabel || (ind.frequencyHours ? "هر "+ind.frequencyHours+" ساعت" : "تک‌دوز")}؛ مدت: ${ind.duration}.${ind.maxDoseMg ? " سقف هر نوبت: "+ind.maxDoseMg+" mg." : ""}`);
                     DOM.doseInfoWrapper.classList.remove('hidden');
                     return;
                 }
@@ -3261,23 +3261,22 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                     const mlMin = mgMin / strength.mgPerMl;
                     const mlMax = mgMax / strength.mgPerMl;
                     const fmt = n => toFaDigits(parseFloat(n.toFixed(n < 1 ? 2 : 1)));
-                    const intervalText = ind.frequencyHours ? `هر ${toFaDigits(ind.frequencyHours)} ساعت` : "فقط یک نوبت";
+                    const intervalText = ind.frequencyLabel || (ind.frequencyHours ? `هر ${toFaDigits(ind.frequencyHours)} ساعت` : "فقط یک نوبت");
                     const durationText = typeof ind.duration === "number" ? `${toFaDigits(ind.duration)} روز` : ind.duration;
                     const rangeDose = ind.doseMin !== ind.doseMax;
-                    const capNote = ind.maxDoseMg && rawMax > ind.maxDoseMg ? `<br><span style="color:var(--warning-text)">سقف ${toFaDigits(ind.maxDoseMg)} mg در هر نوبت اعمال شده است.</span>` : "";
-                    const noteHtml = ind.note ? `<br><span>${ind.note}</span>` : "";
                     const doseText=rangeDose?`${fmt(mgMin)}–${fmt(mgMax)} mg`:`${fmt(mgMax)} mg`;
                     const volumeText=rangeDose?`${fmt(mlMin)}–${fmt(mlMax)} mL`:`${fmt(mlMax)} mL`;
                     const capText=ind.maxDoseMg&&rawMax>ind.maxDoseMg?`سقف ${toFaDigits(ind.maxDoseMg)} mg در هر نوبت اعمال شده است.`:'';
-                    const detailText=ind.note||'محاسبه باید با وضعیت بالینی، عملکرد کلیه و حساسیت میکروبی تطبیق داده شود.';
                     renderDoseResult(DOM.resultWeight,'نتیجه محاسبه دوز',[
                         {label:'وزن کودک',value:`${toFaDigits(weight)} kg`},
+                        {label:'سن کودک',value:`${toFaDigits(age)} سال`},
                         {label:'مقدار ماده مؤثره در هر نوبت',value:doseText},
                         {label:'حجم هر نوبت',value:volumeText,primary:true},
                         {label:'مبنای محاسبه',value:`${toFaDigits(ind.doseMin)}–${toFaDigits(ind.doseMax)} mg/kg/dose`},
                         {label:'مسیر مصرف',value:ind.route==='IV'?'انفوزیون وریدی':ind.route==='IM'?'تزریق عضلانی':ind.route==='IV/IM'?'تزریق وریدی یا عضلانی':'خوراکی'},
                         {label:'فاصله مصرف',value:intervalText},
-                        {label:'مدت درمان',value:durationText}
+                        {label:'مدت درمان',value:durationText},
+                        ...(ind.note?[{label:'نکته رژیم',value:formatUiText(ind.note)}]:[])
                     ],[capText].filter(Boolean).join(' '));
                     return;
                 }
