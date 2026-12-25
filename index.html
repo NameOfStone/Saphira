@@ -386,6 +386,369 @@
         .footer { margin-block-start:26px; }
         @media(max-width:480px) { .category-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); } .result-box .result-grid { grid-template-columns:1fr 1fr; } .container { padding:16px 13px; } .top-title { font-size:.92rem; } }
 
+    
+        /* Saphira clinical interface system — visual layer only */
+        :root {
+            color-scheme: light;
+            --bg-main: #edf1f2;
+            --bg-card: #fbfcfa;
+            --surface-raised: #ffffff;
+            --text-primary: #182b32;
+            --text-secondary: #586b70;
+            --border-light: #d7e0df;
+            --primary-color: #176b68;
+            --primary-hover: #105653;
+            --primary-soft: #e5f1ef;
+            --secondary-bg: #f1f5f4;
+            --warning-bg: #fff6e8;
+            --warning-border: #e8c98d;
+            --warning-text: #80521b;
+            --info-bg: #edf5f5;
+            --info-border: #c8dcda;
+            --success-text: #176b55;
+            --danger-text: #a43e3e;
+            --shadow-base: 0 12px 34px rgba(27, 48, 52, .07);
+            --radius-soft: 18px;
+            --transition-speed: 160ms ease;
+            --font-stack: "Vazirmatn", system-ui, sans-serif;
+        }
+        body[data-theme="dark"] {
+            color-scheme: dark;
+            --bg-main: #10191d;
+            --bg-card: #18252a;
+            --surface-raised: #1d2d32;
+            --text-primary: #e8f0ef;
+            --text-secondary: #a4b5b5;
+            --border-light: #34474b;
+            --primary-color: #73b8ae;
+            --primary-hover: #91c9c0;
+            --primary-soft: #203d3b;
+            --secondary-bg: #202f34;
+            --warning-bg: #392f20;
+            --warning-border: #725b36;
+            --warning-text: #f1d19a;
+            --info-bg: #203738;
+            --info-border: #3b5e5c;
+            --success-text: #83c8a9;
+            --danger-text: #efaaaa;
+            --shadow-base: 0 14px 36px rgba(0, 0, 0, .18);
+        }
+        html { background: var(--bg-main); scroll-behavior: smooth; }
+        body {
+            min-height: 100svh;
+            padding: 26px 20px 40px;
+            background:
+                radial-gradient(ellipse at 50% -18%, rgba(23,107,104,.075), transparent 48%),
+                var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.8;
+        }
+        .top-bar {
+            max-width: 900px;
+            margin: 0 auto 14px;
+            padding: 0 2px;
+            align-items: center;
+        }
+        .header-area { display:flex; align-items:center; min-width:0; }
+        .top-title {
+            display:inline-flex;
+            align-items:center;
+            gap:11px;
+            padding: 7px 0;
+            color:var(--text-primary);
+            background:transparent;
+            border-radius:0;
+            box-shadow:none;
+            font-size:1.12rem;
+            font-weight:800;
+            letter-spacing:-.025em;
+        }
+        .top-title i {
+            display:grid;
+            place-items:center;
+            width:38px;
+            height:38px;
+            border-radius:12px;
+            color:var(--primary-color);
+            background:var(--primary-soft);
+            font-size:1rem;
+        }
+        .theme-toggle { cursor:pointer; }
+        .theme-icon {
+            width:42px;
+            height:42px;
+            border-radius:13px;
+            background:var(--bg-card);
+            border:1px solid var(--border-light);
+            box-shadow:none;
+            font-size:1rem;
+        }
+        .theme-icon:hover { transform:translateY(-1px); }
+        .container {
+            max-width:900px;
+            padding:clamp(18px,3.4vw,34px);
+            background:var(--bg-card);
+            border:1px solid var(--border-light);
+            border-radius:20px;
+            box-shadow:var(--shadow-base);
+        }
+        .sub-title {
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:9px;
+            margin:0 0 24px;
+            padding:0 0 21px;
+            border-bottom:1px solid var(--border-light);
+            color:var(--text-secondary);
+            font-size:.98rem;
+            font-weight:600;
+        }
+        .sub-title i { color:var(--primary-color); }
+        .warning-box,.note-box,.dose-box,.result-box {
+            border-radius:13px;
+            padding:14px 16px;
+            margin-block-end:20px;
+            line-height:1.9;
+            font-size:.91rem;
+        }
+        .warning-box {
+            align-items:flex-start;
+            gap:11px;
+            background:var(--warning-bg);
+            border:1px solid var(--warning-border);
+            color:var(--warning-text);
+        }
+        .warning-box i { flex:0 0 auto; font-size:1.05rem; padding-top:4px; }
+        .tabs-container {
+            display:grid;
+            grid-template-columns:repeat(3,minmax(0,1fr));
+            gap:5px;
+            padding:5px;
+            margin:0 0 26px;
+            border:1px solid var(--border-light);
+            border-radius:13px;
+            background:var(--secondary-bg);
+        }
+        .tab-btn {
+            min-height:46px;
+            padding:9px 8px;
+            border-radius:9px;
+            color:var(--text-secondary);
+            font-size:.9rem;
+            font-weight:700;
+        }
+        .tab-btn.active {
+            color:var(--primary-color);
+            background:var(--bg-card);
+            box-shadow:0 1px 4px rgba(20,45,48,.10);
+        }
+        .category-tabs {
+            display:grid;
+            grid-template-columns:repeat(3,minmax(0,1fr));
+            gap:8px;
+            margin:0 0 22px;
+            padding:14px;
+            border:1px solid var(--border-light);
+            border-radius:14px;
+            background:var(--secondary-bg);
+        }
+        .cat-btn {
+            min-height:43px;
+            padding:8px 10px;
+            border:1px solid transparent;
+            border-radius:9px;
+            background:transparent;
+            color:var(--text-secondary);
+            font-size:.86rem;
+            font-weight:600;
+            text-align:center;
+            transition:background var(--transition-speed),color var(--transition-speed),border-color var(--transition-speed);
+        }
+        .cat-btn i { margin-inline-end:5px; opacity:.78; }
+        .cat-btn:hover { background:var(--bg-card); color:var(--text-primary); }
+        .cat-btn.active {
+            color:var(--primary-color);
+            background:var(--bg-card);
+            border-color:var(--border-light);
+            box-shadow:0 1px 3px rgba(20,45,48,.06);
+        }
+        .input-group,.info-wrapper { margin-block-end:19px; }
+        label {
+            margin-block-end:7px;
+            color:var(--text-primary);
+            font-size:.88rem;
+            font-weight:700;
+        }
+        label i { color:var(--text-secondary); font-size:.83rem; margin-inline-end:4px; }
+        input[type="number"],select {
+            min-height:49px;
+            padding:10px 13px;
+            border:1px solid var(--border-light);
+            border-radius:10px;
+            background:var(--secondary-bg);
+            color:var(--text-primary);
+            font-size:.94rem;
+            box-shadow:none;
+            transition:border-color var(--transition-speed),background var(--transition-speed),box-shadow var(--transition-speed);
+        }
+        input::placeholder { color:var(--text-secondary); opacity:.72; font-size:.85rem; }
+        input[type="number"]:hover,select:hover { border-color:var(--text-secondary); }
+        input[type="number"]:focus,select:focus {
+            border-color:var(--primary-color);
+            background:var(--bg-card);
+            box-shadow:0 0 0 3px color-mix(in srgb,var(--primary-color) 15%,transparent);
+            outline:none;
+        }
+        :focus-visible { outline:3px solid color-mix(in srgb,var(--primary-color) 40%,transparent); outline-offset:2px; }
+        .note-box {
+            background:var(--secondary-bg);
+            border:1px solid var(--border-light);
+            border-inline-start:3px solid var(--primary-color);
+            color:var(--text-primary);
+        }
+        .dose-box {
+            background:var(--info-bg);
+            border:1px solid var(--info-border);
+            color:var(--text-primary);
+        }
+        .actions-row {
+            display:flex;
+            gap:9px;
+            margin-block-start:24px;
+            padding-block-start:17px;
+            border-top:1px solid var(--border-light);
+        }
+        .btn {
+            min-height:49px;
+            padding:11px 16px;
+            border-radius:10px;
+            font-size:.92rem;
+            font-weight:700;
+            transition:background var(--transition-speed),border-color var(--transition-speed),transform var(--transition-speed);
+        }
+        .btn-primary { background:var(--primary-color); color:#fff; }
+        .btn-primary:hover { background:var(--primary-hover); transform:translateY(-1px); }
+        .btn-secondary {
+            background:transparent;
+            border:1px solid var(--border-light);
+            color:var(--text-secondary);
+        }
+        .btn-secondary:hover { background:var(--secondary-bg); border-color:var(--text-secondary); }
+        .result-box {
+            margin-block-start:22px;
+            padding:18px;
+            background:var(--surface-raised);
+            border:1px solid var(--border-light);
+            border-top:3px solid var(--success-text);
+            border-radius:14px;
+            box-shadow:none;
+            font-size:.94rem;
+        }
+        .result-box .result-heading {
+            display:flex;
+            align-items:center;
+            gap:8px;
+            margin-block-end:14px;
+            color:var(--text-primary);
+            font-size:1rem;
+            font-weight:800;
+        }
+        .result-box .result-heading::before {
+            content:"";
+            display:block;
+            width:4px;
+            height:18px;
+            border-radius:4px;
+            background:var(--success-text);
+        }
+        .result-box .result-grid {
+            grid-template-columns:repeat(2,minmax(0,1fr));
+            gap:8px;
+            margin-block:0;
+        }
+        .result-box .result-item {
+            padding:12px 13px;
+            background:var(--secondary-bg);
+            border:1px solid var(--border-light);
+            border-radius:10px;
+            min-width:0;
+        }
+        .result-box .result-label {
+            margin-block-end:5px;
+            color:var(--text-secondary);
+            font-size:.79rem;
+            font-weight:500;
+        }
+        .result-box .result-value {
+            color:var(--text-primary);
+            font-size:.91rem;
+            font-weight:700;
+            line-height:1.75;
+            overflow-wrap:anywhere;
+        }
+        .result-box .result-primary {
+            background:var(--primary-soft);
+            border-color:color-mix(in srgb,var(--primary-color) 32%,var(--border-light));
+        }
+        .result-box .result-primary .result-label { color:var(--primary-color); font-weight:700; }
+        .result-box .result-primary .result-value {
+            color:var(--primary-color);
+            font-size:1.22rem;
+            font-weight:900;
+            letter-spacing:-.02em;
+        }
+        .result-box .result-notice {
+            display:block;
+            margin-block-start:13px;
+            padding:11px 13px;
+            border:1px solid var(--warning-border);
+            border-radius:9px;
+            background:var(--warning-bg);
+            color:var(--warning-text);
+            font-size:.86rem;
+            line-height:1.8;
+        }
+        .highlight-dose { background:var(--primary-color); border-radius:7px; }
+        .footer {
+            margin-block-start:30px;
+            padding-block-start:18px;
+            border-block-start:1px solid var(--border-light);
+            font-size:.82rem;
+        }
+        .contact-link { margin-block-start:10px; }
+        .hidden { display:none !important; }
+        @media (min-width:700px) {
+            #weightMode,#ageMode { max-width:100%; }
+        }
+        @media (max-width:600px) {
+            body { padding:14px 10px 26px; }
+            .top-bar { margin-block-end:10px; }
+            .top-title { font-size:1rem; }
+            .top-title i { width:35px; height:35px; }
+            .container { padding:17px 14px; border-radius:15px; }
+            .sub-title { justify-content:flex-start; text-align:right; font-size:.88rem; margin-block-end:18px; padding-block-end:15px; }
+            .warning-box { padding:12px; font-size:.84rem; }
+            .tabs-container { gap:3px; margin-block-end:20px; }
+            .tab-btn { min-height:44px; padding:8px 4px; font-size:.78rem; }
+            .category-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; padding:9px; }
+            .cat-btn { min-height:42px; padding:7px 5px; font-size:.8rem; }
+            .actions-row { flex-direction:column; }
+            .btn { width:100%; flex:1 1 auto; }
+            .result-box { padding:14px 12px; }
+            .result-box .result-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+            .result-box .result-item { padding:10px 9px; }
+            .result-box .result-primary .result-value { font-size:1.08rem; }
+            .footer { margin-block-start:24px; }
+        }
+        @media (max-width:360px) {
+            .result-box .result-grid { grid-template-columns:1fr; }
+            .tab-btn { font-size:.72rem; }
+        }
+        @media (prefers-reduced-motion:reduce) {
+            *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; }
+        }
+
     </style>
 </head>
 <body>
@@ -442,52 +805,9 @@
         <!-- بخش وزن‌محور -->
         <section id="weightMode" class="mode-section">
 
-            <div class="category-tabs" id="categoryTabs">
-                <button class="cat-btn active" data-cat="antibiotic">
-                    <i class="fas fa-bacteria" aria-hidden="true"></i>
-                    آنتی‌بیوتیک
-                </button>
-
-                <button class="cat-btn" data-cat="antipyretic">
-                    <i class="fas fa-thermometer-half" aria-hidden="true"></i>
-                    مسکن و تب‌بر
-                </button>
-
-                <button class="cat-btn" data-cat="respiratory">
-                    <i class="fas fa-lungs" aria-hidden="true"></i>
-                    تنفسی و سرفه
-                </button>
-
-                <button class="cat-btn" data-cat="gastro">
-                    <i class="fas fa-utensils" aria-hidden="true"></i>
-                    گوارشی
-                </button>
-
-                <button class="cat-btn" data-cat="antihistamine">
-                    <i class="fas fa-allergies" aria-hidden="true"></i>
-                    آنتی‌هیستامین
-                </button>
-
-                <button class="cat-btn" data-cat="antifungal">
-                    <i class="fas fa-disease" aria-hidden="true"></i>
-                    ضدانگل و ضدقارچ
-                </button>
-            </div>
-
             <div id="injectableWarning" class="warning-box hidden">
                 <i class="fas fa-syringe" aria-hidden="true"></i>
                 <span><strong>ایمنی داروهای تزریقی:</strong> این بخش فقط حجم را از روی غلظت انتخاب‌شده محاسبه می‌کند. بازسازی ویال، رقیق‌سازی، سرعت انفوزیون، سازگاری و مسیر مجاز باید طبق بروشور همان فرآورده و پروتکل مرکز بررسی شود. تجویز و تزریق فقط توسط کادر درمان انجام شود؛ برای نوزادان، نارسایی کلیه یا بیماران بدحال از رژیم اختصاصی استفاده کنید.</span>
-            </div>
-
-            <div class="input-group">
-                <label for="drugSelect">
-                    <i class="fas fa-capsules" aria-hidden="true"></i>
-                    انتخاب دارو
-                </label>
-
-                <select id="drugSelect">
-                    <option value="">-- ابتدا دسته دارویی را انتخاب کنید --</option>
-                </select>
             </div>
 
             <div class="input-group">
@@ -530,6 +850,49 @@
                     <option value="35"></option>
                     <option value="40"></option>
                 </datalist>
+            </div>
+
+            <div class="category-tabs" id="categoryTabs">
+                <button class="cat-btn active" data-cat="antibiotic">
+                    <i class="fas fa-bacteria" aria-hidden="true"></i>
+                    آنتی‌بیوتیک
+                </button>
+
+                <button class="cat-btn" data-cat="antipyretic">
+                    <i class="fas fa-thermometer-half" aria-hidden="true"></i>
+                    مسکن و تب‌بر
+                </button>
+
+                <button class="cat-btn" data-cat="respiratory">
+                    <i class="fas fa-lungs" aria-hidden="true"></i>
+                    تنفسی و سرفه
+                </button>
+
+                <button class="cat-btn" data-cat="gastro">
+                    <i class="fas fa-utensils" aria-hidden="true"></i>
+                    گوارشی
+                </button>
+
+                <button class="cat-btn" data-cat="antihistamine">
+                    <i class="fas fa-allergies" aria-hidden="true"></i>
+                    آنتی‌هیستامین
+                </button>
+
+                <button class="cat-btn" data-cat="antifungal">
+                    <i class="fas fa-disease" aria-hidden="true"></i>
+                    ضدانگل و ضدقارچ
+                </button>
+            </div>
+
+            <div class="input-group">
+                <label for="drugSelect">
+                    <i class="fas fa-capsules" aria-hidden="true"></i>
+                    انتخاب دارو
+                </label>
+
+                <select id="drugSelect">
+                    <option value="">-- ابتدا دسته دارویی را انتخاب کنید --</option>
+                </select>
             </div>
 
             <!-- سن فقط برای داروهایی که دوز آنها واقعاً سن‌محور است -->
