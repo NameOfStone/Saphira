@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Static integrity checks for the Saphira web application."""
+
+from html.parser import HTMLParser
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class MarkupAudit(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = []
+        self.weight_chips = 0
+        self.weight_datalist = False
+        self.inline_scripts = 0
+        self.script_sources = []
+        self.stylesheets = []
+        self.validation_alert = False
+        self.inline_styles = 0
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if "id" in attrs:
+            self.ids.append(attrs["id"])
+        if tag == "button" and "weight-chip" in attrs.get("class", "").split():
+            self.weight_chips += 1
+        if tag == "datalist":
+            self.weight_datalist = True
+        if tag == "script":
+            src = attrs.get("src")
+            if src:
+                self.script_sources.append(src.removeprefix("./"))
+            else:
+                self.inline_scripts += 1
+        if tag == "link" and attrs.get("rel") == "stylesheet":
+            self.stylesheets.append(attrs.get("href", "").removeprefix("./"))
+        if tag == "style":
+            self.inline_styles += 1
+        if attrs.get("id") == "validationMessage" and attrs.get("role") == "alert":
+            self.validation_alert = True
+
+
+def fail(message):
+    print("FAIL: " + message)
+    sys.exit(1)
+
+
+html_path = ROOT / "index.html"
+html = html_path.read_text(encoding="utf-8")
+audit = MarkupAudit()
+audit.feed(html)
+
+duplicates = sorted({item for item in audit.ids if audit.ids.count(item) > 1})
+if duplicates:
+    fail("Duplicate HTML ids: " + ", ".join(duplicates))
+if audit.weight_datalist:
+    fail("Weight input must not use a browser datalist.")
+if audit.weight_chips != 9:
+    fail("Expected 9 quick weight controls; found " + str(audit.weight_chips))
+if audit.inline_scripts or audit.inline_styles:
+    fail("Application JavaScript and CSS must be external files.")
+if audit.script_sources != ["assets/js/drug-data.js", "assets/js/app.js"]:
+    fail("Script files are missing or loaded in the wrong order: " + repr(audit.script_sources))
+if "assets/css/app.css" not in audit.stylesheets:
+    fail("Dedicated application stylesheet is not linked.")
+if not audit.validation_alert:
+    fail("Inline validation region with role=alert is missing.")
+if "maximum-scale=1" in html or "user-scalable=no" in html:
+    fail("Viewport must allow user zoom for accessibility.")
+if "goatcounter" in html.lower() or "dailyvisits" in html.lower():
+    fail("Analytics/counting references must be removed.")
+
+required_files = [
+    "assets/css/app.css",
+    "assets/js/drug-data.js",
+    "assets/js/app.js",
+    "sw.js",
+    "tests/drug-data.test.js",
+]
+for relative in required_files:
+    if not (ROOT / relative).is_file():
+        fail("Required project file is missing: " + relative)
+
+app_js = (ROOT / "assets/js/app.js").read_text(encoding="utf-8")
+drug_data = (ROOT / "assets/js/drug-data.js").read_text(encoding="utf-8")
+sw = (ROOT / "sw.js").read_text(encoding="utf-8")
+
+if "initDailyVisits" in app_js or "goatcounter" in app_js.lower():
+    fail("Analytics code remains in the application.")
+if "target.innerHTML" in app_js:
+    fail("Dose result rendering must not use target.innerHTML.")
+if "document." in drug_data or "addEventListener" in drug_data:
+    fail("Medication data file must remain data-only.")
+if "request.mode === 'navigate'" not in sw or "fetch(request)" not in sw:
+    fail("Service worker navigation strategy is not network-first.")
+for asset in ["./assets/css/app.css", "./assets/js/drug-data.js", "./assets/js/app.js"]:
+    if asset not in sw:
+        fail("Service worker app shell does not precache " + asset)
+if not (".css" in sw and ".js" in sw):
+    fail("Service worker must cache CSS and JavaScript assets.")
+
+for relative in ["assets/js/drug-data.js", "assets/js/app.js", "sw.js"]:
+    check = subprocess.run(
+        ["node", "--check", str(ROOT / relative)],
+        capture_output=True,
+        text=True,
+    )
+    if check.returncode:
+        fail(relative + " JavaScript syntax check failed:\n" + check.stderr)
+
+data_test = subprocess.run(
+    ["node", str(ROOT / "tests/drug-data.test.js")],
+    cwd=ROOT,
+    capture_output=True,
+    text=True,
+)
+if data_test.returncode:
+    fail("Medication data structural tests failed:\n" + data_test.stdout + data_test.stderr)
+
+print("PASS: HTML structure, asset order, no analytics, safe result rendering, offline asset shell, JavaScript syntax and medication-data structure.")
+print(data_test.stdout.strip())
