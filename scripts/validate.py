@@ -62,11 +62,11 @@ if audit.weight_chips != 9:
     fail("Expected 9 quick weight controls; found " + str(audit.weight_chips))
 if audit.inline_scripts or audit.inline_styles:
     fail("Application JavaScript and CSS must be external files.")
-if audit.script_sources != ["assets/js/drug-data.js", "assets/js/app.js"]:
+if audit.script_sources != ["assets/js/app.js"]:
     fail("Script files are missing or loaded in the wrong order: " + repr(audit.script_sources))
 if 'type="module"' not in html:
     fail("Application entry point must load as an ES module.")
-for module_path in ["assets/js/core/formatters.mjs", "assets/js/features/drug-search.mjs", "assets/js/features/weight-mode.mjs", "assets/js/features/age-mode.mjs", "assets/js/calculators/weight-calculator.mjs", "assets/js/calculators/age-calculator.mjs"]:
+for module_path in ["assets/js/core/formatters.mjs", "assets/js/features/drug-search.mjs", "assets/js/features/weight-mode.mjs", "assets/js/features/age-mode.mjs", "assets/js/calculators/weight-calculator.mjs", "assets/js/calculators/age-calculator.mjs", "assets/js/data/drug-data.mjs", "assets/js/data/age-based.mjs", "assets/js/data/antibiotic.mjs", "assets/js/data/antipyretic.mjs", "assets/js/data/respiratory.mjs", "assets/js/data/gastro.mjs", "assets/js/data/antifungal.mjs", "assets/js/data/antihistamine.mjs", "assets/js/data/injectable.mjs"]:
     if not (ROOT / module_path).is_file():
         fail("Required JavaScript module is missing: " + module_path)
 if 'id="drugSearch"' not in html or 'id="ageDrugSearch"' not in html:
@@ -94,7 +94,7 @@ for relative in required_files:
         fail("Required project file is missing: " + relative)
 
 app_js = (ROOT / "assets/js/app.js").read_text(encoding="utf-8")
-drug_data = (ROOT / "assets/js/drug-data.js").read_text(encoding="utf-8")
+drug_data = (ROOT / "assets/js/data/drug-data.mjs").read_text(encoding="utf-8")
 sw = (ROOT / "sw.js").read_text(encoding="utf-8")
 
 if "initDailyVisits" in app_js or "goatcounter" in app_js.lower():
@@ -114,13 +114,13 @@ if "document." in drug_data or "addEventListener" in drug_data:
     fail("Medication data file must remain data-only.")
 if "request.mode === 'navigate'" not in sw or "fetch(request)" not in sw:
     fail("Service worker navigation strategy is not network-first.")
-for asset in ["./assets/css/app.css", "./assets/js/drug-data.js", "./assets/js/app.js"]:
+for asset in ["./assets/css/app.css", "./assets/js/app.js", "./assets/js/data/drug-data.mjs", "./assets/js/data/age-based.mjs", "./assets/js/data/antibiotic.mjs", "./assets/js/data/antipyretic.mjs", "./assets/js/data/respiratory.mjs", "./assets/js/data/gastro.mjs", "./assets/js/data/antifungal.mjs", "./assets/js/data/antihistamine.mjs", "./assets/js/data/injectable.mjs"]:
     if asset not in sw:
         fail("Service worker app shell does not precache " + asset)
 if not (".css" in sw and ".js" in sw):
     fail("Service worker must cache CSS and JavaScript assets.")
 
-for relative in ["assets/js/drug-data.js", "assets/js/app.js", "assets/js/core/formatters.mjs", "assets/js/features/drug-search.mjs", "assets/js/features/weight-mode.mjs", "assets/js/features/age-mode.mjs", "assets/js/calculators/weight-calculator.mjs", "assets/js/calculators/age-calculator.mjs", "sw.js"]:
+for relative in ["assets/js/app.js", "assets/js/core/formatters.mjs", "assets/js/features/drug-search.mjs", "assets/js/features/weight-mode.mjs", "assets/js/features/age-mode.mjs", "assets/js/calculators/weight-calculator.mjs", "assets/js/calculators/age-calculator.mjs", "sw.js"]:
     source_path = ROOT / relative
     if relative.endswith((".js", ".mjs")) and relative != "assets/js/drug-data.js":
         check = subprocess.run(["node", "--input-type=module", "--check"], input=source_path.read_text(encoding="utf-8"), capture_output=True, text=True)
@@ -149,3 +149,4 @@ if search_test.returncode:
 
 print("PASS: HTML structure, asset order, no analytics, safe result rendering, offline asset shell, JavaScript syntax and medication-data structure.")
 print(data_test.stdout.strip())
+print(search_test.stdout.strip())
