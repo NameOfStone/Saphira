@@ -84,10 +84,18 @@ if "goatcounter" in html.lower() or "dailyvisits" in html.lower():
 
 required_files = [
     "assets/css/app.css",
-    "assets/js/drug-data.js",
+    "assets/js/data/drug-data.mjs",
+    "assets/js/data/age-based.mjs",
+    "assets/js/data/antibiotic.mjs",
+    "assets/js/data/antipyretic.mjs",
+    "assets/js/data/respiratory.mjs",
+    "assets/js/data/gastro.mjs",
+    "assets/js/data/antifungal.mjs",
+    "assets/js/data/antihistamine.mjs",
+    "assets/js/data/injectable.mjs",
     "assets/js/app.js",
     "sw.js",
-    "tests/drug-data.test.js",
+    "tests/drug-data.test.mjs",
 ]
 for relative in required_files:
     if not (ROOT / relative).is_file():
@@ -120,7 +128,7 @@ for asset in ["./assets/css/app.css", "./assets/js/app.js", "./assets/js/data/dr
 if not (".css" in sw and ".js" in sw):
     fail("Service worker must cache CSS and JavaScript assets.")
 
-for relative in ["assets/js/app.js", "assets/js/core/formatters.mjs", "assets/js/features/drug-search.mjs", "assets/js/features/weight-mode.mjs", "assets/js/features/age-mode.mjs", "assets/js/calculators/weight-calculator.mjs", "assets/js/calculators/age-calculator.mjs", "sw.js"]:
+for relative in ["assets/js/app.js", "assets/js/core/formatters.mjs", "assets/js/features/drug-search.mjs", "assets/js/features/weight-mode.mjs", "assets/js/features/age-mode.mjs", "assets/js/calculators/weight-calculator.mjs", "assets/js/calculators/age-calculator.mjs", "assets/js/data/drug-data.mjs", "assets/js/data/age-based.mjs", "assets/js/data/antibiotic.mjs", "assets/js/data/antipyretic.mjs", "assets/js/data/respiratory.mjs", "assets/js/data/gastro.mjs", "assets/js/data/antifungal.mjs", "assets/js/data/antihistamine.mjs", "assets/js/data/injectable.mjs", "sw.js"]:
     source_path = ROOT / relative
     if relative.endswith((".js", ".mjs")) and relative != "assets/js/drug-data.js":
         check = subprocess.run(["node", "--input-type=module", "--check"], input=source_path.read_text(encoding="utf-8"), capture_output=True, text=True)
@@ -130,7 +138,7 @@ for relative in ["assets/js/app.js", "assets/js/core/formatters.mjs", "assets/js
         fail(relative + " JavaScript syntax check failed:\n" + check.stderr)
 
 data_test = subprocess.run(
-    ["node", str(ROOT / "tests/drug-data.test.js")],
+    ["node", str(ROOT / "tests/drug-data.test.mjs")],
     cwd=ROOT,
     capture_output=True,
     text=True,
