@@ -10,7 +10,7 @@
 - `assets/js/core/`: formatterها
 - `assets/js/features/`: انتخاب دارو و جست‌وجوی فهرست
 - `assets/js/calculators/`: مسیرهای محاسبه موجود
-- `assets/js/drug-data.js`: دیتابیس دارویی
+- `assets/js/data/`: داده‌های مجزای هر دسته و سن؛ `drug-data.mjs` تجمیع‌کننده است
 - `assets/css/app.css`: UI
 
 ## انتخاب دارو
@@ -29,7 +29,7 @@
 ## آزمون
 ```bash
 python scripts/validate.py
-node tests/drug-data.test.js
+node tests/drug-data.test.mjs
 node tests/drug-search.test.mjs
 ```
 این تست‌ها صحت ساختاری و جست‌وجو را بررسی می‌کنند؛ تأیید علمی تمام دوزها یا عملکرد واقعی در همه مرورگرها نیستند.
