@@ -5,6 +5,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
     <meta name="description" content="ماشین‌حساب محاسبه دوز و حجم داروهای خوراکی و تزریقی اطفال بر اساس وزن و سن" />
+    <!-- برای فعال‌سازی آمار بازدید، آدرس اختصاصی GoatCounter را در content قرار دهید. -->
+    <meta name="goatcounter-endpoint" content="" />
     <title>محاسبه دوز داروهای اطفال | نسخه حرفه‌ای</title>
 
     <link rel="manifest" href="manifest.json" />
@@ -749,6 +751,37 @@
             *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; }
         }
 
+        .header-tools { display:flex; align-items:center; gap:10px; }
+        .daily-visits {
+            display:inline-flex; align-items:center; gap:7px; min-height:40px;
+            padding:7px 11px; border:1px solid var(--border-light); border-radius:12px;
+            background:var(--bg-card); color:var(--text-secondary); font-size:.78rem;
+            white-space:nowrap;
+        }
+        .daily-visits i { color:var(--primary-color); }
+        .daily-visits strong { color:var(--text-primary); font-size:.9rem; font-variant-numeric:tabular-nums; }
+        .field-help { margin-top:7px; color:var(--text-secondary); font-size:.78rem; line-height:1.7; }
+        .weight-presets { display:flex; flex-wrap:wrap; gap:7px; margin-top:11px; }
+        .weight-chip {
+            flex:1 1 54px; min-width:48px; min-height:42px; padding:7px 10px;
+            border:1px solid var(--border-light); border-radius:9px;
+            background:var(--bg-card); color:var(--text-secondary);
+            font:inherit; font-size:.88rem; font-weight:700; cursor:pointer;
+            transition:background .15s ease,border-color .15s ease,color .15s ease;
+        }
+        .weight-chip:hover { border-color:var(--primary-color); color:var(--primary-color); }
+        .weight-chip.active {
+            border-color:var(--primary-color); background:var(--primary-soft);
+            color:var(--primary-color); box-shadow:inset 0 0 0 1px var(--primary-color);
+        }
+        .weight-chip:focus-visible { outline:3px solid color-mix(in srgb,var(--primary-color) 40%,transparent); outline-offset:2px; }
+        @media (max-width:600px) {
+            .header-tools { gap:7px; }
+            .daily-visits { min-height:36px; padding:6px 8px; gap:5px; font-size:.7rem; }
+            .daily-visits strong { font-size:.8rem; }
+            .weight-presets { gap:6px; }
+            .weight-chip { flex-basis:calc(20% - 6px); min-height:44px; }
+        }
     </style>
 </head>
 <body>
@@ -761,10 +794,17 @@
             </span>
         </div>
 
-        <label class="theme-toggle" title="تغییر حالت روز و شب">
-            <input type="checkbox" id="themeSwitch" />
-            <span id="themeIcon" class="theme-icon" aria-hidden="true">☀️</span>
-        </label>
+        <div class="header-tools">
+            <div id="dailyVisitsWidget" class="daily-visits hidden" aria-live="polite" aria-label="تعداد بازدیدکنندگان امروز">
+                <i class="fas fa-chart-line" aria-hidden="true"></i>
+                <span class="daily-visits-label">بازدید امروز</span>
+                <strong id="dailyVisitsCount">—</strong>
+            </div>
+            <label class="theme-toggle" title="تغییر حالت روز و شب">
+                <input type="checkbox" id="themeSwitch" />
+                <span id="themeIcon" class="theme-icon" aria-hidden="true">☀️</span>
+            </label>
+        </div>
     </header>
 
     <main class="container">
@@ -821,35 +861,23 @@
                     id="weightInput"
                     min="0"
                     step="0.1"
-                    placeholder="برای نمونه ۱۲٫۵ کیلوگرم وارد کنید یا از فهرست انتخاب کنید."
+                    placeholder="مثلاً ۱۲٫۵"
                     inputmode="decimal"
-                    list="weightOptions"
                     autocomplete="off"
+                    aria-describedby="weightHelp"
                 />
-
-                <datalist id="weightOptions">
-                    <option value="3"></option>
-                    <option value="4"></option>
-                    <option value="5"></option>
-                    <option value="6"></option>
-                    <option value="7"></option>
-                    <option value="8"></option>
-                    <option value="9"></option>
-                    <option value="10"></option>
-                    <option value="11"></option>
-                    <option value="12"></option>
-                    <option value="13"></option>
-                    <option value="14"></option>
-                    <option value="15"></option>
-                    <option value="16"></option>
-                    <option value="18"></option>
-                    <option value="20"></option>
-                    <option value="22"></option>
-                    <option value="25"></option>
-                    <option value="30"></option>
-                    <option value="35"></option>
-                    <option value="40"></option>
-                </datalist>
+                <p id="weightHelp" class="field-help">وزن دقیق را وارد کنید؛ دکمه‌های زیر فقط میان‌بر هستند و مقدار را می‌توانید ویرایش کنید.</p>
+                <div class="weight-presets" role="group" aria-label="انتخاب سریع وزن کودک">
+                    <button type="button" class="weight-chip" data-weight="3" aria-pressed="false">۳</button>
+                    <button type="button" class="weight-chip" data-weight="5" aria-pressed="false">۵</button>
+                    <button type="button" class="weight-chip" data-weight="10" aria-pressed="false">۱۰</button>
+                    <button type="button" class="weight-chip" data-weight="15" aria-pressed="false">۱۵</button>
+                    <button type="button" class="weight-chip" data-weight="20" aria-pressed="false">۲۰</button>
+                    <button type="button" class="weight-chip" data-weight="25" aria-pressed="false">۲۵</button>
+                    <button type="button" class="weight-chip" data-weight="30" aria-pressed="false">۳۰</button>
+                    <button type="button" class="weight-chip" data-weight="35" aria-pressed="false">۳۵</button>
+                    <button type="button" class="weight-chip" data-weight="40" aria-pressed="false">۴۰</button>
+                </div>
             </div>
 
             <div class="category-tabs" id="categoryTabs">
@@ -961,22 +989,11 @@
                 </button>
             </div>
 
-            <div id="resultWeight" class="result-box hidden"></div>
+            <div id="resultWeight" class="result-box hidden" role="status" aria-live="polite" aria-atomic="true"></div>
         </section>
 
         <!-- بخش سن‌محور -->
         <section id="ageMode" class="mode-section hidden">
-
-            <div class="input-group">
-                <label for="ageDrugSelect">
-                    <i class="fas fa-pills" aria-hidden="true"></i>
-                    انتخاب دارو
-                </label>
-
-                <select id="ageDrugSelect">
-                    <option value="">-- دارو را انتخاب کنید --</option>
-                </select>
-            </div>
 
             <div class="input-group">
                 <label for="ageInput">
@@ -991,7 +1008,19 @@
                     step="0.1"
                     placeholder="برای نمونه ۳٫۵ سال (سه سال و نیم)"
                     inputmode="decimal"
+                    autocomplete="off"
                 />
+            </div>
+
+            <div class="input-group">
+                <label for="ageDrugSelect">
+                    <i class="fas fa-pills" aria-hidden="true"></i>
+                    انتخاب دارو
+                </label>
+
+                <select id="ageDrugSelect">
+                    <option value="">-- دارو را انتخاب کنید --</option>
+                </select>
             </div>
 
             <div id="ageDrugNotesWrapper" class="info-wrapper hidden">
@@ -1024,7 +1053,7 @@
                 </button>
             </div>
 
-            <div id="resultAge" class="result-box hidden"></div>
+            <div id="resultAge" class="result-box hidden" role="status" aria-live="polite" aria-atomic="true"></div>
         </section>
 
         <footer class="footer">
@@ -1053,21 +1082,6 @@
          * EMA recommendations for domperidone/metoclopramide
          * NICE / Canadian Paediatric Society / pediatric emergency references
          */
-
-        /* جلوگیری از کش شدن کدهای قدیمی و حذف فایل‌های آفلاین مشکل‌دار */
-        if ('caches' in window) {
-            caches.keys().then(names => {
-                names.forEach(name => caches.delete(name));
-            });
-        }
-
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.getRegistrations().then(registrations => {
-                for (let registration of registrations) {
-                    registration.unregister();
-                }
-            });
-        }
 
         const DRUGS_DB = {
 
@@ -3212,6 +3226,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
 
                 drugSelect: document.getElementById('drugSelect'),
                 weightInput: document.getElementById('weightInput'),
+                weightChips: document.querySelectorAll('.weight-chip'),
 
                 doseAgeWrapper: document.getElementById('doseAgeWrapper'),
                 doseAgeInput: document.getElementById('doseAgeInput'),
@@ -3250,6 +3265,64 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
             let lastOralCategory = 'antibiotic';
             let currentDrugWeight = null;
             let currentDrugAge = null;
+
+            function syncWeightChips() {
+                const entered = DOM.weightInput.value.trim();
+                DOM.weightChips.forEach(chip => {
+                    const selected = entered !== '' && Number(entered) === Number(chip.dataset.weight);
+                    chip.classList.toggle('active', selected);
+                    chip.setAttribute('aria-pressed', String(selected));
+                });
+            }
+
+            DOM.weightChips.forEach(chip => {
+                chip.addEventListener('click', () => {
+                    DOM.weightInput.value = chip.dataset.weight;
+                    syncWeightChips();
+                    DOM.weightInput.focus();
+                    DOM.resultWeight.classList.add('hidden');
+                });
+            });
+            DOM.weightInput.addEventListener('input', () => {
+                syncWeightChips();
+                DOM.resultWeight.classList.add('hidden');
+            });
+
+            function initDailyVisits() {
+                const endpoint = document.querySelector('meta[name="goatcounter-endpoint"]')?.content.trim();
+                if (!endpoint || !/^https:\/\/[a-z0-9-]+\.goatcounter\.com\/count\/?$/i.test(endpoint)) return;
+
+                const widget = document.getElementById('dailyVisitsWidget');
+                const count = document.getElementById('dailyVisitsCount');
+                widget.classList.remove('hidden');
+
+                const script = document.createElement('script');
+                script.src = 'https://gc.zgo.at/count.js';
+                script.async = true;
+                script.dataset.goatcounter = endpoint;
+                script.onload = () => {
+                    if (!window.goatcounter || typeof window.goatcounter.visit_count !== 'function') {
+                        count.textContent = '—';
+                        return;
+                    }
+                    const now = new Date();
+                    const today = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
+                    window.goatcounter.visit_count({
+                        append: '#dailyVisitsCount',
+                        start: today,
+                        end: today,
+                        no_branding: true
+                    });
+                };
+                script.onerror = () => { count.textContent = 'در دسترس نیست'; };
+                document.head.appendChild(script);
+            }
+
+            function registerAppServiceWorker() {
+                if ('serviceWorker' in navigator && location.protocol === 'https:') {
+                    navigator.serviceWorker.register('./sw.js').catch(() => {});
+                }
+            }
 
             /* =====================================================
                Theme
@@ -3297,7 +3370,11 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                ===================================================== */
 
             function setTopTab(activeTab) {
-                [DOM.tabWeight, DOM.tabAge, DOM.tabInjectable].forEach(tab => tab.classList.toggle('active', tab === activeTab));
+                [DOM.tabWeight, DOM.tabAge, DOM.tabInjectable].forEach(tab => {
+                    const selected = tab === activeTab;
+                    tab.classList.toggle('active', selected);
+                    tab.setAttribute('aria-selected', String(selected));
+                });
                 DOM.ageMode.classList.toggle('hidden', activeTab !== DOM.tabAge);
                 DOM.weightMode.classList.toggle('hidden', activeTab === DOM.tabAge);
                 document.getElementById('injectableWarning').classList.toggle('hidden', activeTab !== DOM.tabInjectable);
@@ -3836,6 +3913,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
 
                     DOM.drugSelect.value = "";
                     DOM.weightInput.value = "";
+                    syncWeightChips();
                     DOM.doseAgeInput.value = "";
                 }
 
@@ -4110,6 +4188,9 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                ===================================================== */
 
             initTheme();
+            initDailyVisits();
+            registerAppServiceWorker();
+            syncWeightChips();
 
             loadWeightDrugs('antibiotic');
 
