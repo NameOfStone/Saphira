@@ -22,7 +22,8 @@
 │       │   ├── antifungal.mjs
 │       │   ├── antihistamine.mjs
 │       │   ├── injectable.mjs
-│       │   └── age-based.mjs
+│       │   ├── age-based.mjs
+│       │   └── drug-data.mjs
 │       ├── app.js                       # composition root و اتصال اجزا
 │       ├── core/
 │       │   └── formatters.mjs           # قالب‌بندی متن، اعداد و نتایج
