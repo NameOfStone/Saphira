@@ -1,6 +1,6 @@
 # مدل داده داروها
 
-منبع اصلی: `assets/js/drug-data.js` و شیء `window.SAPHIRA_DRUGS_DB`.
+منبع اصلی: `assets/js/data/*.mjs`؛ فایل `drug-data.mjs` دسته‌ها را در `SAPHIRA_DRUGS_DB` تجمیع می‌کند.
 
 ## ساختار سطح بالا
 - `weightBased`: object دسته‌ها به آرایه داروها، شامل دسته `injectable`.
