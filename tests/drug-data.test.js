@@ -68,6 +68,23 @@ function validateDrug(drug, location) {
         assert.ok(strengthIds.has(allowedId), where + ': allowedStrengthIds references an unknown strength: ' + allowedId);
       }
     }
+    if (drug.doseMode === 'perDose') {
+      assert.ok(Number.isFinite(Number(indication.frequencyHours)) && Number(indication.frequencyHours) >= 0,
+        where + ': perDose regimen requires an explicit frequencyHours (0 means single dose).');
+    } else if (drug.doseMode === 'ageInWeight') {
+      assert.ok(Array.isArray(indication.ageBands) && indication.ageBands.length > 0,
+        where + ': ageInWeight regimen requires ageBands.');
+    } else if (indication.unit === 'mL/kg/day') {
+      assert.ok(Number.isFinite(Number(indication.volumeMlPerKgPerDay)) && Number(indication.volumeMlPerKgPerDay) > 0,
+        where + ': volumeMlPerKgPerDay must be finite and > 0.');
+      assert.ok(Number.isFinite(Number(indication.dosesPerDay)) && Number(indication.dosesPerDay) > 0,
+        where + ': volume regimen requires dosesPerDay.');
+    } else if (!indication.isComplexAZI) {
+      assert.ok(Number.isFinite(Number(indication.mgPerKgPerDay)) && Number(indication.mgPerKgPerDay) > 0,
+        where + ': daily-weight regimen requires mgPerKgPerDay.');
+      assert.ok(Number.isFinite(Number(indication.dosesPerDay)) && Number(indication.dosesPerDay) > 0,
+        where + ': daily-weight regimen requires dosesPerDay.');
+    }
     if (Array.isArray(indication.ageBands)) validateAgeBands(indication.ageBands, where + '.ageBands');
     indicationCount++;
   }
