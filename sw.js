@@ -46,7 +46,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  const isAppAsset = /\\.(?:html|json|png|svg|ico|webmanifest)$/i.test(requestUrl.pathname);
+  const isAppAsset = /\.(?:html|json|png|svg|ico|webmanifest)$/i.test(requestUrl.pathname);
   if (!isAppAsset) return;
 
   event.respondWith(
