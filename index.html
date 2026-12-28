@@ -759,7 +759,7 @@
             white-space:nowrap;
         }
         .daily-visits i { color:var(--primary-color); }
-        .daily-visits strong { color:var(--text-primary); font-size:.9rem; font-variant-numeric:tabular-nums; }
+        .daily-visits-count { display:inline-flex; align-items:center; color:var(--text-primary); font-size:.9rem; font-weight:800; font-variant-numeric:tabular-nums; }
         .field-help { margin-top:7px; color:var(--text-secondary); font-size:.78rem; line-height:1.7; }
         .weight-presets { display:flex; flex-wrap:wrap; gap:7px; margin-top:11px; }
         .weight-chip {
@@ -798,7 +798,7 @@
             <div id="dailyVisitsWidget" class="daily-visits hidden" aria-live="polite" aria-label="تعداد بازدیدکنندگان امروز">
                 <i class="fas fa-chart-line" aria-hidden="true"></i>
                 <span class="daily-visits-label">بازدید امروز</span>
-                <strong id="dailyVisitsCount">—</strong>
+                <div id="dailyVisitsCount" class="daily-visits-count">—</div>
             </div>
             <label class="theme-toggle" title="تغییر حالت روز و شب">
                 <input type="checkbox" id="themeSwitch" aria-label="تغییر پوسته روشن و تیره" />
@@ -3311,7 +3311,9 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                         append: '#dailyVisitsCount',
                         start: today,
                         end: today,
-                        no_branding: true
+                        type: 'html',
+                        no_branding: true,
+                        style: '#gcvc-for{display:none} #gcvc-by{display:none} div{display:inline;border:0;background:transparent;color:inherit;padding:0} #gcvc-views{font-weight:800;color:inherit}'
                     });
                 };
                 script.onerror = () => { count.textContent = 'در دسترس نیست'; };
