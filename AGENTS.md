@@ -56,6 +56,7 @@ node --input-type=module --check < assets/js/calculators/weight-calculator.mjs
 node --input-type=module --check < assets/js/calculators/age-calculator.mjs
 node tests/drug-data.test.mjs
 node tests/drug-search.test.mjs
+node scripts/audit-provenance.mjs
 node --check sw.js
 ```
 
