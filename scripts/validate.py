@@ -59,17 +59,17 @@ if "caches.keys().then(names =>" in html:
 if "navigator.serviceWorker.getRegistrations()" in html:
     fail("The page must not unregister all service workers.")
 
-inline_scripts = re.findall(r"<script(?:\\s[^>]*)?>(.*?)</script>", html, flags=re.DOTALL | re.IGNORECASE)
+inline_scripts = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", html, flags=re.DOTALL | re.IGNORECASE)
 if not inline_scripts:
     fail("No inline application script found.")
 with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as temp:
-    temp.write("\\n".join(inline_scripts))
+    temp.write("\n".join(inline_scripts))
     js_path = temp.name
 
 check = subprocess.run(["node", "--check", js_path], capture_output=True, text=True)
 Path(js_path).unlink(missing_ok=True)
 if check.returncode:
-    fail("Inline JavaScript syntax check failed:\\n" + check.stderr)
+    fail("Inline JavaScript syntax check failed:\n" + check.stderr)
 
 sw = SW_PATH.read_text(encoding="utf-8")
 if "request.mode === 'navigate'" not in sw or "fetch(request)" not in sw:
