@@ -79,7 +79,7 @@ with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=Fal
 sw_check = subprocess.run(["node", "--check", sw_js_path], capture_output=True, text=True)
 Path(sw_js_path).unlink(missing_ok=True)
 if sw_check.returncode:
-    fail("Service worker JavaScript syntax check failed:\\n" + sw_check.stderr)
+    fail("Service worker JavaScript syntax check failed:\n" + sw_check.stderr)
 if "request.mode === 'navigate'" not in sw or "fetch(request)" not in sw:
     fail("Service worker navigation strategy is not network-first.")
 if "saphira-shell-" not in sw:
