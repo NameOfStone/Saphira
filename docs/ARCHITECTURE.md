@@ -22,8 +22,7 @@
 │       │   ├── antifungal.mjs
 │       │   ├── antihistamine.mjs
 │       │   ├── injectable.mjs
-│       │   ├── age-based.mjs
-│       │   └── drug-data.mjs
+│       │   └── age-based.mjs
 │       ├── app.js                       # composition root و اتصال اجزا
 │       ├── core/
 │       │   └── formatters.mjs           # قالب‌بندی متن، اعداد و نتایج
@@ -43,7 +42,7 @@
 │   └── REFERENCES.md
 ├── scripts/validate.py
 ├── tests/
-│   ├── drug-data.test.js
+│   ├── drug-data.test.mjs
 │   └── drug-search.test.mjs
 └── .github/workflows/validate.yml
 ```
