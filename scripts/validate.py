@@ -103,6 +103,13 @@ if "daily-visits-count" in (ROOT / "assets/css/app.css").read_text(encoding="utf
     fail("Obsolete visit-counter styling remains.")
 if "target.innerHTML" in app_js:
     fail("Dose result rendering must not use target.innerHTML.")
+for relative in ["assets/js/features/weight-mode.mjs", "assets/js/features/age-mode.mjs",
+                 "assets/js/calculators/weight-calculator.mjs", "assets/js/calculators/age-calculator.mjs"]:
+    module_source = (ROOT / relative).read_text(encoding="utf-8")
+    if "DOM.doseInfo.innerHTML" in module_source or "target.innerHTML" in module_source:
+        fail(relative + " must not inject result or clinical text through innerHTML.")
+if "state.state." in (ROOT / "assets/js/features/weight-mode.mjs").read_text(encoding="utf-8"):
+    fail("Invalid nested state reference in weight mode.")
 if "document." in drug_data or "addEventListener" in drug_data:
     fail("Medication data file must remain data-only.")
 if "request.mode === 'navigate'" not in sw or "fetch(request)" not in sw:
