@@ -1,4 +1,5 @@
 const CACHE_NAME = 'saphira-shell-v2';
+const LEGACY_CACHE_NAMES = new Set(['pediatric-calc-v1']);
 const APP_SHELL = ['./index.html', './manifest.json', './icon.png'];
 
 self.addEventListener('install', event => {
@@ -14,7 +15,10 @@ self.addEventListener('activate', event => {
     caches.keys()
       .then(names => Promise.all(
         names
-          .filter(name => name.startsWith('saphira-shell-') && name !== CACHE_NAME)
+          .filter(name =>
+            LEGACY_CACHE_NAMES.has(name) ||
+            (name.startsWith('saphira-shell-') && name !== CACHE_NAME)
+          )
           .map(name => caches.delete(name))
       ))
       .then(() => self.clients.claim())
@@ -34,7 +38,9 @@ self.addEventListener('fetch', event => {
         .then(response => {
           if (response && response.ok) {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+            event.waitUntil(
+              caches.open(CACHE_NAME).then(cache => cache.put(request, copy))
+            );
           }
           return response;
         })
@@ -55,7 +61,9 @@ self.addEventListener('fetch', event => {
       return fetch(request).then(response => {
         if (response && response.ok) {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+          event.waitUntil(
+            caches.open(CACHE_NAME).then(cache => cache.put(request, copy))
+          );
         }
         return response;
       });
