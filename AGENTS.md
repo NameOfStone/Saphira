@@ -23,7 +23,7 @@ Saphira is a Persian-first RTL pediatric medication dose and liquid-volume calcu
 
 ## Architecture
 - Keep the static, dependency-light app. No framework, bundler, telemetry, analytics, backend or new runtime dependency without explicit approval.
-- `index.html` is markup only; `assets/css/app.css` is styling; `assets/js/drug-data.js` is data-only.
+- `index.html` is markup only; `assets/css/app.css` is styling; `assets/js/data/*.mjs` are data-only category modules aggregated by `assets/js/data/drug-data.mjs`.
 - `assets/js/app.js` is the composition root; shared state is created there and injected into features.
 - `assets/js/core/formatters.mjs` contains display-only helpers.
 - `assets/js/features/drug-search.mjs` filters the native select; blank query must restore every drug.
@@ -38,7 +38,15 @@ Saphira is a Persian-first RTL pediatric medication dose and liquid-volume calcu
 ## Required checks
 ```bash
 python scripts/validate.py
-node --check assets/js/drug-data.js
+node --input-type=module --check < assets/js/data/drug-data.mjs
+node --input-type=module --check < assets/js/data/antibiotic.mjs
+node --input-type=module --check < assets/js/data/antipyretic.mjs
+node --input-type=module --check < assets/js/data/respiratory.mjs
+node --input-type=module --check < assets/js/data/gastro.mjs
+node --input-type=module --check < assets/js/data/antifungal.mjs
+node --input-type=module --check < assets/js/data/antihistamine.mjs
+node --input-type=module --check < assets/js/data/injectable.mjs
+node --input-type=module --check < assets/js/data/age-based.mjs
 node --input-type=module --check < assets/js/app.js
 node --input-type=module --check < assets/js/core/formatters.mjs
 node --input-type=module --check < assets/js/features/drug-search.mjs
@@ -46,7 +54,7 @@ node --input-type=module --check < assets/js/features/weight-mode.mjs
 node --input-type=module --check < assets/js/features/age-mode.mjs
 node --input-type=module --check < assets/js/calculators/weight-calculator.mjs
 node --input-type=module --check < assets/js/calculators/age-calculator.mjs
-node tests/drug-data.test.js
+node tests/drug-data.test.mjs
 node tests/drug-search.test.mjs
 node --check sw.js
 ```
