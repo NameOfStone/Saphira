@@ -96,6 +96,7 @@ required_files = [
     "assets/js/app.js",
     "sw.js",
     "tests/drug-data.test.mjs",
+    "scripts/audit-provenance.mjs",
 ]
 for relative in required_files:
     if not (ROOT / relative).is_file():
@@ -118,8 +119,11 @@ for relative in ["assets/js/features/weight-mode.mjs", "assets/js/features/age-m
         fail(relative + " must not inject result or clinical text through innerHTML.")
 if "state.state." in (ROOT / "assets/js/features/weight-mode.mjs").read_text(encoding="utf-8"):
     fail("Invalid nested state reference in weight mode.")
-if "document." in drug_data or "addEventListener" in drug_data:
-    fail("Medication data file must remain data-only.")
+data_files = list((ROOT / "assets/js/data").glob("*.mjs"))
+for data_file in data_files:
+    source = data_file.read_text(encoding="utf-8")
+    if "document." in source or "addEventListener" in source:
+        fail(str(data_file.relative_to(ROOT)) + " must remain data-only.")
 if "request.mode === 'navigate'" not in sw or "fetch(request)" not in sw:
     fail("Service worker navigation strategy is not network-first.")
 for asset in ["./assets/css/app.css", "./assets/js/app.js", "./assets/js/data/drug-data.mjs", "./assets/js/data/age-based.mjs", "./assets/js/data/antibiotic.mjs", "./assets/js/data/antipyretic.mjs", "./assets/js/data/respiratory.mjs", "./assets/js/data/gastro.mjs", "./assets/js/data/antifungal.mjs", "./assets/js/data/antihistamine.mjs", "./assets/js/data/injectable.mjs"]:
@@ -130,7 +134,7 @@ if not (".css" in sw and ".js" in sw):
 
 for relative in ["assets/js/app.js", "assets/js/core/formatters.mjs", "assets/js/features/drug-search.mjs", "assets/js/features/weight-mode.mjs", "assets/js/features/age-mode.mjs", "assets/js/calculators/weight-calculator.mjs", "assets/js/calculators/age-calculator.mjs", "assets/js/data/drug-data.mjs", "assets/js/data/age-based.mjs", "assets/js/data/antibiotic.mjs", "assets/js/data/antipyretic.mjs", "assets/js/data/respiratory.mjs", "assets/js/data/gastro.mjs", "assets/js/data/antifungal.mjs", "assets/js/data/antihistamine.mjs", "assets/js/data/injectable.mjs", "sw.js"]:
     source_path = ROOT / relative
-    if relative.endswith((".js", ".mjs")) and relative != "assets/js/drug-data.js":
+    if relative.endswith((".js", ".mjs")) :
         check = subprocess.run(["node", "--input-type=module", "--check"], input=source_path.read_text(encoding="utf-8"), capture_output=True, text=True)
     else:
         check = subprocess.run(["node", "--check", str(source_path)], capture_output=True, text=True)
@@ -146,6 +150,12 @@ data_test = subprocess.run(
 if data_test.returncode:
     fail("Medication data structural tests failed:\n" + data_test.stdout + data_test.stderr)
 
+provenance_audit = subprocess.run(
+    ["node", "scripts/audit-provenance.mjs"], cwd=ROOT, capture_output=True, text=True,
+)
+if provenance_audit.returncode:
+    fail("Clinical data provenance audit failed:\\n" + provenance_audit.stdout + provenance_audit.stderr)
+
 search_test = subprocess.run(
     ["node", "tests/drug-search.test.mjs"],
     cwd=ROOT,
@@ -158,3 +168,4 @@ if search_test.returncode:
 print("PASS: HTML structure, asset order, no analytics, safe result rendering, offline asset shell, JavaScript syntax and medication-data structure.")
 print(data_test.stdout.strip())
 print(search_test.stdout.strip())
+print(provenance_audit.stdout.strip())
