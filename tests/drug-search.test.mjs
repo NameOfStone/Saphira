@@ -13,4 +13,7 @@ assert.equal(filterDrugs(drugs,"acetaminophen").length,1);
 assert.equal(filterDrugs(drugs,"ناموجود").length,0);
 assert.equal(filterDrugs(drugs,"").length,3);
 assert.equal(filterDrugs(drugs,"آموکسی سیلین").length,1);
+const numericDrug={id:"numeric",name:"Drug 12 (داروی ۱۲)"};
+assert.equal(filterDrugs([numericDrug],"۱۲").length,1);
+assert.equal(filterDrugs([numericDrug],"١٢").length,1);
 console.log("PASS: Persian/Arabic character normalization, Persian and English search, multi-term filtering and empty-query full list.");
