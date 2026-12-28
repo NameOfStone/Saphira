@@ -31,5 +31,6 @@
 python scripts/validate.py
 node tests/drug-data.test.mjs
 node tests/drug-search.test.mjs
+node scripts/audit-provenance.mjs
 ```
 این تست‌ها صحت ساختاری و جست‌وجو را بررسی می‌کنند؛ تأیید علمی تمام دوزها یا عملکرد واقعی در همه مرورگرها نیستند.
