@@ -801,7 +801,7 @@
                 <strong id="dailyVisitsCount">—</strong>
             </div>
             <label class="theme-toggle" title="تغییر حالت روز و شب">
-                <input type="checkbox" id="themeSwitch" />
+                <input type="checkbox" id="themeSwitch" aria-label="تغییر پوسته روشن و تیره" />
                 <span id="themeIcon" class="theme-icon" aria-hidden="true">☀️</span>
             </label>
         </div>
@@ -825,25 +825,25 @@
             </span>
         </div>
 
-        <div class="tabs-container">
-            <button id="tabWeight" class="tab-btn active">
+        <div class="tabs-container" role="tablist" aria-label="روش محاسبه دوز">
+            <button id="tabWeight" class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="weightMode">
                 <i class="fas fa-weight-scale" aria-hidden="true"></i>
                 بر اساس وزن
             </button>
 
-            <button id="tabAge" class="tab-btn">
+            <button id="tabAge" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="ageMode">
                 <i class="fas fa-child" aria-hidden="true"></i>
                 بر اساس سن
             </button>
 
-            <button id="tabInjectable" class="tab-btn">
+            <button id="tabInjectable" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="weightMode">
                 <i class="fas fa-syringe" aria-hidden="true"></i>
                 داروهای تزریقی
             </button>
         </div>
 
         <!-- بخش وزن‌محور -->
-        <section id="weightMode" class="mode-section">
+        <section id="weightMode" class="mode-section" role="tabpanel" aria-labelledby="tabWeight">
 
             <div id="injectableWarning" class="warning-box hidden">
                 <i class="fas fa-syringe" aria-hidden="true"></i>
@@ -880,33 +880,33 @@
                 </div>
             </div>
 
-            <div class="category-tabs" id="categoryTabs">
-                <button class="cat-btn active" data-cat="antibiotic">
+            <div class="category-tabs" id="categoryTabs" role="group" aria-label="دسته‌بندی دارو">
+                <button type="button" class="cat-btn active" data-cat="antibiotic" aria-pressed="true">
                     <i class="fas fa-bacteria" aria-hidden="true"></i>
                     آنتی‌بیوتیک
                 </button>
 
-                <button class="cat-btn" data-cat="antipyretic">
+                <button type="button" class="cat-btn" data-cat="antipyretic" aria-pressed="false">
                     <i class="fas fa-thermometer-half" aria-hidden="true"></i>
                     مسکن و تب‌بر
                 </button>
 
-                <button class="cat-btn" data-cat="respiratory">
+                <button type="button" class="cat-btn" data-cat="respiratory" aria-pressed="false">
                     <i class="fas fa-lungs" aria-hidden="true"></i>
                     تنفسی و سرفه
                 </button>
 
-                <button class="cat-btn" data-cat="gastro">
+                <button type="button" class="cat-btn" data-cat="gastro" aria-pressed="false">
                     <i class="fas fa-utensils" aria-hidden="true"></i>
                     گوارشی
                 </button>
 
-                <button class="cat-btn" data-cat="antihistamine">
+                <button type="button" class="cat-btn" data-cat="antihistamine" aria-pressed="false">
                     <i class="fas fa-allergies" aria-hidden="true"></i>
                     آنتی‌هیستامین
                 </button>
 
-                <button class="cat-btn" data-cat="antifungal">
+                <button type="button" class="cat-btn" data-cat="antifungal" aria-pressed="false">
                     <i class="fas fa-disease" aria-hidden="true"></i>
                     ضدانگل و ضدقارچ
                 </button>
@@ -993,7 +993,7 @@
         </section>
 
         <!-- بخش سن‌محور -->
-        <section id="ageMode" class="mode-section hidden">
+        <section id="ageMode" class="mode-section hidden" role="tabpanel" aria-labelledby="tabAge">
 
             <div class="input-group">
                 <label for="ageInput">
@@ -3377,6 +3377,7 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                 });
                 DOM.ageMode.classList.toggle('hidden', activeTab !== DOM.tabAge);
                 DOM.weightMode.classList.toggle('hidden', activeTab === DOM.tabAge);
+                DOM.weightMode.setAttribute('aria-labelledby', activeTab.id === 'tabAge' ? 'tabWeight' : activeTab.id);
                 document.getElementById('injectableWarning').classList.toggle('hidden', activeTab !== DOM.tabInjectable);
             }
 
@@ -3422,18 +3423,21 @@ warning:"زیر ۴ سال در این الگوریتم دوز توصیه نمی�
                     DOM.drugSelect.appendChild(opt);
                 });
 
-                resetWeightFields();
+                resetWeightFields(false);
+                currentDrugWeight = null;
             }
 
             DOM.catBtns.forEach(btn => {
 
                 btn.addEventListener('click', (e) => {
 
-                    DOM.catBtns.forEach(b =>
-                        b.classList.remove('active')
-                    );
+                    DOM.catBtns.forEach(b => {
+                        b.classList.remove('active');
+                        b.setAttribute('aria-pressed', 'false');
+                    });
 
                     e.currentTarget.classList.add('active');
+                    e.currentTarget.setAttribute('aria-pressed', 'true');
 
                     currentCategory =
                         e.currentTarget.dataset.cat;
