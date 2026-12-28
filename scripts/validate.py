@@ -64,6 +64,15 @@ if audit.inline_scripts or audit.inline_styles:
     fail("Application JavaScript and CSS must be external files.")
 if audit.script_sources != ["assets/js/drug-data.js", "assets/js/app.js"]:
     fail("Script files are missing or loaded in the wrong order: " + repr(audit.script_sources))
+if 'type="module"' not in html:
+    fail("Application entry point must load as an ES module.")
+for module_path in ["assets/js/core/formatters.mjs", "assets/js/features/drug-search.mjs", "assets/js/features/weight-mode.mjs", "assets/js/features/age-mode.mjs"]:
+    if not (ROOT / module_path).is_file():
+        fail("Required JavaScript module is missing: " + module_path)
+if 'id="drugSearch"' not in html or 'id="ageDrugSearch"' not in html:
+    fail("Search fields for both drug lists are required.")
+if 'id="drugSelect"' not in html or 'id="ageDrugSelect"' not in html:
+    fail("Native drug selects must remain available.")
 if "assets/css/app.css" not in audit.stylesheets:
     fail("Dedicated application stylesheet is not linked.")
 if not audit.validation_alert:
@@ -90,6 +99,8 @@ sw = (ROOT / "sw.js").read_text(encoding="utf-8")
 
 if "initDailyVisits" in app_js or "goatcounter" in app_js.lower():
     fail("Analytics code remains in the application.")
+if "daily-visits-count" in (ROOT / "assets/css/app.css").read_text(encoding="utf-8"):
+    fail("Obsolete visit-counter styling remains.")
 if "target.innerHTML" in app_js:
     fail("Dose result rendering must not use target.innerHTML.")
 if "document." in drug_data or "addEventListener" in drug_data:
@@ -102,12 +113,12 @@ for asset in ["./assets/css/app.css", "./assets/js/drug-data.js", "./assets/js/a
 if not (".css" in sw and ".js" in sw):
     fail("Service worker must cache CSS and JavaScript assets.")
 
-for relative in ["assets/js/drug-data.js", "assets/js/app.js", "sw.js"]:
-    check = subprocess.run(
-        ["node", "--check", str(ROOT / relative)],
-        capture_output=True,
-        text=True,
-    )
+for relative in ["assets/js/drug-data.js", "assets/js/app.js", "assets/js/core/formatters.mjs", "assets/js/features/drug-search.mjs", "assets/js/features/weight-mode.mjs", "assets/js/features/age-mode.mjs", "sw.js"]:
+    source_path = ROOT / relative
+    if relative.endswith((".js", ".mjs")) and relative != "assets/js/drug-data.js":
+        check = subprocess.run(["node", "--input-type=module", "--check"], input=source_path.read_text(encoding="utf-8"), capture_output=True, text=True)
+    else:
+        check = subprocess.run(["node", "--check", str(source_path)], capture_output=True, text=True)
     if check.returncode:
         fail(relative + " JavaScript syntax check failed:\n" + check.stderr)
 
