@@ -2,8 +2,7 @@ import { displayDrugName, formatUiText, formatStrengthLabel, toFaDigits, formatD
 import { createDrugSearch } from "./features/drug-search.mjs";
 import { bindWeightMode } from "./features/weight-mode.mjs";
 import { bindAgeMode } from "./features/age-mode.mjs";
-const DRUGS_DB=window.SAPHIRA_DRUGS_DB;
-if(!DRUGS_DB)throw new Error("Saphira drug data failed to load.");
+import { SAPHIRA_DRUGS_DB as DRUGS_DB } from "./data/drug-data.mjs";
 document.addEventListener("DOMContentLoaded",()=>{
  const DOM={
   themeSwitch:document.getElementById("themeSwitch"),themeIcon:document.getElementById("themeIcon"),
