@@ -66,7 +66,7 @@ if audit.script_sources != ["assets/js/drug-data.js", "assets/js/app.js"]:
     fail("Script files are missing or loaded in the wrong order: " + repr(audit.script_sources))
 if 'type="module"' not in html:
     fail("Application entry point must load as an ES module.")
-for module_path in ["assets/js/core/formatters.mjs", "assets/js/features/drug-search.mjs", "assets/js/features/weight-mode.mjs", "assets/js/features/age-mode.mjs"]:
+for module_path in ["assets/js/core/formatters.mjs", "assets/js/features/drug-search.mjs", "assets/js/features/weight-mode.mjs", "assets/js/features/age-mode.mjs", "assets/js/calculators/weight-calculator.mjs", "assets/js/calculators/age-calculator.mjs"]:
     if not (ROOT / module_path).is_file():
         fail("Required JavaScript module is missing: " + module_path)
 if 'id="drugSearch"' not in html or 'id="ageDrugSearch"' not in html:
@@ -113,7 +113,7 @@ for asset in ["./assets/css/app.css", "./assets/js/drug-data.js", "./assets/js/a
 if not (".css" in sw and ".js" in sw):
     fail("Service worker must cache CSS and JavaScript assets.")
 
-for relative in ["assets/js/drug-data.js", "assets/js/app.js", "assets/js/core/formatters.mjs", "assets/js/features/drug-search.mjs", "assets/js/features/weight-mode.mjs", "assets/js/features/age-mode.mjs", "sw.js"]:
+for relative in ["assets/js/drug-data.js", "assets/js/app.js", "assets/js/core/formatters.mjs", "assets/js/features/drug-search.mjs", "assets/js/features/weight-mode.mjs", "assets/js/features/age-mode.mjs", "assets/js/calculators/weight-calculator.mjs", "assets/js/calculators/age-calculator.mjs", "sw.js"]:
     source_path = ROOT / relative
     if relative.endswith((".js", ".mjs")) and relative != "assets/js/drug-data.js":
         check = subprocess.run(["node", "--input-type=module", "--check"], input=source_path.read_text(encoding="utf-8"), capture_output=True, text=True)
@@ -130,6 +130,15 @@ data_test = subprocess.run(
 )
 if data_test.returncode:
     fail("Medication data structural tests failed:\n" + data_test.stdout + data_test.stderr)
+
+search_test = subprocess.run(
+    ["node", "tests/drug-search.test.mjs"],
+    cwd=ROOT,
+    capture_output=True,
+    text=True,
+)
+if search_test.returncode:
+    fail("Medication search tests failed:\n" + search_test.stdout + search_test.stderr)
 
 print("PASS: HTML structure, asset order, no analytics, safe result rendering, offline asset shell, JavaScript syntax and medication-data structure.")
 print(data_test.stdout.strip())
