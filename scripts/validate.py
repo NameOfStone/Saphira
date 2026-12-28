@@ -68,6 +68,8 @@ if "assets/css/app.css" not in audit.stylesheets:
     fail("Dedicated application stylesheet is not linked.")
 if not audit.validation_alert:
     fail("Inline validation region with role=alert is missing.")
+if "maximum-scale=1" in html or "user-scalable=no" in html:
+    fail("Viewport must allow user zoom for accessibility.")
 if "goatcounter" in html.lower() or "dailyvisits" in html.lower():
     fail("Analytics/counting references must be removed.")
 
