@@ -1,6 +1,13 @@
-const CACHE_NAME = 'saphira-shell-v2';
+const CACHE_NAME = 'saphira-shell-v3';
 const LEGACY_CACHE_NAMES = new Set(['pediatric-calc-v1']);
-const APP_SHELL = ['./index.html', './manifest.json', './icon.png'];
+const APP_SHELL = [
+  './index.html',
+  './manifest.json',
+  './icon.png',
+  './assets/css/app.css',
+  './assets/js/drug-data.js',
+  './assets/js/app.js'
+];
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -52,7 +59,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  const isAppAsset = /\.(?:html|json|png|svg|ico|webmanifest)$/i.test(requestUrl.pathname);
+  const isAppAsset = /\.(?:html|css|js|json|png|svg|ico|webmanifest)$/i.test(requestUrl.pathname);
   if (!isAppAsset) return;
 
   event.respondWith(
