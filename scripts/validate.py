@@ -99,7 +99,7 @@ sw = (ROOT / "sw.js").read_text(encoding="utf-8")
 
 if "initDailyVisits" in app_js or "goatcounter" in app_js.lower():
     fail("Analytics code remains in the application.")
-if "daily-visits-count" in (ROOT / "assets/css/app.css").read_text(encoding="utf-8"):
+if "daily-visits-count" in (ROOT / "assets/css/app.css").read_text(encoding="utf-8") or ".daily-visits" in (ROOT / "assets/css/app.css").read_text(encoding="utf-8"):
     fail("Obsolete visit-counter styling remains.")
 if "target.innerHTML" in app_js:
     fail("Dose result rendering must not use target.innerHTML.")
