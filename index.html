@@ -142,6 +142,9 @@
             </div>
 
             <div class="input-group">
+                <label for="drugSearch">جست‌وجوی سریع دارو</label>
+                <input type="search" id="drugSearch" placeholder="نام فارسی یا انگلیسی دارو را بنویسید" autocomplete="off" aria-describedby="drugSearchStatus" />
+                <p id="drugSearchStatus" class="field-help search-status" role="status" aria-live="polite"></p>
                 <label for="drugSelect">
                     <i class="fas fa-capsules" aria-hidden="true"></i>
                     انتخاب دارو
@@ -242,6 +245,9 @@
             </div>
 
             <div class="input-group">
+                <label for="ageDrugSearch">جست‌وجوی سریع دارو</label>
+                <input type="search" id="ageDrugSearch" placeholder="نام فارسی یا انگلیسی دارو را بنویسید" autocomplete="off" aria-describedby="ageDrugSearchStatus" />
+                <p id="ageDrugSearchStatus" class="field-help search-status" role="status" aria-live="polite"></p>
                 <label for="ageDrugSelect">
                     <i class="fas fa-pills" aria-hidden="true"></i>
                     انتخاب دارو
@@ -304,7 +310,6 @@
         </footer>
     </main>
 
-    <script src="./assets/js/drug-data.js"></script>
-    <script src="./assets/js/app.js"></script>
+    <script type="module" src="./assets/js/app.js"></script>
 </body>
 </html>

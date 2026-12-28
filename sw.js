@@ -1,12 +1,26 @@
-const CACHE_NAME = 'saphira-shell-v3';
+const CACHE_NAME = 'saphira-shell-v6';
 const LEGACY_CACHE_NAMES = new Set(['pediatric-calc-v1']);
 const APP_SHELL = [
   './index.html',
   './manifest.json',
   './icon.png',
   './assets/css/app.css',
-  './assets/js/drug-data.js',
-  './assets/js/app.js'
+  './assets/js/data/drug-data.mjs',
+  './assets/js/data/age-based.mjs',
+  './assets/js/data/antibiotic.mjs',
+  './assets/js/data/antipyretic.mjs',
+  './assets/js/data/respiratory.mjs',
+  './assets/js/data/gastro.mjs',
+  './assets/js/data/antifungal.mjs',
+  './assets/js/data/antihistamine.mjs',
+  './assets/js/data/injectable.mjs',
+  './assets/js/app.js',
+  './assets/js/core/formatters.mjs',
+  './assets/js/features/drug-search.mjs',
+  './assets/js/features/weight-mode.mjs',
+  './assets/js/features/age-mode.mjs',
+  './assets/js/calculators/weight-calculator.mjs',
+  './assets/js/calculators/age-calculator.mjs'
 ];
 
 self.addEventListener('install', event => {
@@ -59,7 +73,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  const isAppAsset = /\.(?:html|css|js|json|png|svg|ico|webmanifest)$/i.test(requestUrl.pathname);
+  const isAppAsset = /\.(?:html|css|js|mjs|json|png|svg|ico|webmanifest)$/i.test(requestUrl.pathname);
   if (!isAppAsset) return;
 
   event.respondWith(

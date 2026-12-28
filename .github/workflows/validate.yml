@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - 'ux/**'
+      - 'refactor/**'
   pull_request:
     branches:
       - main

@@ -1,53 +1,65 @@
 # مدل داده داروها
 
-منبع اصلی داده: `assets/js/drug-data.js`، شیء `window.SAPHIRA_DRUGS_DB`.
+منبع اصلی: `assets/js/data/*.mjs`؛ فایل `drug-data.mjs` دسته‌ها را در `SAPHIRA_DRUGS_DB` تجمیع می‌کند.
 
 ## ساختار سطح بالا
+- `weightBased`: object دسته‌ها به آرایه داروها، شامل دسته `injectable`.
+- `ageBased`: آرایه داروهای دارای رژیم سن‌محور.
 
-- `weightBased`: object از دسته‌ها به آرایه داروها؛ شامل دسته‌های خوراکی و `injectable`.
-- `ageBased`: آرایه داروهایی که رژیم اصلی آن‌ها بر اساس بازه سنی است.
+## Drug
+- `id`: شناسه پایدار در فهرست مربوط.
+- `name`: نام دارو؛ ممکن است نام لاتین و فارسی را با هم داشته باشد.
+- `notes`: ملاحظات و هشدارهای متنی.
+- `strengths`: فرآورده‌ها/غلظت‌ها.
+- `indications`: رژیم‌ها و indicationها.
+- `requiresAgeInput`: نیاز به سن در حالت وزن‌محور.
+- `doseMode`: الگوی خاص مانند `perDose` یا `ageInWeight`.
 
-## فیلدهای دارو
-
-- `id`: شناسه پایدار و یکتا در فهرست مربوط.
-- `name`: نام نمایشی (معمولاً نام انگلیسی + فارسی).
-- `notes`: توضیح بالینی، هشدارها و محدودیت‌ها.
-- `strengths`: فرآورده‌ها/غلظت‌های قابل انتخاب.
-- `indications`: رژیم‌ها و اندیکاسیون‌های دارو.
-- `requiresAgeInput`: در صورت نیاز، سن باید پیش از محاسبه بررسی شود.
-- `doseMode`: الگوی ویژه محاسبه، مانند `perDose` یا `ageInWeight`.
-
-## فیلدهای strength
-
+## Strength
 - `id`: شناسه فرآورده.
-- `label`: متن دقیق غلظت/فرآورده.
-- `mgPerMl`: مقدار ماده مبنای محاسبه در هر میلی‌لیتر؛ باید عدد محدود و بزرگ‌تر از صفر باشد.
-- `route`: مسیر مصرف، در صورت نیاز.
-- `components`: اجزای فرآورده ترکیبی با `name`، `mgPerMl` و `unit`.
+- `label`: نام/غلظت دقیق.
+- `mgPerMl`: مقدار ماده مبنای محاسبه در هر mL.
+- `route`: مسیر مصرف.
+- `components`: اجزای فرآورده ترکیبی با نام، غلظت و واحد.
 
-## فیلدهای indication
-
-بسته به نوع رژیم، یک یا چند مورد از این فیلدها استفاده می‌شود:
-
-- `mgPerKgPerDay` و `dosesPerDay`: محاسبه دوز روزانه وزن‌محور و تقسیم بر تعداد نوبت.
-- `doseMin` و `doseMax`: مقدار دوز در هر نوبت برای `perDose`؛ واحد معمول mg/kg/dose است مگر `doseUnit` مشخص شده باشد.
-- `frequencyHours`: فاصله نوبت‌ها؛ مقدار صفر می‌تواند بیانگر تک‌دوز باشد.
-- `maxDoseMg`: سقف هر نوبت در مسیرهایی که این قرارداد را اعمال می‌کنند.
-- `maxDailyMg` و `maxDailyMgPerKg`: سقف روزانه ثابت یا وزن‌محور.
+## Indication
+- `mgPerKgPerDay` و `dosesPerDay`: رژیم روزانه وزن‌محور.
+- `doseMin`، `doseMax`، `frequencyHours`: مسیر `perDose`.
+- `maxDoseMg`: سقف هر نوبت.
+- `maxDailyMg` و `maxDailyMgPerKg`: سقف روزانه.
 - `minAgeYears`، `maxAgeYears`، `ageUpperExclusive`: محدوده سنی.
-- `maxWeightKg`: سقف وزن اختصاصی یک رژیم.
-- `allowedStrengthIds`: محدودکردن رژیم به فرآورده‌های مشخص.
-- `ageBands`: جدول رژیم بر اساس سن با مرزها و فیلدهای اختصاصی.
-- `unit` و `volumeMlPerKgPerDay`: برای رژیم‌هایی که مستقیماً حجم بر حسب mL/kg/day را محاسبه می‌کنند.
-- `isComplexAZI`: مسیر ویژه رژیم آزیترومایسین چندروزه.
+- `maxWeightKg`: سقف وزن.
+- `allowedStrengthIds`: فرآورده‌های مجاز برای رژیم.
+- `ageBands`: رژیم‌های مبتنی بر بازه سنی.
+- `unit` و `volumeMlPerKgPerDay`: رژیم حجمی.
+- `isComplexAZI`: مسیر ویژه رژیم چندروزه آزیترومایسین.
 
-## قراردادهای ایمنی داده
+## Evidence/provenance — شکاف فعلی
+در نسخه فعلی، منبع و تاریخ بسیاری از indicationها فقط به‌صورت متن کلی یا اصلاً ثبت نشده‌اند؛ ساختار قابل‌ماشین‌خوان برای تمام رژیم‌ها موجود نیست. هیچ source metadata حدسی به دیتابیس اضافه نشده است.
 
-- واحدها باید صریح باشند؛ mg/kg/day و mg/kg/dose قابل جایگزینی نیستند.
-- `mgPerMl` برای تبدیل mg به mL باید مثبت و محدود باشد.
-- `allowedStrengthIds` باید به شناسه‌های واقعی strength همان دارو ارجاع دهد.
-- مرزهای age band باید با دقت مشخص کنند بازه بسته است یا انتهای بالایی انحصاری.
-- `contraindicated: true` نباید با دوز عددی قابل محاسبه همراه شود.
-- فیلد ناقص یا ناسازگار نباید با مقدار پیش‌فرض حدس‌زده شود.
-- ساختار فعلی legacy است و برخی داروها فیلدهای متفاوتی دارند؛ قبل از schema normalization باید تست‌های طلایی برای هر الگو نوشته شود.
-- هر رژیم باید در آینده یک بخش `evidence` داشته باشد: `sourceTitle`، `sourceUrl`، `sourceVersionOrDate`، `reviewedAt`، `reviewer` و یادداشت تطبیق.
+الگوی پیشنهادی برای هر indication:
+```js
+evidence: {
+  sourceTitle: "Exact guideline/label title",
+  sourceUrl: "https://...",
+  sourceVersionOrDate: "edition/date/label revision",
+  accessDate: "YYYY-MM-DD",
+  reviewedAt: "YYYY-MM-DD",
+  reviewer: "name or role",
+  population: "age/weight/clinical subgroup",
+  doseBasis: "mg/kg/day | mg/kg/dose | fixed | mL/kg/day",
+  route: "PO | IV | IM | ...",
+  notes: "How source text maps to this record"
+}
+```
+این schema نمونه است؛ تا زمان تکمیل و بازبینی بالینی، نباید برای داده‌های فعلی مقدار ساختگی درج شود.
+
+## قرارداد ایمنی
+- واحدها صریح و غیرقابل‌جایگزینی‌اند.
+- mgPerMl باید finite و بزرگ‌تر از صفر باشد.
+- allowedStrengthIds فقط باید به strength همان دارو ارجاع دهد.
+- مرز سنی باید بسته/باز بودن را روشن کند.
+- contraindicated نباید دوز قابل محاسبه تولید کند.
+- داده ناقص باید fail-closed باشد.
+- برای تغییر دوز، منبع دقیق، نسخه، جمعیت، route، سقف‌ها و تأیید reviewer لازم است.
+- ساختار legacy پیش از normalization به golden test برای هر dosing mode نیاز دارد.
