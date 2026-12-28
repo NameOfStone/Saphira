@@ -196,7 +196,7 @@ export function bindWeightMode({ DOM, state, db, drugSearch, showValidationMessa
                     'ageInWeight'
                 ) {
 
-                    DOM.doseInfo.innerHTML =
+                    DOM.doseInfo.textContent =
                         `دوز این دارو بر اساس سن تعیین می‌شود. سن کودک را وارد کنید تا دوز صحیح بر اساس گروه سنی محاسبه شود.`;
 
                     DOM.doseInfoWrapper.classList.remove('hidden');
