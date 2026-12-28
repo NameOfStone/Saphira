@@ -62,3 +62,8 @@
 
 ## محدودیت آزمون فعلی
 تست خودکار جست‌وجو، normalization و filtering را پوشش می‌دهد. رفتار واقعی DOM/select، صفحه‌خوان، Android/iOS، offline و محاسبات دارویی هنوز به آزمون دستی/یکپارچه نیاز دارد.
+
+## ردیابی منبع داده‌های بالینی
+- [ ] خروجی `node scripts/audit-provenance.mjs` مرور شود؛ هر indication باید sourceTitle، sourceUrl، sourceVersionOrDate، reviewedAt و reviewer معتبر داشته باشد.
+- [ ] هیچ منبع یا تاریخ حدسی به دیتابیس اضافه نشود.
+- [ ] تغییر دوز فقط با PR جدا، بازبینی مستقل و golden test انجام شود.
