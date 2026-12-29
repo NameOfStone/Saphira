@@ -531,8 +531,8 @@ export const antibiotic = [
                                 duration: 7
                             }
                         ]
-                    }
-                
+                    },
+
                     {
                         id: "penicillin_v",
                         name: "Penicillin V (Phenoxymethylpenicillin) — پنی‌سیلین وی",
