@@ -535,7 +535,7 @@ export const antibiotic = [
 
                     {
                         id: "penicillin_v",
-                        name: "Penicillin V (Phenoxymethylpenicillin) — پنی‌سیلین وی",
+                        name: "Penicillin V (پنی‌سیلین وی)",
 
                         doseMode: "perDose",
 
