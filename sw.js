@@ -1,4 +1,4 @@
-const CACHE_NAME = 'saphira-shell-v7';
+const CACHE_NAME = 'saphira-shell-v8';
 const LEGACY_CACHE_NAMES = new Set(['pediatric-calc-v1']);
 const APP_SHELL = [
   './index.html',
