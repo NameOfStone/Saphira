@@ -1,6 +1,6 @@
-import { componentDoseSummary, formatDoseNumber, renderDoseResult, toFaDigits } from "../core/formatters.mjs";
+import { componentDoseSummary, formatDoseNumber, formatUiText, renderDoseResult, toFaDigits } from "../core/formatters.mjs";
 export function bindWeightCalculator({ DOM, state, helpers, showValidationMessage }) {
- const { componentDoseSummary, formatDoseNumber, renderDoseResult, toFaDigits } = helpers;
+ const { componentDoseSummary, formatDoseNumber, formatUiText, renderDoseResult, toFaDigits } = helpers;
  DOM.calcBtnWeight.addEventListener('click', () => {
 
                 const weight =
