@@ -74,3 +74,12 @@
 - منابع ۱۴ تا ۲۰ برای معماری، عملکرد و امنیت فنی‌اند.
 - منابع ۲۱ تا ۲۳ راهنمای مدیریت ریسک/مقررات‌اند؛ سافیرا ادعای certification، clearance یا انطباق رسمی ندارد.
 - منابع دوز اختصاصی هر دارو باید جداگانه و در سطح indication ثبت شوند؛ فهرست حاضر جایگزین آن‌ها نیست.
+
+
+## ۷. منابع اختصاصی پنی‌سیلین V
+
+24. **Royal Children's Hospital Melbourne — Clinical Practice Guideline: Sore throat.** رژیم خوراکی phenoxymethylpenicillin برای فارنژیت استرپتوکوکی در کودکان: ۱۵ mg/kg در هر نوبت، حداکثر ۵۰۰ mg، هر ۱۲ ساعت به‌مدت ۱۰ روز؛ راهنما آخرین بار اکتبر ۲۰۲۴ به‌روزرسانی شده است.  
+    https://www.rch.org.au/clinicalguide/guideline_index/Sore_throat/
+25. **DailyMed — Penicillin V Potassium for Oral Solution.** اطلاعات فرآورده و غلظت‌های محلول خوراکی ۱۲۵ و ۲۵۰ mg در ۵ mL؛ شرایط بازسازی و نگهداری باید بر اساس برچسب همان فرآورده بررسی شود.  
+    https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c342c78-47fb-4f6b-9451-68b1f752555c
+
